@@ -243,6 +243,17 @@ body {
   line-height: 1.7;
 }
 
+.contact-form-header .contact-hero-booking {
+  display: inline-flex;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .contact-form-header .contact-hero-booking {
+    display: none;
+  }
+}
+
 .contact-form-grid {
   display: grid;
   grid-template-columns: 1fr;
