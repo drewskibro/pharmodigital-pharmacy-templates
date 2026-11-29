@@ -157,6 +157,38 @@
   }
 }
 
+.travel-hero-content-with-directions .travel-hero-actions {
+  margin-bottom: 0.25rem;
+}
+
+@media (max-width: 359px) {
+  .travel-hero-content-with-directions .travel-hero-title {
+    font-size: 1.9rem;
+  }
+
+  .travel-hero-content-with-directions .travel-hero-description {
+    margin-bottom: 1.25rem;
+  }
+}
+
+.travel-hero-directions {
+  margin: 0 0 2rem;
+}
+
+.travel-hero-directions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--brand-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.travel-hero-directions a:focus-visible {
+  outline: 2px solid var(--brand-dark);
+  outline-offset: 3px;
+}
+
 /* Trust Badges — warm glassmorphic pills */
 .travel-hero-trust {
   display: flex;
