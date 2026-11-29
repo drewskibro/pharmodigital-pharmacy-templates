@@ -1,0 +1,59 @@
+name: Install Pharmacy Help 1.1.1
+
+on: workflow_dispatch
+
+permissions: {}
+
+jobs:
+  install:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - site: bowlandpharmacy.co.uk
+            prefix: BOWLAND
+          - site: dentonpharmacy.co.uk
+            prefix: DENTON
+    concurrency:
+      group: pharmacy-help-install-${{ matrix.prefix }}
+      cancel-in-progress: false
+    steps:
+      - name: Install the verified private package on ${{ matrix.site }}
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2
+        env:
+          AT_RELEASE_ZIP: ${{ secrets.AT_PHARMACY_HELP_PACKAGE_111 }}
+          AT_SITE: ${{ matrix.site }}
+        with:
+          host: ${{ secrets[format('{0}_KINSTA_SSH_HOST', matrix.prefix)] }}
+          username: ${{ secrets[format('{0}_KINSTA_SSH_USER', matrix.prefix)] }}
+          password: ${{ secrets[format('{0}_KINSTA_SSH_PASSWORD', matrix.prefix)] }}
+          port: ${{ secrets[format('{0}_KINSTA_SSH_PORT', matrix.prefix)] }}
+          envs: AT_RELEASE_ZIP,AT_SITE
+          script: |
+            set -euo pipefail
+            umask 077
+            cd ~/public
+            test "$(wp option get home)" = "https://$AT_SITE"
+            test -n "$AT_RELEASE_ZIP"
+            package_dir="$(mktemp -d)"
+            trap 'rm -rf -- "$package_dir"' EXIT
+            printf '%s' "$AT_RELEASE_ZIP" | base64 --decode > "$package_dir/pharmacy-front-desk.zip"
+            unset AT_RELEASE_ZIP
+            cd "$package_dir"
+            test "$(sha256sum pharmacy-front-desk.zip | cut -d ' ' -f1)" = '31fb695b0480d18bf929a582d212f7f5b66b270a25b58f6f31fe4779d0f7e6c4'
+            unzip -q pharmacy-front-desk.zip
+            cd ~/public
+            if ! wp plugin is-installed pharmacy-front-desk; then
+              wp plugin install "$package_dir/pharmacy-front-desk.zip"
+            fi
+            installed_dir="$(wp plugin path pharmacy-front-desk --dir)"
+            for source in "$package_dir"/pharmacy-front-desk/*; do
+              cmp "$source" "$installed_dir/$(basename "$source")"
+            done
+            wp plugin activate pharmacy-front-desk
+            wp plugin is-active pharmacy-front-desk
+            wp kinsta cache purge --all
+            echo "Pharmacy Help 1.1.1 is active on $AT_SITE."
