@@ -59,8 +59,12 @@ $last_updated  = 'November 2026';
     <h2>Maps and images</h2>
     <p>Some of our pages, including our home, contact and NHS services pages, show a map from Google Maps, and many of our vaccination and travel pages show photographs from Unsplash. When these load, Google and Unsplash receive your device's internet address. We do not send them anything else.</p>
 
-    <h2>AI Website Assistant</h2>
-    <p>We switched this assistant off in November 2026. While it is off, it collects nothing. The rest of this section explains how it worked, because some limited records it made before then are kept for up to 30 days.</p>
+    <h2 id="pharmacy-help">Pharmacy Help</h2>
+    <p>Use the buttons to find services, check prices, book an appointment or read a travel guide. For a personal health question, choose “Speak to a pharmacist” to find the pharmacy’s contact details.</p>
+    <p>To improve our website, we keep daily totals of selections for services, prices, bookings, travel guides and pharmacist contact. We also count clicks on booking links separately. These totals contain no visitor identifiers, individual visits, chosen services or destinations. The helper has no text box and sends nothing to an AI provider. We review completed bookings separately.</p>
+
+    <h3 id="previous-ai-assistant">Previous AI website assistant</h3>
+    <p>We switched our previous AI assistant off in November 2026. The following notice applied when it was available. If you used it and have a question about information held from that time, contact <a href="mailto:info@at-health.co.uk">info@at-health.co.uk</a>.</p>
     <p>AT Health Ltd, company number 14519140, is the data controller for the AI assistant operated on this website. Ahmed Nizar Al-Liabi is the privacy contact and can be reached at <a href="mailto:info@at-health.co.uk">info@at-health.co.uk</a>.</p>
     <p>The optional assistant provides general information about opening hours, locations, services, prices, booking routes and travel health. It is not a healthcare professional, cannot access pharmacy records or bookings, and must not be used for diagnosis, personalised medical advice, medicine-suitability decisions or emergencies.</p>
     <p>Please do not enter your name, contact details, date of birth, NHS number, medical history, symptoms or medicines. Common direct identifiers are automatically removed before a question is sent through Supabase to Anthropic's Claude API. Clinical or emergency wording is redirected to an appropriate human or NHS route. Automated safeguards cannot identify every possible disclosure.</p>
@@ -86,7 +90,7 @@ $last_updated  = 'November 2026';
 
     <h2>How long we keep information</h2>
     <p>Pharmacy records: as long as NHS rules require. Bookings: reviewed every 12 months. NHS registration forms: the website copy is deleted automatically after 14 days, and the email telling us a form is waiting is deleted once we have dealt with it, within 30 days. Contact messages: 12 months. Website statistics: Google Analytics keeps them for up to 14 months. Clarity keeps recordings for 30 days, and a small sample for up to 9 months.</p>
-    <p>For the normal AI assistant service, questions and replies are not stored by AT Health Ltd. Limited operational statistics are deleted after 30 days and secret-keyed network abuse-prevention identifiers after two days. If a visitor gives separate explicit consent, the already-redacted question and reply are retained for no more than 30 days unless the visitor uses the private deletion reference or withdraws consent sooner. Anthropic's standard API retention is described above.</p>
+    <p>For the previous AI assistant, questions and replies are not stored by AT Health Ltd. Limited operational statistics are deleted after 30 days and secret-keyed network abuse-prevention identifiers after two days. If a visitor gives separate explicit consent, the already-redacted question and reply are retained for no more than 30 days unless the visitor uses the private deletion reference or withdraws consent sooner. Anthropic's standard API retention is described above.</p>
 
     <h2>Your rights</h2>
     <p>You have the right to:</p>
