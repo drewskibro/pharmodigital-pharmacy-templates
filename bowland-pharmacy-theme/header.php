@@ -146,6 +146,19 @@ if ( ! is_array( $th_dests )    || empty( $th_dests ) )    { $th_dests    = $def
 if ( ! is_array( $sv_links )    || empty( $sv_links ) )    { $sv_links    = $default_sv_links; }
 if ( ! is_array( $ps_links )    || empty( $ps_links ) )    { $ps_links    = $default_ps_links; }
 if ( ! is_array( $ps_vaccines ) || empty( $ps_vaccines ) ) { $ps_vaccines = $default_ps_vaccines; }
+
+// The same private-services list feeds the desktop and mobile menus.
+$referral_page = get_page_by_path( 'specialist-clinic-referral', OBJECT, array( 'page' ) );
+if ( $referral_page && 'publish' === $referral_page->post_status && '' === $referral_page->post_password ) {
+    $referral_url = get_permalink( $referral_page );
+    if ( ! in_array( $referral_url, array_column( $ps_links, 'url' ), true ) ) {
+        $ps_links[] = array(
+            'label' => 'Specialist clinic referral',
+            'icon'  => 'fas fa-comments',
+            'url'   => $referral_url,
+        );
+    }
+}
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>

@@ -350,17 +350,26 @@ get_header();
     </div>
 
     <div class="book-faq-list">
-      <?php if (have_rows('book_faqs')) : $faq_num = 0; while (have_rows('book_faqs')) : the_row(); $faq_num++; ?>
+      <?php
+      $referral_faq_answer = 'You can book a pharmacy appointment directly. For a Curaleaf referral, the pharmacist discusses your options with you. Curaleaf carries out the specialist assessment.';
+      if (have_rows('book_faqs')) : $faq_num = 0; while (have_rows('book_faqs')) : the_row(); $faq_num++;
+          $question = get_sub_field('question');
+          $answer = get_sub_field('answer');
+          // Older booking pages have this exact answer stored in the ACF repeater.
+          if ('Do I need a referral from my GP?' === $question && 'No referral is needed. You can book directly with us for any of our services, including weight loss, travel vaccinations, and ear wax removal. We handle all the clinical assessments in-house during your consultation.' === $answer) {
+              $answer = $referral_faq_answer;
+          }
+      ?>
         <div class="book-faq-item">
           <button class="book-faq-btn" onclick="toggleFAQ(this)">
             <div class="book-faq-left">
               <span class="book-faq-number"><?php echo esc_html(str_pad($faq_num, 2, '0', STR_PAD_LEFT)); ?></span>
-              <span class="book-faq-question"><?php echo esc_html(get_sub_field('question')); ?></span>
+              <span class="book-faq-question"><?php echo esc_html($question); ?></span>
             </div>
             <div class="book-faq-icon"><i class="fas fa-plus"></i></div>
           </button>
           <div class="book-faq-answer">
-            <p><?php echo esc_html(get_sub_field('answer')); ?></p>
+            <p><?php echo esc_html($answer); ?></p>
           </div>
         </div>
       <?php endwhile; else : ?>
@@ -386,7 +395,7 @@ get_header();
         </div>
         <div class="book-faq-item">
           <button class="book-faq-btn" onclick="toggleFAQ(this)"><div class="book-faq-left"><span class="book-faq-number">06</span><span class="book-faq-question">Do I need a referral from my GP?</span></div><div class="book-faq-icon"><i class="fas fa-plus"></i></div></button>
-          <div class="book-faq-answer"><p>No referral is needed. You can book directly with us for any of our services, including weight loss, travel vaccinations, and ear wax removal. We handle all the clinical assessments in-house during your consultation.</p></div>
+          <div class="book-faq-answer"><p><?php echo esc_html($referral_faq_answer); ?></p></div>
         </div>
       <?php endif; ?>
     </div>

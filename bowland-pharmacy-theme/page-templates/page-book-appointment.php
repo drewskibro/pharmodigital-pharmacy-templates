@@ -391,7 +391,7 @@ get_header();
         </div>
         <div class="book-faq-item">
           <button class="book-faq-btn" onclick="toggleFAQ(this)"><div class="book-faq-left"><span class="book-faq-number">06</span><span class="book-faq-question">Do I need a referral from my GP?</span></div><div class="book-faq-icon"><i class="fas fa-plus"></i></div></button>
-          <div class="book-faq-answer"><p>No referral is needed. You can book directly with us for any of our services, including weight loss, travel vaccinations, and ear wax removal. We handle all the clinical assessments in-house during your consultation.</p></div>
+          <div class="book-faq-answer"><p>You can book a pharmacy appointment directly. For a Curaleaf referral, the pharmacist discusses your options with you. Curaleaf carries out the specialist assessment.</p></div>
         </div>
       <?php endif; ?>
     </div>
