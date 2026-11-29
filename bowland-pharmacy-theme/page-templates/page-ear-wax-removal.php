@@ -656,6 +656,13 @@ get_header();
      F9. FAQ — Numbered accordion
      .earwax-faq-item / .active
      ============================================ -->
+<?php
+$earwax_age_note = 'Ear wax removal is for adults aged 18 and over.';
+$earwax_children_question = 'Do you treat children?';
+$earwax_children_answer = 'No. ' . $earwax_age_note;
+$earwax_previous_children_answer = 'Yes, we treat patients of all ages at our Wythenshawe clinic. '
+  . 'We\'re experienced in working with children and ensure they feel comfortable throughout.';
+?>
 <section class="earwax-faq-section earwax-reveal">
   <div class="section-container">
     <div class="earwax-faq-header">
@@ -678,7 +685,13 @@ get_header();
       };
       ?>
       <?php if ( have_rows( 'ew_faqs' ) ) : $faq_num = 0; while ( have_rows( 'ew_faqs' ) ) : the_row(); $faq_num++; ?>
-        <?php $faq_question = get_sub_field( 'question' ); ?>
+        <?php
+        $faq_question = get_sub_field( 'question' );
+        $faq_answer   = get_sub_field( 'answer' );
+        if ( $earwax_children_question === $faq_question && $earwax_previous_children_answer === trim( (string) $faq_answer ) ) {
+          $faq_answer = $earwax_children_answer;
+        }
+        ?>
         <div class="earwax-faq-item">
           <button class="earwax-faq-question" onclick="toggleFAQ(this)">
             <span class="earwax-faq-number"><?php echo esc_html( $faq_num ); ?></span>
@@ -686,7 +699,7 @@ get_header();
             <i class="fas fa-plus earwax-faq-icon"></i>
           </button>
           <div class="earwax-faq-answer">
-            <p><?php echo esc_html( get_sub_field( 'answer' ) ); ?></p>
+            <p><?php echo esc_html( $faq_answer ); ?></p>
             <?php $render_altrincham_directions( $faq_question ); ?>
           </div>
         </div>
@@ -696,7 +709,7 @@ get_header();
           array( 'q' => 'Is the treatment uncomfortable?', 'a' => 'Most patients find microsuction very comfortable. You\'ll hear a quiet whistling sound, but the procedure is gentle and shouldn\'t cause any pain.' ),
           array( 'q' => 'How often should I have my ears checked?', 'a' => 'Most people benefit from an annual check-up, though this varies. We\'ll advise based on your individual situation during your Bowland appointment.' ),
           array( 'q' => 'Can I drive after the treatment?', 'a' => 'Yes, you can drive immediately after treatment. Most people experience instant improvement in hearing.' ),
-          array( 'q' => 'Do you treat children?', 'a' => 'Yes, we treat patients of all ages at our Wythenshawe clinic. We\'re experienced in working with children and ensure they feel comfortable throughout.' ),
+          array( 'q' => $earwax_children_question, 'a' => $earwax_children_answer ),
           array( 'q' => 'What if I have a perforated eardrum?', 'a' => 'Tell us if you have, or may have, a perforated eardrum. We assess your ears at the consultation and will tell you whether microsuction is suitable.' ),
           array( 'q' => 'Where are you located in Wythenshawe?', 'a' => 'We\'re based at 52 Bowland Road, Wythenshawe, Manchester, M23 1JX — with parking available nearby.' ),
         );
@@ -778,7 +791,7 @@ get_header();
         <span class="section-badge-text">BOOK ONLINE</span>
       </div>
       <h2 class="earwax-booking-title">Book Your Ear Wax Removal Appointment</h2>
-      <p class="earwax-booking-subtitle">Choose a time below and book your microsuction appointment directly.</p>
+      <p class="earwax-booking-subtitle"><?php echo esc_html( $earwax_age_note ); ?> Choose a time below and book your microsuction appointment directly.</p>
     </div>
     <div class="booking-calendar-wrapper">
       <iframe
