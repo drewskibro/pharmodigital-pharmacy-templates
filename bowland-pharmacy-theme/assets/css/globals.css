@@ -6105,3 +6105,51 @@ a.footer-cert-link:hover {
 /* Several travel services offer a second appointment or an itinerary consultation. */
 .travel-appointment-actions { flex-wrap: wrap; }
 .travel-appointment-actions .cta-button { max-width: 100%; white-space: normal; text-align: center; }
+
+/* The native referral page uses the site's default page template and core blocks. */
+.default-page-section:has(.specialist-referral-content) .section-container {
+  max-width: 64rem;
+}
+.default-page-section:has(.specialist-referral-content) .page-title {
+  max-width: 26ch;
+  margin-bottom: 1.25rem;
+  font-size: clamp(2.1rem, 4vw, 3.5rem);
+}
+.specialist-referral-content p {
+  max-width: 68ch;
+  margin-block: 1rem;
+  line-height: 1.65;
+}
+.specialist-referral-content h2 {
+  margin-top: 2rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+.specialist-referral-content .referral-disclosure {
+  padding: 1rem 1.25rem;
+  background: var(--white);
+  border-left: 4px solid var(--brand-primary);
+}
+.specialist-referral-content p a {
+  color: var(--brand-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.specialist-referral-content .wp-block-button__link {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  background: var(--brand-dark);
+  color: var(--white);
+  font-weight: 700;
+}
+.specialist-referral-content a:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 3px;
+}
+.specialist-referral-content #booking-widget {
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
+}
+.specialist-referral-content .referral-calendar {
+  display: block;
+  margin-top: 1rem;
+}
