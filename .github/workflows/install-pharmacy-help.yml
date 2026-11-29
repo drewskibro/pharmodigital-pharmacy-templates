@@ -7,8 +7,8 @@ on:
         description: Reviewed package to install
         required: true
         type: choice
-        default: '1.2.0'
-        options: ['1.2.0', '1.1.1']
+        default: '1.2.1'
+        options: ['1.2.1', '1.1.1']
 
 permissions: {}
 
@@ -33,7 +33,8 @@ jobs:
         uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2
         env:
           AT_RELEASE_PREVIOUS: ${{ secrets.AT_PHARMACY_HELP_PACKAGE_111 }}
-          AT_RELEASE_CURRENT: ${{ secrets.AT_PHARMACY_HELP_PACKAGE_120 }}
+          AT_RELEASE_INTERIM: ${{ secrets.AT_PHARMACY_HELP_PACKAGE_120 }}
+          AT_RELEASE_CURRENT: ${{ secrets.AT_PHARMACY_HELP_PACKAGE_121 }}
           AT_RELEASE_VERSION: ${{ inputs.version }}
           AT_SITE: ${{ matrix.site }}
         with:
@@ -41,7 +42,7 @@ jobs:
           username: ${{ secrets[format('{0}_KINSTA_SSH_USER', matrix.prefix)] }}
           password: ${{ secrets[format('{0}_KINSTA_SSH_PASSWORD', matrix.prefix)] }}
           port: ${{ secrets[format('{0}_KINSTA_SSH_PORT', matrix.prefix)] }}
-          envs: AT_RELEASE_PREVIOUS,AT_RELEASE_CURRENT,AT_RELEASE_VERSION,AT_SITE
+          envs: AT_RELEASE_PREVIOUS,AT_RELEASE_INTERIM,AT_RELEASE_CURRENT,AT_RELEASE_VERSION,AT_SITE
           script: |
             set -euo pipefail
             umask 077
@@ -51,21 +52,24 @@ jobs:
             trap 'rm -rf -- "$package_dir"' EXIT
             cd "$package_dir"
             printf '%s' "$AT_RELEASE_PREVIOUS" | base64 --decode > 1.1.1.zip
-            printf '%s' "$AT_RELEASE_CURRENT" | base64 --decode > 1.2.0.zip
-            unset AT_RELEASE_PREVIOUS AT_RELEASE_CURRENT
+            printf '%s' "$AT_RELEASE_INTERIM" | base64 --decode > 1.2.0.zip
+            printf '%s' "$AT_RELEASE_CURRENT" | base64 --decode > 1.2.1.zip
+            unset AT_RELEASE_PREVIOUS AT_RELEASE_INTERIM AT_RELEASE_CURRENT
             echo '31fb695b0480d18bf929a582d212f7f5b66b270a25b58f6f31fe4779d0f7e6c4  1.1.1.zip' | sha256sum -c -
             echo '152d553082f13de8b3db2d55ac52e6a10ff8f43dbc8cef980d282fcfcbc2e301  1.2.0.zip' | sha256sum -c -
-            for version in 1.1.1 1.2.0; do
+            echo '6024c0f8d49424f643d0033189bfa2ecfa97b3754de19bcf73fccaed8162321e  1.2.1.zip' | sha256sum -c -
+            for version in 1.1.1 1.2.0 1.2.1; do
               unzip -q "$version.zip" -d "$version"
             done
-            case "$AT_RELEASE_VERSION" in 1.1.1|1.2.0) ;; *) exit 2 ;; esac
+            case "$AT_RELEASE_VERSION" in 1.1.1|1.2.1) ;; *) exit 2 ;; esac
             cd ~/public
             installed_dir="$(wp plugin path pharmacy-front-desk --dir)"
             target="$package_dir/$AT_RELEASE_VERSION/pharmacy-front-desk"
             if ! diff -qr "$target" "$installed_dir" >/dev/null; then
               # A local hotfix must be reconciled before replacing any files.
               diff -qr "$package_dir/1.1.1/pharmacy-front-desk" "$installed_dir" >/dev/null ||
-                diff -qr "$package_dir/1.2.0/pharmacy-front-desk" "$installed_dir" >/dev/null
+                diff -qr "$package_dir/1.2.0/pharmacy-front-desk" "$installed_dir" >/dev/null ||
+                diff -qr "$package_dir/1.2.1/pharmacy-front-desk" "$installed_dir" >/dev/null
               cp "$package_dir/$AT_RELEASE_VERSION.zip" "$package_dir/pharmacy-front-desk.zip"
               wp plugin install "$package_dir/pharmacy-front-desk.zip" --force
             fi
