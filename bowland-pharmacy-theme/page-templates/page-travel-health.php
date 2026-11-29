@@ -80,7 +80,8 @@ $pharmacy_town     = bp_option( 'pharmacy_town', 'Wythenshawe' );
         </div>
 <?php if ( $th_directions_url ) : ?>
           <p class="travel-hero-directions">
-            <a href="<?php echo esc_url( $th_directions_url ); ?>">View Bowland Pharmacy in Wythenshawe on Google Maps</a>
+            <a href="<?php echo esc_url( $th_directions_url ); ?>">View Bowland Pharmacy in Wythenshawe on Google Maps</a><br>
+            <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Altrincham%20Interchange%2C%20Stamford%20New%20Road%2C%20Altrincham%20WA14%201EN&amp;destination=Bowland%20Pharmacy%2C%2052%20Bowland%20Road%2C%20Wythenshawe%2C%20Manchester%20M23%201JX&amp;travelmode=transit">Public transport from Altrincham Interchange</a>
           </p>
 <?php endif; ?>
 
