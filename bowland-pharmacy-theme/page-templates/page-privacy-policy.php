@@ -61,7 +61,7 @@ $last_updated  = 'November 2026';
 
     <h2 id="pharmacy-help">Pharmacy Help</h2>
     <p>Use the buttons to find services, check prices, book an appointment or read a travel guide. For a personal health question, choose “Speak to a pharmacist” to find the pharmacy’s contact details.</p>
-    <p>To improve our website, we keep daily totals of selections for services, prices, bookings, travel guides and pharmacist contact. We also count clicks on booking links separately. These totals contain no visitor identifiers, individual visits, chosen services or destinations. The helper has no text box and sends nothing to an AI provider. We review completed bookings separately.</p>
+    <p>To improve our website, we keep daily totals of selections for services, prices, bookings, travel guides and pharmacist contact. We also count clicks on booking links separately. These totals contain no visitor identifiers, individual visits, chosen services or destinations. The helper has no text box and sends nothing to an AI provider. Booking links in Pharmacy Help carry the same label for everyone. If you accept analytics cookies, Google Analytics can count booking confirmations on pages with that label. We check completed appointments separately in our booking system.</p>
 
     <h3 id="previous-ai-assistant">Previous AI website assistant</h3>
     <p>We switched our previous AI assistant off in November 2026. The following notice applied when it was available. If you used it and have a question about information held from that time, contact <a href="mailto:info@at-health.co.uk">info@at-health.co.uk</a>.</p>
