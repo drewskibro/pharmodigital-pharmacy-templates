@@ -17,8 +17,10 @@ $directions_url = dp_option( 'pharmacy_directions_url' );
 $hours_weekday  = dp_option( 'hours_weekday', '9:00am – 5:30pm' );
 $hours_saturday = dp_option( 'hours_saturday', 'Closed' );
 $hours_sunday   = dp_option( 'hours_sunday', 'Closed' );
-$booking_url    = dp_booking_url();
 $parking        = dp_option( 'pharmacy_parking', 'Free customer parking available nearby.' );
+
+$contact_cta_url   = dp_field( 'contact_cta_url', dp_booking_url() );
+$contact_cta_label = dp_field( 'contact_cta_button_text', 'Book Consultation' );
 ?>
 
 <!-- ============================================
@@ -36,6 +38,10 @@ $parking        = dp_option( 'pharmacy_parking', 'Free customer parking availabl
         <span class="section-badge-text"><?php echo esc_html( dp_field( 'contact_hero_badge', 'GET IN TOUCH' ) ); ?></span>
       </div>
       <h1 class="contact-form-title"><?php echo esc_html( dp_field( 'contact_hero_title_line1', 'Contact' ) ); ?> <span class="gradient-text"><?php echo esc_html( dp_field( 'contact_hero_title_highlight', dp_pharmacy_name() ) ); ?></span></h1>
+      <a href="<?php echo esc_url( $contact_cta_url ); ?>" class="cta-button primary-cta contact-hero-booking">
+        <i class="fas fa-calendar-check" aria-hidden="true"></i>
+        <?php echo esc_html( $contact_cta_label ); ?>
+      </a>
       <p class="contact-form-subtitle"><?php echo esc_html( dp_field( 'contact_hero_description', 'Have a question about our services? Need to book an appointment or get advice? We\'re here to help. Reach out to our friendly team and we\'ll get back to you as soon as possible.' ) ); ?></p>
     </div>
 
@@ -206,9 +212,9 @@ $parking        = dp_option( 'pharmacy_parking', 'Free customer parking availabl
       <p class="contact-cta-description"><?php echo esc_html( dp_field( 'contact_cta_description', 'Whether you need expert health advice, a prescription, or a private consultation, our team is ready to help. Book online or pop into the pharmacy today.' ) ); ?></p>
 
       <div class="contact-cta-actions">
-        <a href="<?php echo esc_url( dp_field( 'contact_cta_url', $booking_url ) ); ?>" class="cta-button primary-cta contact-cta-button-white">
+        <a href="<?php echo esc_url( $contact_cta_url ); ?>" class="cta-button primary-cta contact-cta-button-white">
           <i class="fas fa-calendar-check"></i>
-          <?php echo esc_html( dp_field( 'contact_cta_button_text', 'Book Consultation' ) ); ?>
+          <?php echo esc_html( $contact_cta_label ); ?>
         </a>
         <a href="tel:<?php echo esc_attr( $phone_link ); ?>" class="cta-button secondary-cta contact-cta-button-outline">
           <i class="fas fa-phone"></i>
