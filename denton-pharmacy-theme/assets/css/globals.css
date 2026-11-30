@@ -598,6 +598,30 @@ a.hero-nhs-pill:hover {
   margin-bottom: 3rem;
 }
 
+.hero-appointment-links {
+  display: contents;
+}
+
+.hero-appointment-links .secondary-cta {
+  padding-inline: 0.875rem;
+}
+
+@media (max-width: 639px) {
+  .hero-appointment-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.625rem;
+  }
+}
+
+@media (max-width: 374px) {
+  .hero-appointment-links .secondary-cta {
+    padding-inline: 0.5rem;
+    font-size: 0.875rem;
+  }
+}
+
 @media (min-width: 640px) {
   .hero-actions {
     flex-direction: row;

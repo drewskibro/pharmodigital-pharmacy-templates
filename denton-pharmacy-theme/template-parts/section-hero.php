@@ -146,10 +146,15 @@ $rating_link_text   = dp_field( 'hero_rating_link_text', 'View Reviews' );
                         <?php echo esc_html( dp_field( 'hero_cta_pf_text', 'Pharmacy First' ) ); ?>
                         <i class="fas fa-stethoscope"></i>
                     </a>
-                    <a href="<?php echo esc_url( $cta_secondary_url ); ?>" class="cta-button secondary-cta"<?php echo $cta_secondary_target ? ' target="' . esc_attr( $cta_secondary_target ) . '" rel="noopener"' : ''; ?>>
-                        <?php echo esc_html( $cta_secondary_text ); ?>
-                        <i class="fas fa-plane"></i>
-                    </a>
+                    <div class="hero-appointment-links">
+                        <a href="<?php echo esc_url( $cta_secondary_url ); ?>" class="cta-button secondary-cta"<?php echo $cta_secondary_target ? ' target="' . esc_attr( $cta_secondary_target ) . '" rel="noopener"' : ''; ?>>
+                            <?php echo esc_html( $cta_secondary_text ); ?>
+                            <i class="fas fa-plane"></i>
+                        </a>
+                        <a href="<?php echo esc_url( home_url( '/ear-wax-removal/' ) ); ?>" class="cta-button secondary-cta">
+                            Ear Wax Removal
+                        </a>
+                    </div>
                     <a href="<?php echo esc_url( home_url( '/prices/' ) ); ?>" class="cta-button secondary-cta">
                         <?php echo esc_html( dp_field( 'hero_cta_prices_text', 'Prices' ) ); ?>
                         <i class="fas fa-tags"></i>
