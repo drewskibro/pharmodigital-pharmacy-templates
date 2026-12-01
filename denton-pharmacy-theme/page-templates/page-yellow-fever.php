@@ -23,6 +23,12 @@ get_header();
 <?php
 $hero_image_id  = dp_field( 'yf_hero_image' );
 $hero_image_url = $hero_image_id ? wp_get_attachment_image_url( $hero_image_id, 'full' ) : '';
+$default_title  = 'Yellow fever vaccination in Denton, Manchester';
+$hero_title     = dp_field( 'yf_hero_title', $default_title );
+// An older saved heading joined two words. Keep subsequent editor updates intact.
+if ( "Denton's OfficialYellow Fever Centre" === $hero_title ) {
+    $hero_title = $default_title;
+}
 ?>
 <section class="yellowfever-hero-section"<?php if ( $hero_image_url ) : ?> style="background-image: url('<?php echo esc_url( $hero_image_url ); ?>');"<?php endif; ?>>
   <div class="yellowfever-hero-overlay"></div>
@@ -33,7 +39,7 @@ $hero_image_url = $hero_image_id ? wp_get_attachment_image_url( $hero_image_id, 
       <div class="yellowfever-hero-line"></div>
       <span class="yellowfever-hero-label"><?php echo esc_html( dp_field( 'yf_hero_label', 'DESIGNATED YELLOW FEVER VACCINATION CENTRE' ) ); ?></span>
 
-      <h1 class="yellowfever-hero-title"><?php echo esc_html( dp_field( 'yf_hero_title', 'Yellow Fever Vaccination Service in Denton' ) ); ?></h1>
+      <h1 class="yellowfever-hero-title"><?php echo esc_html( $hero_title ); ?></h1>
 
       <p class="yellowfever-hero-description">
         <?php echo esc_html( dp_field( 'yf_hero_description', 'We are a designated Yellow Fever Vaccination Centre. Get your vaccination and International Certificate of Vaccination (ICVP) at Denton Pharmacy.' ) ); ?>

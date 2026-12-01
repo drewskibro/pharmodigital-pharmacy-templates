@@ -953,6 +953,12 @@ function bowland_pharmacy_add_toc( $content ) {
     $toc .= '  </ol>' . "\n";
     $toc .= '</nav>' . "\n";
 
+    // The Wythenshawe flu guide opens with its price answer and service link.
+    if ( 811 === (int) get_the_ID() && preg_match( '/(?:<!--\s*wp:heading\b(?:(?!-->).)*-->\s*)?<h[23]\b/is', $content, $first_heading, PREG_OFFSET_CAPTURE ) ) {
+        $intro_end = $first_heading[0][1];
+        return substr( $content, 0, $intro_end ) . $toc . substr( $content, $intro_end );
+    }
+
     return $toc . $content;
 }
 add_filter( 'the_content', 'bowland_pharmacy_add_toc', 8 );
