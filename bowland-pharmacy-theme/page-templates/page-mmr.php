@@ -67,12 +67,12 @@ $vaccine_name = bp_field('vaccine_name', 'MMR');
               <span class="mmr-trust-card-label"><?php echo esc_html(bp_field('vaccine_price_name', 'MMR Vaccine')); ?></span>
             </div>
             <div class="mmr-trust-card-price">
-              <span class="mmr-trust-card-amount"><?php echo esc_html(bp_field('vaccine_price_amount', '£50')); ?></span>
+              <span class="mmr-trust-card-amount"><?php echo esc_html(bp_field('vaccine_price_amount', '£58')); ?></span>
               <span class="mmr-trust-card-sub"><?php echo esc_html(bp_field('vaccine_price_unit', 'full 2-dose course, if suitable')); ?></span>
             </div>
             <div class="mmr-trust-card-divider"></div>
             <ul class="mmr-trust-card-list">
-              <li><i class="fas fa-check"></i> <span>£25 per single dose, if suitable</span></li>
+              <li><i class="fas fa-check"></i> <span>£29 per single dose, if suitable</span></li>
               <li><i class="fas fa-check"></i> <span>Protects against 3 diseases</span></li>
               <li><i class="fas fa-check"></i> <span>Children &amp; adults</span></li>
             </ul>
@@ -275,12 +275,12 @@ $vaccine_name = bp_field('vaccine_name', 'MMR');
       <div class="mmr-pricing-card featured">
         <h3 class="mmr-pricing-name"><?php echo esc_html(bp_field('vaccine_price_name', 'Full MMR Course')); ?></h3>
         <div class="mmr-pricing-amount">
-          <span class="price"><?php echo esc_html(bp_field('vaccine_price_amount', '£50')); ?></span>
+          <span class="price"><?php echo esc_html(bp_field('vaccine_price_amount', '£58')); ?></span>
           <span class="per"><?php echo esc_html(bp_field('vaccine_price_unit', 'full 2-dose course, if suitable')); ?></span>
         </div>
         <ul class="mmr-pricing-includes">
-          <li><i class="fas fa-check"></i> <strong>£25</strong> per single dose</li>
-          <li><i class="fas fa-check"></i> <strong>£50</strong> for the full 2-dose course</li>
+          <li><i class="fas fa-check"></i> <strong>£29</strong> per single dose</li>
+          <li><i class="fas fa-check"></i> <strong>£58</strong> for the full 2-dose course</li>
           <li><i class="fas fa-check"></i> Administration by our pharmacist</li>
           <li><i class="fas fa-check"></i> Suitability check &amp; advice</li>
         </ul>
@@ -288,7 +288,7 @@ $vaccine_name = bp_field('vaccine_name', 'MMR');
       </div>
     </div>
 
-    <p class="mmr-pricing-note"><?php echo esc_html(bp_field('vaccine_price_note', 'If suitable, a single dose is £25, or £50 for the full two-dose course. For adults and children aged 18 months or over, the second dose is at least 4 weeks after the first. For children under 18 months, our pharmacist plans the second dose so the course counts as complete, usually at least 3 months later.')); ?></p>
+    <p class="mmr-pricing-note"><?php echo esc_html(bp_field('vaccine_price_note', 'If suitable, a single dose is £29, or £58 for the full two-dose course. For adults and children aged 18 months or over, the second dose is at least 4 weeks after the first. For children under 18 months, our pharmacist plans the second dose so the course counts as complete, usually at least 3 months later.')); ?></p>
   </div>
 </section>
 
