@@ -179,7 +179,7 @@ $wl_hero_section_class = 'wl-hero-section' . ( $wl_hero_mobile_bg_url ? ' wl-her
         <div class="wl-features-card">
           <svg class="wl-features-card-svg" width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
           <h3 class="wl-features-card-title">No GP referral needed</h3>
-          <p class="wl-features-card-description">Book directly with our independent prescriber. Start your journey this week, not in months.</p>
+          <p class="wl-features-card-description">Book directly with our independent prescriber.</p>
         </div>
         <div class="wl-features-card">
           <svg class="wl-features-card-svg" width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
@@ -459,7 +459,7 @@ $wl_hero_section_class = 'wl-hero-section' . ( $wl_hero_mobile_bg_url ? ' wl-her
             <i class="fas fa-plus wl-faq-icon"></i>
           </button>
           <div class="wl-faq-answer">
-            <p>No, you don't need a GP referral. Ahmed is an Independent Prescriber, which means he can assess your suitability and prescribe weight loss medication directly. You can book your consultation today and start your journey this week, not in months.</p>
+            <p>No, you don't need a GP referral. Ahmed is an Independent Prescriber, which means he can assess your suitability and prescribe weight loss medication directly. You can book your consultation directly with us.</p>
           </div>
         </div>
         <div class="wl-faq-item">

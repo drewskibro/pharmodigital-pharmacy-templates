@@ -152,7 +152,7 @@ $sp_testi_result = bp_field( 'sp_hero_testimonial_result', 'Results vary from pe
     // Default steps data
     $default_steps = array(
         array( 'title' => 'Book Consultation', 'description' => 'Visit us in ' . bp_option( 'pharmacy_town', 'Wythenshawe' ) . ' or <a href="' . esc_url( bp_booking_url() ) . '">book a consultation online</a>. Tell us about your current treatment and goals.', 'image' => '' ),
-        array( 'title' => 'We Handle Everything', 'description' => 'No prescription transfer needed. Our team manages the entire switch seamlessly for you.', 'image' => '' ),
+        array( 'title' => 'We Handle Everything', 'description' => 'Our team manages the switch for you.', 'image' => '' ),
         array( 'title' => 'Planning Your Switch', 'description' => 'Same-day appointments can help you avoid a gap, if switching is suitable for you.', 'image' => '' ),
         array( 'title' => 'Face-to-Face Support', 'description' => 'Ongoing monthly check-ins at our ' . bp_option( 'pharmacy_town', 'Wythenshawe' ) . ' pharmacy with expert guidance and personalised care.', 'image' => '' ),
     );
@@ -217,7 +217,6 @@ $sp_testi_result = bp_field( 'sp_hero_testimonial_result', 'Results vary from pe
               </li>
             <?php endwhile; else : ?>
               <li><i class="fas fa-check-circle"></i><span>Monthly face-to-face consultation with our pharmacy team</span></li>
-              <li><i class="fas fa-check-circle"></i><span>Medication included in your monthly plan</span></li>
               <li><i class="fas fa-check-circle"></i><span>Blood pressure, weight, and health monitoring</span></li>
               <li><i class="fas fa-check-circle"></i><span>Direct phone and email access between appointments</span></li>
               <li><i class="fas fa-check-circle"></i><span>Personalised diet and lifestyle guidance</span></li>
@@ -400,7 +399,7 @@ $sp_testi_result = bp_field( 'sp_hero_testimonial_result', 'Results vary from pe
         <div class="switch-benefit-card">
           <div class="switch-benefit-icon"><i class="fas fa-clock"></i></div>
           <h3 class="switch-benefit-title">No Waiting Lists</h3>
-          <p class="switch-benefit-description">Same-day and next-day appointments available. Start or continue your treatment without delay</p>
+          <p class="switch-benefit-description">Same-day and next-day appointments available.</p>
         </div>
         <div class="switch-benefit-card">
           <div class="switch-benefit-icon"><i class="fas fa-map-marker-alt"></i></div>
