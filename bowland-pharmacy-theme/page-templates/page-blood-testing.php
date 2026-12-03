@@ -32,7 +32,7 @@ get_header();
         </h1>
 
         <p class="bloodtest-hero-description">
-          <?php echo esc_html( bp_field( 'bt_hero_description', 'Comprehensive blood testing at Bowland Pharmacy, Manchester. From general health checks to specific diagnostic panels — get fast, accurate results without a GP referral. Walk in or book your appointment today.' ) ); ?>
+          <?php echo esc_html( bp_field( 'bt_hero_description', 'Comprehensive blood testing at Bowland Pharmacy, Manchester. Browse the available tests, from general health checks to specific panels. No GP referral needed. Walk in or book your appointment today.' ) ); ?>
         </p>
 
         <div class="bloodtest-hero-actions">
@@ -49,7 +49,7 @@ get_header();
         <div class="bloodtest-hero-trust">
           <div class="bloodtest-hero-trust-item">
             <i class="<?php echo esc_attr( bp_fa_class( bp_field( 'bt_trust_1_icon', 'fas fa-check-circle' ) ) ); ?>"></i>
-            <span><?php echo esc_html( bp_field( 'bt_trust_1', 'Fast Results' ) ); ?></span>
+            <span><?php echo esc_html( bp_field( 'bt_trust_1', 'Written report' ) ); ?></span>
           </div>
           <div class="bloodtest-hero-trust-item">
             <i class="<?php echo esc_attr( bp_fa_class( bp_field( 'bt_trust_2_icon', 'fas fa-calendar-check' ) ) ); ?>"></i>
@@ -84,7 +84,7 @@ get_header();
             </div>
             <div class="bloodtest-trust-card-divider"></div>
             <ul class="bloodtest-trust-card-list">
-              <li><i class="fas fa-check"></i> <span><?php echo esc_html( bp_field( 'bt_trust_1', 'Fast Results' ) ); ?></span></li>
+              <li><i class="fas fa-check"></i> <span><?php echo esc_html( bp_field( 'bt_trust_1', 'Written report' ) ); ?></span></li>
               <li><i class="fas fa-check"></i> <span><?php echo esc_html( bp_field( 'bt_trust_2', 'No GP Referral Needed' ) ); ?></span></li>
               <li><i class="fas fa-check"></i> <span><?php echo esc_html( bp_field( 'bt_trust_3', 'Professional Phlebotomy' ) ); ?></span></li>
             </ul>
@@ -111,7 +111,7 @@ get_header();
         array( 'icon' => 'bt_stat_1_icon', 'number' => 'bt_stat_1_number', 'label' => 'bt_stat_1_label', 'def_icon' => 'fas fa-vials', 'def_number' => '20+', 'def_label' => 'Tests Available' ),
         array( 'icon' => 'bt_stat_2_icon', 'number' => 'bt_stat_2_number', 'label' => 'bt_stat_2_label', 'def_icon' => 'fas fa-sterling-sign', 'def_number' => 'From £39', 'def_label' => 'Per Panel' ),
         array( 'icon' => 'bt_stat_3_icon', 'number' => 'bt_stat_3_number', 'label' => 'bt_stat_3_label', 'def_icon' => 'fas fa-user-doctor', 'def_number' => 'No GP', 'def_label' => 'Referral Needed' ),
-        array( 'icon' => 'bt_stat_4_icon', 'number' => 'bt_stat_4_number', 'label' => 'bt_stat_4_label', 'def_icon' => 'fas fa-clock', 'def_number' => '2 to 5 Days', 'def_label' => 'For Most Results' ),
+        array( 'icon' => 'bt_stat_4_icon', 'number' => 'bt_stat_4_number', 'label' => 'bt_stat_4_label', 'def_icon' => 'fas fa-clock', 'def_number' => 'Results by email', 'def_label' => 'Written laboratory report' ),
       );
       foreach ( $stats as $si => $stat ) :
       ?>
@@ -155,7 +155,6 @@ if ( ! empty( $bt_mr_ids ) ) :
         $bt_code = get_post_meta( $bt_pid, 'tsbt_code', true );
         $bt_name = get_the_title( $bt_pid );
         $bt_retail = get_post_meta( $bt_pid, 'tsbt_retail', true );
-        $bt_turn = get_post_meta( $bt_pid, 'tsbt_turnaround', true );
         $bt_tests = get_post_meta( $bt_pid, 'tsbt_tests', true );
         $bt_acuity = get_post_meta( $bt_pid, 'bt_acuity_type_id', true );
       ?>
@@ -168,9 +167,6 @@ if ( ! empty( $bt_mr_ids ) ) :
           <div class="bt-featured-meta">
             <?php if ( $bt_retail ) : ?>
               <div class="bt-featured-price"><span class="bt-featured-price-amount"><?php echo esc_html( $bt_retail ); ?></span></div>
-            <?php endif; ?>
-            <?php if ( $bt_turn ) : ?>
-              <div class="bt-featured-turn"><i class="fas fa-clock"></i> <?php echo esc_html( $bt_turn ); ?></div>
             <?php endif; ?>
           </div>
           <?php if ( $bt_tests ) : ?>
@@ -239,6 +235,7 @@ foreach ( $bt_linked_tests as $bt_test ) {
       </div>
       <h2 class="bloodtest-tests-title" id="blood-test-catalogue-title"><?php echo esc_html( bp_field( 'bt_tests_title', 'Available Blood Test Panels' ) ); ?></h2>
       <p class="bloodtest-tests-description"><?php echo esc_html( bp_field( 'bt_tests_description', 'We offer a comprehensive range of blood tests to help you monitor your health, diagnose conditions, and gain peace of mind — all without a GP referral.' ) ); ?></p>
+      <p class="bloodtest-tests-description">Result timings vary by test. The laboratory measures turnaround from when it receives your sample.</p>
     </div>
 
     <?php echo do_shortcode( '[ts_blood_tests]' ); ?>
@@ -275,7 +272,7 @@ foreach ( $bt_linked_tests as $bt_test ) {
         $steps = array(
           array( 'icon' => 'fas fa-calendar-check', 'title' => 'Walk In or Book', 'desc' => 'Visit Bowland Pharmacy during opening hours or book a convenient time online. No GP referral required.', 'link' => true ),
           array( 'icon' => 'fas fa-vial', 'title' => 'Sample Collection', 'desc' => 'A trained member of our pharmacy team will take a small blood sample in our private consultation room. Quick and comfortable.' ),
-          array( 'icon' => 'fas fa-file-medical', 'title' => 'Get Your Results', 'desc' => 'The laboratory sends your results to you, usually within 2 to 5 days, with a written report explaining them.' ),
+          array( 'icon' => 'fas fa-file-medical', 'title' => 'Get Your Results', 'desc' => 'The laboratory emails your results with a written report.' ),
         );
         foreach ( $steps as $i => $step ) :
         ?>
@@ -338,7 +335,7 @@ foreach ( $bt_linked_tests as $bt_test ) {
           array( 'q' => 'What blood tests do you offer at Bowland Pharmacy?', 'a' => 'We offer a comprehensive range of blood tests including full blood count, thyroid function, liver function, kidney function, diabetes screening (HbA1c), cholesterol and lipid profiles, vitamin D, iron studies, and more. Contact us for a full list of available panels.' ),
           array( 'q' => 'Do I need a GP referral for a blood test?', 'a' => 'No, you do not need a GP referral. You can simply walk into Bowland Pharmacy or book an appointment online. Our service is available to anyone aged 18 and over.' ),
           array( 'q' => 'How much do blood tests cost?', 'a' => 'You can check the price of each test in our <a href="#blood-test-catalogue">blood test catalogue</a>.' ),
-          array( 'q' => 'How long do results take?', 'a' => 'Most results are available within 2 to 5 days. The laboratory sends your results to you, with a written report explaining them.' ),
+          array( 'q' => 'How long do results take?', 'a' => 'Result timings vary by test. The laboratory measures turnaround from when it receives your sample. It emails your results with a written report.' ),
           array( 'q' => 'Do I need to fast before a blood test?', 'a' => 'Some tests, such as cholesterol and glucose panels, require fasting for 8-12 hours beforehand. We will advise you when you book your appointment so you can prepare properly.' ),
           array( 'q' => 'What happens if my results are abnormal?', 'a' => 'The laboratory\'s report explains your results, including any outside the normal range. If you are worried about a result, or the report suggests it, see your GP. If you feel unwell, see your GP or call NHS 111 straight away, or 999 in an emergency.' ),
         );
@@ -382,7 +379,7 @@ foreach ( $bt_linked_tests as $bt_test ) {
       </div>
       <h2 class="bloodtest-cta-title"><?php echo esc_html( bp_field( 'bt_cta_title', 'Book Your Blood Test in Wythenshawe Today' ) ); ?></h2>
       <p class="bloodtest-cta-description">
-        <?php echo esc_html( bp_field( 'bt_cta_description', 'Take control of your health with fast, accurate blood testing at Bowland Pharmacy. No GP referral needed — walk in or book your appointment.' ) ); ?>
+        <?php echo esc_html( bp_field( 'bt_cta_description', 'Book a private blood test at Bowland Pharmacy. No GP referral needed. Walk in or book your appointment online.' ) ); ?>
       </p>
       <div class="bloodtest-cta-actions">
         <a href="tel:<?php echo esc_attr( bp_phone_link() ); ?>" class="cta-button primary-cta bloodtest-cta-button-white">
@@ -396,7 +393,7 @@ foreach ( $bt_linked_tests as $bt_test ) {
       </div>
       <div class="bloodtest-cta-trust-checks">
         <span class="bloodtest-cta-check"><i class="fas fa-check"></i> <?php echo esc_html( bp_field( 'bt_cta_check_1', 'No referral needed' ) ); ?></span>
-        <span class="bloodtest-cta-check"><i class="fas fa-check"></i> <?php echo esc_html( bp_field( 'bt_cta_check_2', 'Most results in 2 to 5 days' ) ); ?></span>
+        <span class="bloodtest-cta-check"><i class="fas fa-check"></i> <?php echo esc_html( bp_field( 'bt_cta_check_2', 'Written report by email' ) ); ?></span>
         <span class="bloodtest-cta-check"><i class="fas fa-check"></i> <?php echo esc_html( bp_field( 'bt_cta_check_3', 'GPhC registered' ) ); ?></span>
       </div>
     </div>
