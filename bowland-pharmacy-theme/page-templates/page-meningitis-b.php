@@ -37,7 +37,7 @@ $vaccine_name = bp_field('vaccine_name', 'Meningitis B');
         </h1>
 
         <p class="meningitis-b-hero-description">
-          <?php echo esc_html(bp_field('vaccine_hero_description', 'Protect against meningitis B in Wythenshawe, Manchester. Some young people and new students can have the vaccine free on the NHS. Check the criteria below before booking. If you are not eligible, you can book privately with us.')); ?>
+          <?php echo esc_html(bp_field('vaccine_hero_description', 'Help protect against meningitis B in Wythenshawe, Manchester. Some young people and new students can have the vaccine free on the NHS. Check the criteria below before booking. If you are at increased risk, you can book a paid private MenB vaccination with Bowland Pharmacy.')); ?>
         </p>
 
         <div class="meningitis-b-hero-actions">
@@ -85,8 +85,8 @@ $vaccine_name = bp_field('vaccine_name', 'Meningitis B');
             </div>
             <div class="meningitis-b-trust-card-divider"></div>
             <ul class="meningitis-b-trust-card-list">
-              <li><i class="fas fa-check"></i> <span>Free on the NHS here for eligible young people until March 2027</span></li>
-              <li><i class="fas fa-check"></i> <span>Private option from age 2</span></li>
+              <li><i class="fas fa-check"></i> <span>Free on the NHS here for eligible young people: first dose by 31 December 2026</span></li>
+              <li><i class="fas fa-check"></i> <span>Private option from 12 months, for people at increased risk</span></li>
               <li><i class="fas fa-check"></i> <span>Suitability check &amp; advice included</span></li>
             </ul>
             <a href="#pathways" class="meningitis-b-trust-card-eligibility">
@@ -135,7 +135,7 @@ $nhs_booking_url = bp_field( 'vaccine_nhs_booking_url', 'https://www.nhs.uk/nhs-
         <p class="meningitis-b-pathway-fineprint"><?php echo esc_html( bp_field( 'vaccine_nhs_fineprint', 'International students and students from Scotland, Wales, Northern Ireland, the Channel Islands and the Isle of Man are included. You may need evidence of your university or college offer.' ) ); ?></p>
 
         <div class="meningitis-b-pathway-callout">
-          <?php echo wp_kses_post( bp_field( 'vaccine_nhs_callout', '<strong>Already vaccinated?</strong> You are not eligible under this offer if you completed a qualifying MenB vaccination course within the last 5 years. If your course was 5 or more years ago, you can have one more NHS dose.' ) ); ?>
+          <?php echo wp_kses_post( bp_field( 'vaccine_nhs_callout', '<strong>Already vaccinated?</strong> You are not eligible under this offer if you completed a qualifying MenB vaccination course within the last 5 years. If your course was 5 or more years ago, you may still be eligible. The vaccinator will confirm how many doses you need.' ) ); ?>
         </div>
 
         <a href="<?php echo esc_url( $nhs_booking_url ); ?>" class="meningitis-b-pathway-btn meningitis-b-pathway-btn--nhs" target="_blank" rel="noopener noreferrer">
@@ -156,15 +156,14 @@ $nhs_booking_url = bp_field( 'vaccine_nhs_booking_url', 'https://www.nhs.uk/nhs-
           <span class="meningitis-b-pathway-price-unit"><?php echo esc_html( bp_field( 'vaccine_price_unit', 'per dose' ) ); ?></span>
         </div>
 
-        <p class="meningitis-b-pathway-lead"><?php echo wp_kses_post( bp_field( 'vaccine_private_lead', "<strong>Open to everyone.</strong> Book with us if you don't meet the NHS criteria above, or you'd simply rather be seen here:" ) ); ?></p>
+        <p class="meningitis-b-pathway-lead"><?php echo wp_kses_post( bp_field( 'vaccine_private_lead', "Our private service is available from 12 months of age for people at increased risk, such as students, people living in shared accommodation and people in regular contact with high-risk groups. Our pharmacist will check it's suitable for you. A child who missed NHS doses may be able to have it privately if our pharmacist confirms they are at increased risk. Children under 2 who missed NHS doses can catch up free at their GP surgery. Choose this route if you are not eligible for the free NHS offer or prefer a private appointment." ) ); ?></p>
 
         <ul class="meningitis-b-pathway-list meningitis-b-pathway-list--check">
-          <li><?php echo esc_html( bp_field( 'vaccine_private_point_1', 'Children from age 2, teenagers and adults' ) ); ?></li>
-          <li><?php echo esc_html( bp_field( 'vaccine_private_point_2', 'Children aged 2 and over, teenagers and adults outside the NHS groups' ) ); ?></li>
+          <li><?php echo esc_html( bp_field( 'vaccine_private_point_1', 'From 12 months, for people at increased risk' ) ); ?></li>
           <li><?php echo esc_html( bp_field( 'vaccine_private_point_3', 'Vaccine, administration and a suitability check included' ) ); ?></li>
         </ul>
 
-        <p class="meningitis-b-pathway-fineprint"><?php echo esc_html( bp_field( 'vaccine_private_fineprint', 'The number of doses needed depends on age — our pharmacist will confirm the right schedule for you or your child.' ) ); ?></p>
+        <p class="meningitis-b-pathway-fineprint"><?php echo esc_html( bp_field( 'vaccine_private_fineprint', 'The number of doses needed depends on age and the vaccine used, so our pharmacist will confirm the right schedule for you or your child.' ) ); ?></p>
 
         <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="meningitis-b-pathway-btn meningitis-b-pathway-btn--private">
           <?php echo esc_html( bp_field( 'vaccine_private_btn_text', 'Book privately with us' ) ); ?>
@@ -185,7 +184,7 @@ $nhs_booking_url = bp_field( 'vaccine_nhs_booking_url', 'https://www.nhs.uk/nhs-
         <span class="section-badge-text"><?php echo esc_html(bp_field('vaccine_protect_badge', 'WHY VACCINATE')); ?></span>
       </div>
       <h2 class="meningitis-b-protect-title"><?php echo esc_html(bp_field('vaccine_protect_title', 'The Meningitis B Vaccine')); ?></h2>
-      <p class="meningitis-b-protect-desc"><?php echo esc_html(bp_field('vaccine_protect_desc', 'Protection against a rare but very serious infection')); ?></p>
+      <p class="meningitis-b-protect-desc"><?php echo esc_html(bp_field('vaccine_protect_desc', 'Helps protect against a rare but very serious infection')); ?></p>
     </div>
 
     <div class="meningitis-b-protect-grid">
@@ -210,21 +209,21 @@ $nhs_booking_url = bp_field( 'vaccine_nhs_booking_url', 'https://www.nhs.uk/nhs-
           <span><?php echo esc_html(bp_field('vaccine_protect_highlight', 'It can act fast: know the signs')); ?></span>
         </div>
 
-        <h3 class="meningitis-b-protect-subtitle"><?php echo esc_html(bp_field('vaccine_protect_subtitle', 'Cover against MenB')); ?></h3>
-        <p class="meningitis-b-protect-text"><?php echo esc_html(bp_field('vaccine_protect_text', 'Meningitis B is a bacterial infection that can cause meningitis and blood poisoning (septicaemia). It can develop within hours and be life-threatening, and survivors can be left with lasting effects. The MenB vaccine helps protect against meningococcal group B bacteria.')); ?></p>
+        <h3 class="meningitis-b-protect-subtitle"><?php echo esc_html(bp_field('vaccine_protect_subtitle', 'MenB vaccine: helps protect against MenB')); ?></h3>
+        <p class="meningitis-b-protect-text"><?php echo esc_html(bp_field('vaccine_protect_text', 'Meningitis B is a bacterial infection that can cause meningitis and blood poisoning (septicaemia). It can get worse very quickly and can become life-threatening within 24 hours, and survivors can be left with lasting effects. The MenB vaccine helps protect against meningococcal group B bacteria.')); ?></p>
 
         <ul class="meningitis-b-protect-features">
           <li class="meningitis-b-protect-feature">
             <div class="icon"><i class="fas fa-baby"></i></div>
-            <div class="text"><strong>From Age 2 Privately</strong><p>Babies and toddlers have the MenB vaccine free on the NHS as part of their routine vaccinations. We give it privately from age 2.</p></div>
+            <div class="text"><strong>Babies and Young Children</strong><p>Babies under 1 are at highest risk, and the NHS offers the MenB vaccine to babies as part of the routine childhood schedule. Children under 2 who missed NHS doses can catch up free at their GP surgery. From 12 months, we can give it privately to children at increased risk, after our pharmacist checks it's suitable.</p></div>
           </li>
           <li class="meningitis-b-protect-feature">
             <div class="icon"><i class="fas fa-user-graduate"></i></div>
-            <div class="text"><strong>Teens &amp; Students Too</strong><p>There's a second peak in older teenagers and students, who may also want protection.</p></div>
+            <div class="text"><strong>Teens &amp; Students Too</strong><p>There's a smaller second peak in older teenagers, and living in university halls is also a risk factor.</p></div>
           </li>
           <li class="meningitis-b-protect-feature">
             <div class="icon"><i class="fas fa-syringe"></i></div>
-            <div class="text"><strong>Two doses for most</strong><p>Children aged 2 and over, teenagers and adults usually have 2 doses, at least 1 month apart. Babies follow the NHS schedule. Our pharmacist will confirm the right number for you.</p></div>
+            <div class="text"><strong>At least 2 doses</strong><p>The course is at least 2 doses. How many doses, and how far apart, depends on your age and the vaccine used. Babies follow the NHS schedule. Our pharmacist will confirm your schedule.</p></div>
           </li>
         </ul>
 
@@ -241,11 +240,11 @@ $nhs_booking_url = bp_field( 'vaccine_nhs_booking_url', 'https://www.nhs.uk/nhs-
 <section class="meningitis-b-stats-section">
   <div class="section-container">
     <div class="meningitis-b-stats-bar">
-      <div class="meningitis-b-stat-item"><div class="icon"><i class="fas fa-baby"></i></div><div class="content"><span class="number">Age 2+</span><span class="label">Suitable Age</span></div></div>
+      <div class="meningitis-b-stat-item"><div class="icon"><i class="fas fa-baby"></i></div><div class="content"><span class="number">12 months+</span><span class="label">At Increased Risk</span></div></div>
       <div class="meningitis-b-stat-divider"></div>
-      <div class="meningitis-b-stat-item"><div class="icon"><i class="fas fa-bolt"></i></div><div class="content"><span class="number">Hours</span><span class="label">Can Develop Fast</span></div></div>
+      <div class="meningitis-b-stat-item"><div class="icon"><i class="fas fa-bolt"></i></div><div class="content"><span class="number">No GP Referral</span><span class="label">Needed</span></div></div>
       <div class="meningitis-b-stat-divider"></div>
-      <div class="meningitis-b-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Same Day</span><span class="label">Appointments</span></div></div>
+      <div class="meningitis-b-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Book</span><span class="label">Online</span></div></div>
     </div>
   </div>
 </section>
@@ -276,7 +275,7 @@ $nhs_booking_url = bp_field( 'vaccine_nhs_booking_url', 'https://www.nhs.uk/nhs-
 
       <div class="meningitis-b-about-cards-grid">
         <div class="meningitis-b-info-card"><div class="icon"><i class="fas fa-bacterium"></i></div><h3>Bacterial Infection</h3><p>Meningitis B is caused by meningococcal group B bacteria, which can inflame the lining of the brain and cause blood poisoning.</p></div>
-        <div class="meningitis-b-info-card"><div class="icon"><i class="fas fa-bolt"></i></div><h3>Develops Quickly</h3><p>Symptoms can appear and worsen within hours. Early treatment is vital, which is why prevention matters.</p></div>
+        <div class="meningitis-b-info-card"><div class="icon"><i class="fas fa-bolt"></i></div><h3>Develops Quickly</h3><p>Symptoms can start suddenly and get worse very quickly. Early treatment is vital.</p></div>
         <div class="meningitis-b-info-card"><div class="icon"><i class="fas fa-baby"></i></div><h3>Who is most at risk</h3><p>Most common in babies under 1, with a smaller second peak in older teenagers and first-year students.</p></div>
         <div class="meningitis-b-info-card"><div class="icon"><i class="fas fa-triangle-exclamation"></i></div><h3>Serious Outcomes</h3><p>It can be life-threatening, and some survivors are left with hearing loss, scarring or other long-term effects.</p></div>
       </div>
@@ -328,12 +327,12 @@ $nhs_booking_url = bp_field( 'vaccine_nhs_booking_url', 'https://www.nhs.uk/nhs-
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
           </div>
           <span class="nhs-card-badge">Also at risk</span>
-          <h3 class="nhs-card-title">Teens, Students &amp; Adults</h3>
-          <p class="nhs-card-desc">Older teenagers and first-year students have a smaller second peak of risk.</p>
+          <h3 class="nhs-card-title">Teens, Students &amp; Adults at Increased Risk</h3>
+          <p class="nhs-card-desc">Older teenagers have a smaller second peak of risk, and living in university halls is also a risk factor. Worth considering if you are going to university, live in shared accommodation or are in regular contact with high-risk groups.</p>
           <ul class="nhs-card-list">
-            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Teenagers &amp; sixth formers</span></li>
+            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Sixth formers going to university or into halls</span></li>
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>University students</span></li>
-            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Adults wanting protection</span></li>
+            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Adults in shared accommodation or in regular contact with high-risk groups</span></li>
           </ul>
           <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="nhs-card-btn">Book Now</a>
         </div>
@@ -352,7 +351,7 @@ $nhs_booking_url = bp_field( 'vaccine_nhs_booking_url', 'https://www.nhs.uk/nhs-
         <span class="section-badge-text"><?php echo esc_html(bp_field('vaccine_pricing_badge', 'TRANSPARENT PRICING')); ?></span>
       </div>
       <h2 class="meningitis-b-pricing-title"><?php echo esc_html(bp_field('vaccine_pricing_title', 'Meningitis B Vaccination Pricing')); ?></h2>
-      <p class="meningitis-b-pricing-desc"><?php echo esc_html(bp_field('vaccine_pricing_desc', 'Private pricing per dose — no hidden extras. If you meet the NHS criteria, the vaccination is free.')); ?></p>
+      <p class="meningitis-b-pricing-desc"><?php echo esc_html(bp_field('vaccine_pricing_desc', 'Private price per dose. If you meet the NHS criteria, the vaccination is free.')); ?></p>
     </div>
 
     <div class="meningitis-b-pricing-grid">
@@ -367,13 +366,13 @@ $nhs_booking_url = bp_field( 'vaccine_nhs_booking_url', 'https://www.nhs.uk/nhs-
           <li><i class="fas fa-check"></i> MenB vaccine</li>
           <li><i class="fas fa-check"></i> Administration by our pharmacist</li>
           <li><i class="fas fa-check"></i> Suitability check &amp; advice</li>
-          <li><i class="fas fa-check"></i> Suitable from age 2</li>
+          <li><i class="fas fa-check"></i> From 12 months, for people at increased risk</li>
         </ul>
         <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="cta-button primary-cta">Book Now</a>
       </div>
     </div>
 
-    <p class="meningitis-b-pricing-note"><?php echo wp_kses_post(bp_field('vaccine_price_note', 'This is our private price per dose. Eligible students and teenagers can get the MenB vaccination free on the NHS. See <a href="#pathways">the NHS criteria above</a>. The number of doses needed depends on age, so our pharmacist will confirm the right schedule for you or your child.')); ?></p>
+    <p class="meningitis-b-pricing-note"><?php echo wp_kses_post(bp_field('vaccine_price_note', 'This is our private price per dose. Eligible students and teenagers can get the MenB vaccination free on the NHS. See <a href="#pathways">the NHS criteria above</a>. The course is at least 2 doses. A child who has had no MenB doses before and starts the course aged 12 to 23 months needs 3 doses in all, at &pound;125 per dose: 2 doses at least 2 months apart, then a booster 12 to 23 months after the second dose. If your child has already had some NHS doses, our pharmacist will confirm how many they need. The free NHS catch-up at a GP surgery for a child aged 12 to 23 months is 1 or 2 doses, depending on which NHS doses they have already had. From age 2, the course is at least 2 doses. How many you need depends on age and the vaccine used, so our pharmacist will confirm the right schedule for you or your child.')); ?></p>
   </div>
 </section>
 
@@ -392,10 +391,10 @@ $nhs_booking_url = bp_field( 'vaccine_nhs_booking_url', 'https://www.nhs.uk/nhs-
     <div class="meningitis-b-details-grid">
       <div class="meningitis-b-detail-card"><div class="icon"><i class="fas fa-clipboard-check"></i></div><h3>Quick Check</h3><p>We confirm suitability and the right schedule for your age before we start.</p></div>
       <div class="meningitis-b-detail-card"><div class="icon"><i class="fas fa-syringe"></i></div><h3>The Injection</h3><p>Given as an injection in the upper arm.</p></div>
-      <div class="meningitis-b-detail-card"><div class="icon"><i class="fas fa-calendar-days"></i></div><h3>Follow-Up Doses</h3><p>If more than one dose is needed, we'll book the follow-up at the right interval.</p></div>
+      <div class="meningitis-b-detail-card"><div class="icon"><i class="fas fa-calendar-days"></i></div><h3>Follow-Up Doses</h3><p>We'll book your next dose at the right interval for your vaccine.</p></div>
       <div class="meningitis-b-detail-card"><div class="icon"><i class="fas fa-temperature-half"></i></div><h3>Fever in Young Children</h3><p>A short-lived fever is common in young children after the MenB vaccine. We'll explain how to manage it.</p></div>
-      <div class="meningitis-b-detail-card"><div class="icon"><i class="fas fa-baby"></i></div><h3>From Age 2</h3><p>Suitable from age 2. Babies and toddlers have it on the NHS.</p></div>
-      <div class="meningitis-b-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private Service</h3><p>For those outside NHS eligibility, or who want it sooner — no referral needed.</p></div>
+      <div class="meningitis-b-detail-card"><div class="icon"><i class="fas fa-baby"></i></div><h3>From 12 Months</h3><p>From 12 months, for people at increased risk. Babies have it on the NHS.</p></div>
+      <div class="meningitis-b-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private Service</h3><p>For people at increased risk who are not eligible on the NHS. No referral needed.</p></div>
     </div>
   </div>
 </section>
@@ -412,9 +411,9 @@ $nhs_booking_url = bp_field( 'vaccine_nhs_booking_url', 'https://www.nhs.uk/nhs-
     </div>
 
     <div class="meningitis-b-faq-list">
-      <div class="meningitis-b-faq-item"><button class="meningitis-b-faq-btn" onclick="toggleFAQ(this)"><span class="num">01</span><span class="text">How many doses are needed?</span><i class="fas fa-plus icon"></i></button><div class="meningitis-b-faq-content"><p>Children aged 2 and over, teenagers and adults usually need 2 doses, at least 1 month apart. Babies have their doses on the NHS schedule. Our pharmacist will confirm the right number at your appointment.</p></div></div>
-      <div class="meningitis-b-faq-item"><button class="meningitis-b-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">From what age can it be given?</span><i class="fas fa-plus icon"></i></button><div class="meningitis-b-faq-content"><p>We give it privately from age 2. Babies and toddlers have it free on the NHS as part of their routine vaccinations. Older children, teenagers and adults can have it with us after a suitability check.</p></div></div>
-      <div class="meningitis-b-faq-item"><button class="meningitis-b-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">Is this the same as the MenACWY vaccine?</span><i class="fas fa-plus icon"></i></button><div class="meningitis-b-faq-content"><p>No. The MenB vaccine protects against meningococcal group B. MenACWY protects against four different groups (A, C, W and Y). The NHS gives both, to different age groups.</p></div></div>
+      <div class="meningitis-b-faq-item"><button class="meningitis-b-faq-btn" onclick="toggleFAQ(this)"><span class="num">01</span><span class="text">How many doses are needed?</span><i class="fas fa-plus icon"></i></button><div class="meningitis-b-faq-content"><p>The course is at least 2 doses. A child who has had no MenB doses before and starts the course aged 12 to 23 months needs 3 doses in all, at £125 per dose: 2 doses at least 2 months apart, then a booster 12 to 23 months after the second dose. If your child has already had some NHS doses, our pharmacist will confirm how many they need. The free NHS catch-up at a GP surgery for a child aged 12 to 23 months is 1 or 2 doses, depending on which NHS doses they have already had. From age 2, the course is at least 2 doses. How many doses, and how far apart, depends on your age and the vaccine used, so our pharmacist will confirm what's right for you at your appointment.</p></div></div>
+      <div class="meningitis-b-faq-item"><button class="meningitis-b-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">From what age can it be given?</span><i class="fas fa-plus icon"></i></button><div class="meningitis-b-faq-content"><p>We can give it privately from 12 months of age to people at increased risk, such as students and people living in shared accommodation. A child who missed NHS doses may be able to have it privately if our pharmacist confirms they are at increased risk. Children under 2 who missed NHS doses can catch up free at their GP surgery. There is an upper age limit, and we cannot give the private vaccine during pregnancy, so our pharmacist will check it's suitable for you. If you have a health condition that raises your risk, ask your GP first, as you may be able to have it on the NHS. For our private service, anyone under 16 needs consent from a parent or legal guardian.</p></div></div>
+      <div class="meningitis-b-faq-item"><button class="meningitis-b-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">Is this the same as the MenACWY vaccine?</span><i class="fas fa-plus icon"></i></button><div class="meningitis-b-faq-content"><p>No. The MenB vaccine helps protect against meningococcal group B. The MenACWY vaccine helps protect against four other groups (A, C, W and Y). Having both helps protect against more meningococcal groups. Teenagers are offered MenACWY free on the NHS at school. Anyone who missed it can still have it free from their GP up to their 25th birthday.</p></div></div>
       <div class="meningitis-b-faq-item"><button class="meningitis-b-faq-btn" onclick="toggleFAQ(this)"><span class="num">04</span><span class="text">Are there any side effects?</span><i class="fas fa-plus icon"></i></button><div class="meningitis-b-faq-content"><p>Usually mild — a sore leg or arm, and a short-lived fever which is common in young children. Serious reactions are very rare.</p></div></div>
       <div class="meningitis-b-faq-item"><button class="meningitis-b-faq-btn" onclick="toggleFAQ(this)"><span class="num">05</span><span class="text">What are the warning signs of meningitis?</span><i class="fas fa-plus icon"></i></button><div class="meningitis-b-faq-content"><p>Fever, severe headache, stiff neck, dislike of bright light, and a rash that doesn't fade under a glass. In babies, a high-pitched cry, floppiness or refusing feeds. Seek urgent medical help if you're worried.</p></div></div>
     </div>
@@ -464,13 +463,12 @@ $acuity_url = bp_field( 'vaccine_acuity_url', 'https://app.acuityscheduling.com/
   <div class="section-container">
     <div class="meningitis-b-cta-content">
       <div class="meningitis-b-cta-badges">
-        <span class="badge">Same Day Appointments</span>
-        <span class="badge">Age 2 to Adults</span>
+        <span class="badge">Book Online</span>
         <span class="badge">No Referral Needed</span>
       </div>
 
-      <h2 class="meningitis-b-cta-title"><?php echo esc_html(bp_field('vaccine_cta_title', 'Protect against meningitis B')); ?></h2>
-      <p class="meningitis-b-cta-desc"><?php echo esc_html(bp_field('vaccine_cta_desc', 'Book your meningitis B vaccination with our friendly team in Wythenshawe today. Quick, convenient and professional.')); ?></p>
+      <h2 class="meningitis-b-cta-title"><?php echo esc_html(bp_field('vaccine_cta_title', 'Help protect against meningitis B')); ?></h2>
+      <p class="meningitis-b-cta-desc"><?php echo esc_html(bp_field('vaccine_cta_desc', 'If you are at increased risk, book a paid private MenB vaccination with Bowland Pharmacy. Our pharmacist will check it\'s suitable for you.')); ?></p>
 
       <div class="meningitis-b-cta-actions">
         <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="cta-button primary-cta white-btn">Book Vaccination</a>
