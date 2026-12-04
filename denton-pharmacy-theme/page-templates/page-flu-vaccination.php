@@ -39,22 +39,22 @@ $elig_items = array(
     array( 'icon' => 'fa-lungs',         'title' => 'Long-term conditions',    'desc' => 'Asthma, COPD, diabetes, heart, kidney or liver disease.' ),
     array( 'icon' => 'fa-hand-holding-heart', 'title' => 'Carers',             'desc' => 'Carers and those receiving Carer\'s Allowance.' ),
     array( 'icon' => 'fa-shield-virus',  'title' => 'Weakened immune system',  'desc' => 'Including people who live with someone immunocompromised.' ),
-    array( 'icon' => 'fa-child',         'title' => 'Children aged 2 and 3',   'desc' => 'We give the free NHS flu vaccine to children aged 2 or 3 on 31 August 2026 (born 1 September 2022 to 31 August 2024), including those who have since turned 4.' ),
+    array( 'icon' => 'fa-child',         'title' => 'Eligible children',       'desc' => 'We give the free NHS flu vaccine to children aged 2 or 3 on 31 August 2026 (born 1 September 2022 to 31 August 2024), including those who have since turned 4, and to children aged 2 to 17 with certain long-term health conditions. Until 31 March 2027, children in Reception to Year 11 who missed their flu vaccine at school can also have it with us.' ),
     array( 'icon' => 'fa-coins',         'title' => 'Not eligible?',           'desc' => 'Private flu vaccination is available at Denton Pharmacy, Denton, for anyone aged 2 or over, at £25 per dose. Under-16s must come with a parent or legal guardian, who gives consent.' ),
 );
 
 $proc_steps = array(
     array( 'icon' => 'fa-clipboard-check', 'title' => 'Check eligibility', 'desc' => 'See if you qualify for a free NHS flu jab, or choose a private one.' ),
-    array( 'icon' => 'fa-calendar-check',  'title' => 'Book or walk in',   'desc' => 'Book a slot below, or pop in from 1 October.' ),
-    array( 'icon' => 'fa-syringe',         'title' => 'Get vaccinated',    'desc' => 'A quick jab from our pharmacist. The vaccine usually takes up to 14 days to work.' ),
+    array( 'icon' => 'fa-calendar-check',  'title' => 'Book or walk in',   'desc' => 'Book a slot below, or walk in Monday to Friday, subject to stock.' ),
+    array( 'icon' => 'fa-syringe',         'title' => 'Get vaccinated',    'desc' => 'Our pharmacist gives the vaccine: a nasal spray for most children on the NHS, or an injection for adults and for private vaccination. It usually takes up to 14 days to work.' ),
 );
 
 $faqs = array(
-    array( 'q' => 'Is the flu jab free?', 'a' => 'It is free on the NHS for eligible patients. We give the free NHS flu vaccine to children aged 2 or 3 on 31 August 2026. Private flu vaccination is available at Denton Pharmacy, Denton, for anyone aged 2 or over, at £25 per dose. Under-16s must come with a parent or legal guardian, who gives consent. If your child is eligible, please use the NHS service first.' ),
-    array( 'q' => 'Can my child have a private flu vaccine?', 'a' => 'Private flu vaccination is available at Denton Pharmacy, Denton, for anyone aged 2 or over, at £25 per dose. The pharmacist will check the vaccine is suitable and choose the type; for children this is an injection. Most people need one dose. A child under 9 who has never had a flu vaccine and has certain health conditions, or lives with someone with a weakened immune system, may need a second dose at least 4 weeks later, charged at £25. Under-16s must come with a parent or legal guardian, who gives consent. Many children can have a free NHS flu vaccine, usually a nasal spray, at school, their GP surgery or a pharmacy offering the NHS service. This includes children aged 2 or 3 on 31 August 2026, children in Reception to Year 11, and children with certain health conditions. We give the free NHS flu vaccine to children aged 2 or 3 on 31 August 2026. If your child is eligible, please use the NHS service first.' ),
+    array( 'q' => 'Is the flu jab free?', 'a' => 'It is free on the NHS for eligible patients. We give the free NHS flu vaccine to children aged 2 or 3 on 31 August 2026 and to children aged 2 to 17 with certain long-term health conditions. Until 31 March 2027, we can also give it to children in Reception to Year 11 who missed their flu vaccine at school. Private flu vaccination is available at Denton Pharmacy, Denton, for anyone aged 2 or over, at £25 per dose. Under-16s must come with a parent or legal guardian, who gives consent. If your child is eligible, please use the NHS service first.' ),
+    array( 'q' => 'Can my child have a private flu vaccine?', 'a' => 'Private flu vaccination is available at Denton Pharmacy, Denton, for anyone aged 2 or over, at £25 per dose. The pharmacist will check the vaccine is suitable and choose the type; for children this is an injection. Most people need one dose. A child under 9 who has never had a flu vaccine and has certain health conditions, or lives with someone with a weakened immune system, may need a second dose at least 4 weeks later, charged at £25. Under-16s must come with a parent or legal guardian, who gives consent. Many children can have a free NHS flu vaccine, usually a nasal spray, at school, their GP surgery or a pharmacy offering the NHS service. This includes children aged 2 or 3 on 31 August 2026, children in Reception to Year 11, and children with certain health conditions. We give the free NHS flu vaccine to children aged 2 or 3 on 31 August 2026 and to children aged 2 to 17 with certain health conditions. Until 31 March 2027, we can also give it to children in Reception to Year 11 who missed their flu vaccine at school. If your child is eligible, please use the NHS service first.' ),
     array( 'q' => 'Do I need an appointment?', 'a' => 'You can book a slot or come as a walk-in. We offer flu and COVID vaccinations from 1 October each year, in line with NHS guidance.' ),
     array( 'q' => 'How long does it take to work?', 'a' => 'The vaccine usually takes up to 14 days to work.' ),
-    array( 'q' => 'Are there any side effects?', 'a' => 'Side effects are usually mild and get better within 1 to 2 days. The most common are a slightly raised temperature or a tender arm.' ),
+    array( 'q' => 'Are there any side effects?', 'a' => 'Side effects are usually mild and get better within 1 to 2 days. The most common are a slightly raised temperature or a tender arm. Children who have the nasal spray may have a runny or blocked nose, loss of appetite, tiredness or a headache. These usually pass within 1 to 2 days.' ),
     array( 'q' => 'What about COVID vaccination?', 'a' => 'We also offer COVID vaccinations. See our COVID Vaccination page for details.' ),
 );
 
@@ -233,7 +233,7 @@ $cta_badges = array( 'Free if eligible', 'Walk-in welcome', 'NHS & private' );
                 <?php endforeach; ?>
             </div>
             <h2 class="bpack-cta-title">Book your flu jab</h2>
-            <p class="bpack-cta-description">Protect yourself this winter — book online or walk in from 1 October.</p>
+            <p class="bpack-cta-description">Protect yourself this winter. Book online, or walk in Monday to Friday, subject to stock.</p>
             <div class="bpack-cta-actions">
                 <a href="#flu-calendar" class="cta-button primary-cta bpack-cta-button-white">
                     Book Now
@@ -262,7 +262,7 @@ $cta_badges = array( 'Free if eligible', 'Walk-in welcome', 'NHS & private' );
     </div>
     <div class="booking-calendar-wrapper">
       <iframe
-        src="https://app.acuityscheduling.com/schedule.php?owner=29286426&amp;calendarID=10903457&amp;appointmentType[]=60972607&amp;appointmentType[]=60972591&amp;ref=embedded_csp"
+        src="https://app.acuityscheduling.com/schedule.php?owner=29286426&amp;calendarID=10903457&amp;appointmentType[]=60972607&amp;appointmentType[]=82480370&amp;appointmentType[]=60972591&amp;ref=embedded_csp"
         title="Schedule Appointment"></iframe>
     </div>
   </div>
