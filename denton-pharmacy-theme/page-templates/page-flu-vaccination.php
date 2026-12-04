@@ -16,7 +16,7 @@ get_header();
 $hero_badge        = dp_field( 'flu_hero_badge', 'NHS FLU VACCINATION' );
 $hero_title_accent = dp_field( 'flu_hero_title_accent', 'Flu Vaccination' );
 $hero_title_rest   = dp_field( 'flu_hero_title_rest', 'this winter' );
-$hero_description  = dp_field( 'flu_hero_description', 'Protect yourself and those around you this winter. Free NHS flu jabs for eligible patients, with private vaccinations also available — by appointment or walk-in.' );
+$hero_description  = dp_field( 'flu_hero_description', 'Protect yourself and those around you this winter. Free NHS flu jabs for eligible patients, with private vaccinations also available, by appointment or walk-in.' );
 
 $trust_pills = array(
     array( 'icon' => 'fa-check-circle', 'text' => 'Free for eligible patients' ),
