@@ -220,7 +220,7 @@ $vaccine_name = dp_field('vaccine_name', 'Dengue Fever');
     <div class="dengue-about-callout">
       <div class="badge"><?php echo esc_html(dp_field('vaccine_callout_badge', 'GOOD TO KNOW')); ?></div>
       <h3><?php echo esc_html(dp_field('vaccine_callout_title', 'Higher-Risk Groups')); ?></h3>
-      <p><?php echo esc_html(dp_field('vaccine_callout_text', "Dengue can be more serious for children, older travellers, people who are immunocompromised, and anyone who has had dengue before — vaccination and mosquito bite avoidance both matter for these groups.")); ?></p>
+      <p><?php echo esc_html(dp_field('vaccine_callout_text', "Dengue can be more serious for children, older travellers, and anyone who has had dengue before — vaccination and mosquito bite avoidance both matter for these groups.")); ?></p>
     </div>
   </div>
 </section>
@@ -271,7 +271,6 @@ $vaccine_name = dp_field('vaccine_name', 'Dengue Fever');
           <ul class="nhs-card-list">
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Prior dengue infection</span></li>
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Children aged 4 and over</span></li>
-            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Immunocompromised travellers</span></li>
           </ul>
           <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="nhs-card-btn">Book Now</a>
         </div>

@@ -220,7 +220,7 @@ $vaccine_name = bp_field('vaccine_name', 'Dengue Fever');
     <div class="dengue-about-callout">
       <div class="badge"><?php echo esc_html(bp_field('vaccine_callout_badge', 'GOOD TO KNOW')); ?></div>
       <h3><?php echo esc_html(bp_field('vaccine_callout_title', 'Second Infections Hit Harder')); ?></h3>
-      <p><?php echo esc_html(bp_field('vaccine_callout_text', "If you've had dengue before, a repeat infection can actually be worse than the first. Combined with age or a weakened immune system, that makes vaccination and mosquito bite avoidance both worth taking seriously.")); ?></p>
+      <p><?php echo esc_html(bp_field('vaccine_callout_text', "If you've had dengue before, a repeat infection can actually be worse than the first. Combined with age, that makes vaccination and mosquito bite avoidance both worth taking seriously.")); ?></p>
     </div>
   </div>
 </section>
@@ -271,7 +271,6 @@ $vaccine_name = bp_field('vaccine_name', 'Dengue Fever');
           <ul class="nhs-card-list">
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Previous dengue diagnosis</span></li>
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Children from age 4 upwards</span></li>
-            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Weakened immune systems</span></li>
           </ul>
           <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="nhs-card-btn">Book Now</a>
         </div>
