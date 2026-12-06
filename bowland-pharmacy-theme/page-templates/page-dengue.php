@@ -191,7 +191,7 @@ $vaccine_name = bp_field('vaccine_name', 'Dengue Fever');
           $about_image_id = bp_field('vaccine_about_image');
           $about_image_url = $about_image_id ? wp_get_attachment_image_url($about_image_id, 'large') : 'https://images.unsplash.com/photo-1752000571177-a6479e80a1e7?w=900&h=900&fit=crop';
           if ($about_image_url) : ?>
-            <img src="<?php echo esc_url($about_image_url); ?>" alt="<?php echo esc_attr(bp_field('vaccine_about_image_alt', 'An Aedes mosquito, the type of mosquito that spreads dengue, biting skin')); ?>" />
+            <img src="<?php echo esc_url($about_image_url); ?>" alt="<?php echo esc_attr(bp_field('vaccine_about_image_alt', 'A close up of a mosquito')); ?>" />
           <?php endif; ?>
         </div>
       </div>
@@ -206,7 +206,7 @@ $vaccine_name = bp_field('vaccine_name', 'Dengue Fever');
         <?php endwhile; else : ?>
           <div class="dengue-info-card"><div class="icon"><i class="fas fa-mosquito"></i></div><h3>Aedes Mosquitoes</h3><p>These mosquitoes mostly bite during the day and live mainly in towns and cities.</p></div>
           <div class="dengue-info-card"><div class="icon"><i class="fas fa-temperature-high"></i></div><h3>Fever, Aches, Rash</h3><p>Symptoms can feel like flu: a high fever, a bad headache, joint and muscle pain, and a rash.</p></div>
-          <div class="dengue-info-card"><div class="icon"><i class="fas fa-earth-asia"></i></div><h3>Genuinely Global</h3><p>Dengue is found in more than 100 countries, including in Asia, Africa, the Caribbean, Central and South America and the Pacific.</p></div>
+          <div class="dengue-info-card"><div class="icon"><i class="fas fa-earth-asia"></i></div><h3>Over 100 Countries</h3><p>Dengue is found in more than 100 countries, including in Asia, Africa, the Caribbean, Central and South America and the Pacific.</p></div>
           <div class="dengue-info-card"><div class="icon"><i class="fas fa-shield-virus"></i></div><h3>Avoid Mosquito Bites</h3><p>The vaccine does not protect everyone, so you still need to avoid mosquito bites.</p></div>
         <?php endif; ?>
       </div>
