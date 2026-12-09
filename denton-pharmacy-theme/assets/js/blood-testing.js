@@ -2,6 +2,16 @@
 // BLOOD TESTING PAGE JAVASCRIPT
 // ============================================
 
+// The catalogue plugin listens for input after its footer script runs.
+document.addEventListener('DOMContentLoaded', function () {
+  var name = new URLSearchParams(window.location.search).get('find-test');
+  var input = document.getElementById('tsbt-search-input');
+  if (name && input) {
+    input.value = name;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+});
+
 // ============================================
 // SCROLL-TRIGGERED REVEAL ANIMATIONS
 // ============================================

@@ -380,6 +380,13 @@
   width: 40%;
 }
 
+.prices-table .prices-blood-test-link {
+  display: inline-block;
+  max-width: 100%;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .prices-viewall-btn {
   display: inline-flex;
   align-items: center;
@@ -445,6 +452,11 @@
   border-top: 1px solid rgba(63, 115, 174, 0.08);
   color: var(--text-dark);
   vertical-align: middle;
+}
+
+.prices-table .prices-service-link {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 .prices-table td.prices-table-num {

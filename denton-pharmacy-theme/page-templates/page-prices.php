@@ -178,7 +178,15 @@ $phone_link       = dp_phone_link();
             <tbody>
               <?php foreach ( $tv_vaccines as $tv ) : ?>
                 <tr>
-                  <td data-label="Vaccine"><strong><?php echo esc_html( $tv['name'] ); ?></strong></td>
+                  <td data-label="Vaccine">
+                    <strong>
+                      <?php if ( 'Dengue Fever' === $tv['name'] ) : ?>
+                        <a class="prices-service-link" href="<?php echo esc_url( home_url( '/dengue-fever-vaccination/' ) ); ?>"><?php echo esc_html( $tv['name'] ); ?></a>
+                      <?php else : ?>
+                        <?php echo esc_html( $tv['name'] ); ?>
+                      <?php endif; ?>
+                    </strong>
+                  </td>
                   <td data-label="Per dose" class="prices-table-num"><?php echo $tv['perdose'] ? esc_html( $tv['perdose'] ) : '<span class="prices-dash">—</span>'; ?></td>
                   <td data-label="Full course" class="prices-table-num"><?php echo $tv['course'] ? esc_html( $tv['course'] ) : '<span class="prices-dash">—</span>'; ?></td>
                   <td data-label="Notes" class="prices-table-note"><?php echo $tv['note'] ? esc_html( $tv['note'] ) : ''; ?></td>
@@ -242,6 +250,13 @@ $phone_link       = dp_phone_link();
       ) );
       ?>
       <?php if ( $bt_featured->have_posts() ) : ?>
+        <?php
+        $bt_page = get_page_by_path( 'blood-testing' );
+        $bt_url = $bt_page && 'publish' === $bt_page->post_status && 'page-templates/page-blood-testing.php' === get_page_template_slug( $bt_page )
+          ? get_permalink( $bt_page ) : '';
+        $bt_cards = $bt_url && function_exists( 'get_field' )
+          ? wp_parse_id_list( (array) get_field( 'bt_most_requested', $bt_page->ID, false ) ) : array();
+        ?>
         <div class="prices-table-wrap">
           <table class="prices-table">
             <thead>
@@ -253,11 +268,25 @@ $phone_link       = dp_phone_link();
             </thead>
             <tbody>
               <?php while ( $bt_featured->have_posts() ) : $bt_featured->the_post();
-                $bt_price = get_post_meta( get_the_ID(), 'tsbt_retail', true );
-                $bt_turn  = get_post_meta( get_the_ID(), 'tsbt_turnaround', true );
+                $bt_id = get_the_ID();
+                $bt_link = '';
+                if ( $bt_url && in_array( $bt_id, $bt_cards, true ) ) {
+                  $bt_link = $bt_url . '#blood-test-' . $bt_id;
+                } elseif ( $bt_url && shortcode_exists( 'ts_blood_tests' ) ) {
+                  $bt_search = rawurlencode( get_post_field( 'post_title', $bt_id, 'raw' ) );
+                  $bt_link = add_query_arg( 'find-test', $bt_search, $bt_url ) . '#blood-test-catalogue';
+                }
+                $bt_price = get_post_meta( $bt_id, 'tsbt_retail', true );
+                $bt_turn  = get_post_meta( $bt_id, 'tsbt_turnaround', true );
               ?>
                 <tr>
-                  <td data-label="Test"><?php echo esc_html( get_the_title() ); ?></td>
+                  <td data-label="Test">
+                    <?php if ( $bt_link ) : ?>
+                      <a class="prices-blood-test-link" href="<?php echo esc_url( $bt_link ); ?>"><?php echo esc_html( get_the_title() ); ?></a>
+                    <?php else : ?>
+                      <?php echo esc_html( get_the_title() ); ?>
+                    <?php endif; ?>
+                  </td>
                   <td data-label="Price" class="prices-table-num"><?php echo $bt_price ? esc_html( $bt_price ) : '<span class="prices-dash">—</span>'; ?></td>
                   <td data-label="Turnaround" class="prices-table-note"><?php echo $bt_turn ? esc_html( $bt_turn ) : ''; ?></td>
                 </tr>

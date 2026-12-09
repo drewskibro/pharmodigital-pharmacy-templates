@@ -335,42 +335,11 @@ $last_modified = get_the_modified_date( 'M j, Y' );
     <div class="section-container">
       <div class="article-social-proof-wrapper">
 
-        <!-- Google Rating Badge (reuses globals.css .rating-badge), only when the rating option is set -->
-        <?php $post_google_rating = bp_option( 'google_rating', '' ); ?>
-        <?php if ( $post_google_rating ) : ?>
-        <div class="rating-badge">
-          <div class="rating-header">
-            <div class="rating-label">
-              <div class="google-icon-wrapper">
-                <i class="fab fa-google"></i>
-              </div>
-              <span>Google Rating</span>
-            </div>
-            <div class="badge-success">
-              <i class="fas fa-check-circle"></i>
-              <span>Excellent</span>
-            </div>
-          </div>
-          <div class="rating-score">
-            <span class="score-number"><?php echo esc_html( $post_google_rating ); ?></span>
-            <div class="rating-score-detail">
-              <div class="star-row">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-            </div>
-          </div>
-          <div class="rating-footer">
-            <div class="rating-location">
-              <i class="fas fa-map-marker-alt"></i>
-              <span><?php echo esc_html( bp_option( 'pharmacy_town', 'Wythenshawe, UK' ) ); ?></span>
-            </div>
-            <a href="#reviews" class="rating-link">View Reviews</a>
-          </div>
-        </div>
+        <?php if ( bp_option( 'google_rating', '' ) ) : ?>
+        <a class="rating-badge rating-label" href="https://g.page/r/CWuIyxl7bV0OEBM">
+          <span class="google-icon-wrapper" aria-hidden="true"><i class="fab fa-google"></i></span>
+          <span>Read Bowland Pharmacy reviews on Google</span>
+        </a>
         <?php endif; ?>
 
         <!-- Text Content -->

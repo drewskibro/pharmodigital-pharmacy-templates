@@ -2254,6 +2254,8 @@
 .article-social-proof-section .rating-badge {
   position: static;
   flex-shrink: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .article-social-proof-content {
