@@ -145,7 +145,11 @@ $phone_link       = dp_phone_link();
       </div>
 
       <?php
-      // Split travel rows into vaccines and antimalarials (item 22).
+      $certificate_routes = array(
+          'Yellow Fever Replacement Certificate' => 'c1r',
+          'Yellow Fever Exemption Certificate'   => 'c1e',
+      );
+      $tv_certificates = array();
       $tv_vaccines = array();
       $tv_malaria  = array();
       if ( have_rows( 'prices_travel' ) ) {
@@ -158,6 +162,9 @@ $phone_link       = dp_phone_link();
               );
               if ( get_sub_field( 'travel_category' ) === 'antimalarial' ) {
                   $tv_malaria[] = $row;
+              } elseif ( isset( $certificate_routes[ $row['name'] ] ) ) {
+                  $row['route'] = $certificate_routes[ $row['name'] ];
+                  $tv_certificates[] = $row;
               } else {
                   $tv_vaccines[] = $row;
               }
@@ -197,6 +204,28 @@ $phone_link       = dp_phone_link();
         </div>
       <?php endif; ?>
 
+      <?php if ( $tv_certificates ) : ?>
+        <div class="prices-subsection">
+          <h3 class="prices-panel-title">Yellow fever certificates</h3>
+          <div class="prices-table-wrap">
+            <table class="prices-table" aria-label="Yellow fever certificate fees">
+              <thead><tr><th scope="col">Service</th><th scope="col" class="prices-table-num">Service fee</th></tr></thead>
+              <tbody>
+                <?php foreach ( $tv_certificates as $tv ) : ?>
+                  <tr>
+                    <td data-label="Service">
+                      <a href="<?php echo esc_url( at_travel_booking_url( $tv['route'], 'price-list' ) ); ?>"><?php echo esc_html( at_travel_appointments()[ $tv['route'] ][0] ); ?></a>
+                      <?php if ( $tv['note'] ) : ?><span class="prices-table-note"><?php echo esc_html( $tv['note'] ); ?></span><?php endif; ?>
+                    </td>
+                    <td data-label="Service fee" class="prices-table-num"><?php echo $tv['perdose'] ? esc_html( $tv['perdose'] ) : '<span class="prices-dash">—</span>'; ?></td>
+                  </tr>
+                <?php endforeach; ?>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      <?php endif; ?>
+
       <?php if ( $tv_malaria ) : ?>
         <div class="prices-subsection prices-subsection--malaria">
           <div class="prices-panel-header">
@@ -226,7 +255,7 @@ $phone_link       = dp_phone_link();
         </div>
       <?php endif; ?>
 
-      <?php if ( ! $tv_vaccines && ! $tv_malaria ) : ?>
+      <?php if ( ! $tv_vaccines && ! $tv_certificates && ! $tv_malaria ) : ?>
         <p class="prices-empty">Travel pricing will appear here once added.</p>
       <?php endif; ?>
     </div>

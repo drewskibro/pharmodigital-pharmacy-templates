@@ -19,6 +19,9 @@ $cases = array(
     'v6-service-hero'   => array( 47536495, 81305704 ),
     't1-article-body'   => array( 86813138 ),
     'v1-article-body'   => array( 47108784 ),
+    'c1r-price-list'    => array( 58201970 ),
+    'c1e-price-list'    => array( 81305610 ),
+    'c1-service-body'   => array( 58201970, 81305610 ),
 );
 foreach ( $cases as $marker => $expected ) {
     $route = at_travel_selected_route( $marker );
@@ -27,7 +30,7 @@ foreach ( $cases as $marker => $expected ) {
         throw new RuntimeException( 'Incorrect calendar or appointment for ' . $marker );
     }
 }
-foreach ( array( null, array( 'v2' ), 'v6i-unknown', 'unknown-service-body' ) as $invalid ) {
+foreach ( array( null, array( 'v2' ), 'v6i-unknown', 'unknown-service-body', 'v1-price-list', 'c1r-article-body', 'c1e-service-hero' ) as $invalid ) {
     if ( '' !== at_travel_selected_route( $invalid ) ) {
         throw new RuntimeException( 'Unexpected marker was accepted' );
     }

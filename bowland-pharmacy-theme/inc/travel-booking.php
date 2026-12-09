@@ -20,6 +20,8 @@ function at_travel_appointments() {
         'v8'  => array( 'Diphtheria, tetanus and polio booster', array( 47536407 ) ),
         't1'  => array( 'Travel consultation', array( 86813138 ) ),
         'c1'  => array( 'Yellow fever replacement or exemption certificate', array( 58201970, 81305610 ) ),
+        'c1r' => array( 'Yellow fever replacement certificate', array( 58201970 ) ),
+        'c1e' => array( 'Yellow fever medical exemption appointment', array( 81305610 ) ),
         'c2'  => array( 'Occupational hepatitis B vaccination', array( 47109341 ) ),
         'c3'  => array( 'Hepatitis B immunity blood test', array( 59509619 ) ),
         'v5c' => array( 'Hepatitis B vaccination for a child', array( 81305482 ) ),
@@ -35,6 +37,9 @@ function at_travel_selected_route( $marker ) {
         return '';
     }
     list( $route, $placement ) = explode( '-', $marker, 2 );
+    if ( in_array( $route, array( 'c1r', 'c1e' ), true ) ) {
+        return 'price-list' === $placement ? $route : '';
+    }
     $placements = array( 'service-hero', 'service-body', 'service-price', 'service-footer', 'article-summary', 'article-body' );
     return isset( at_travel_appointments()[ $route ] ) && in_array( $placement, $placements, true ) ? $route : '';
 }

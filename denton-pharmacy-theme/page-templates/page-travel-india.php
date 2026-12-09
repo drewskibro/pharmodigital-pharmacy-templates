@@ -65,7 +65,7 @@ get_header();
       <?php endwhile; else : ?>
         <div class="india-stat-item">
           <div class="india-stat-icon"><i class="fas fa-syringe"></i></div>
-          <div class="india-stat-content"><p class="india-stat-number">6-8</p><p class="india-stat-label">Vaccines Recommended</p></div>
+          <div class="india-stat-content"><p class="india-stat-number">Itinerary</p><p class="india-stat-label">Review Recommended</p></div>
         </div>
         <div class="india-stat-item">
           <div class="india-stat-icon"><i class="fas fa-calendar-alt"></i></div>
@@ -73,7 +73,7 @@ get_header();
         </div>
         <div class="india-stat-item">
           <div class="india-stat-icon"><i class="fas fa-shield-halved"></i></div>
-          <div class="india-stat-content"><p class="india-stat-number">Full</p><p class="india-stat-label">Protection Available</p></div>
+          <div class="india-stat-content"><p class="india-stat-number">Individual</p><p class="india-stat-label">Advice Available</p></div>
         </div>
       <?php endif; ?>
     </div>
@@ -86,7 +86,7 @@ get_header();
     <div class="india-vaccines-header">
       <h2 class="india-vaccines-title"><?php echo esc_html( dp_field( 'in_vaccines_title', 'Protect yourself in India' ) ); ?></h2>
       <div class="india-vaccines-divider"></div>
-      <p class="india-vaccines-description"><?php echo esc_html( dp_field( 'in_vaccines_description', 'These vaccinations are recommended for most travellers to India' ) ); ?></p>
+      <p class="india-vaccines-description"><?php echo esc_html( dp_field( 'in_vaccines_description', 'Which vaccinations you may need depends on your vaccination record, where you will stay and what you plan to do.' ) ); ?></p>
     </div>
 
     <div class="india-vaccines-grid">
@@ -107,12 +107,12 @@ get_header();
       <?php endwhile; else : ?>
         <?php
         $vaccines = array(
-          array( 'icon' => 'fas fa-virus', 'name' => 'Hepatitis A', 'badge_color' => 'purple', 'badge' => 'Essential', 'short' => 'Protection against contaminated food/water', 'desc' => 'Hepatitis A is highly prevalent in India. This vaccine is essential for all travellers, regardless of accommodation type.' ),
-          array( 'icon' => 'fas fa-bacteria', 'name' => 'Typhoid', 'badge_color' => 'purple', 'badge' => 'Essential', 'short' => 'Critical for food safety', 'desc' => 'Typhoid is common throughout India. Essential for all travellers, especially those visiting rural areas or staying for extended periods.' ),
-          array( 'icon' => 'fas fa-notes-medical', 'name' => 'Hepatitis B', 'badge_color' => 'gray', 'badge' => 'Recommended', 'short' => 'For longer stays or medical procedures', 'desc' => 'Recommended for long-term travellers, those who may need medical treatment, or anyone engaging in activities with blood contact risk.' ),
-          array( 'icon' => 'fas fa-dog', 'name' => 'Rabies', 'badge_color' => 'gray', 'badge' => 'Recommended', 'short' => 'High risk of animal contact', 'desc' => 'India has a high rabies risk. Strongly recommended for all travellers, especially those visiting rural areas or staying for extended periods.' ),
-          array( 'icon' => 'fas fa-mosquito', 'name' => 'Japanese Encephalitis', 'badge_color' => 'gray', 'badge' => 'Rural Areas', 'short' => 'For rural travel and extended stays', 'desc' => 'Recommended if you\'re spending time in rural areas, especially during monsoon season (June-September), or staying for more than a month.' ),
-          array( 'icon' => 'fas fa-syringe', 'name' => 'Tetanus/Diphtheria/Polio', 'badge_color' => 'purple', 'badge' => 'Essential', 'short' => 'Routine vaccination check', 'desc' => 'Ensure your routine UK vaccinations are up to date. A booster may be needed if it\'s been more than 10 years since your last dose.' ),
+          array( 'icon' => 'fas fa-virus', 'name' => 'Hepatitis A', 'badge_color' => 'purple', 'badge' => 'If previously unvaccinated', 'short' => 'Spread through contaminated food or water', 'desc' => 'TravelHealthPro recommends hepatitis A vaccination for travellers to India who have not been vaccinated against hepatitis A before.' ),
+          array( 'icon' => 'fas fa-bacteria', 'name' => 'Typhoid', 'badge_color' => 'purple', 'badge' => 'Most travellers', 'short' => 'Food and water precautions', 'desc' => 'Typhoid vaccination is recommended for most travellers to India, particularly if you will be visiting friends or relatives or staying where food and water hygiene may be poor.' ),
+          array( 'icon' => 'fas fa-notes-medical', 'name' => 'Hepatitis B', 'badge_color' => 'gray', 'badge' => 'Individual risk', 'short' => 'Possible exposure to blood or body fluids', 'desc' => 'Hepatitis B vaccination can be considered for any traveller. It is recommended if your activities or medical history may put you at greater risk, for example through your work, a long stay, visiting family, or if you may need medical or dental treatment during your trip.' ),
+          array( 'icon' => 'fas fa-dog', 'name' => 'Rabies', 'badge_color' => 'gray', 'badge' => 'Some travellers', 'short' => 'Possible contact with animals', 'desc' => 'Ask about rabies vaccination before travel if you will stay for more than a month, work with animals, run or cycle, or may be far from medical care. If an animal bites or scratches you, wash the wound well and get urgent medical advice, even if you have been vaccinated.' ),
+          array( 'icon' => 'fas fa-mosquito', 'name' => 'Japanese Encephalitis', 'badge_color' => 'gray', 'badge' => 'Travel plans', 'short' => 'Time and activities outdoors', 'desc' => 'Tell the pharmacist if you will be staying in an affected area for a month or more, or spending time outdoors in rural areas, especially between dusk and dawn. These details help assess whether Japanese encephalitis vaccination is appropriate for you.' ),
+          array( 'icon' => 'fas fa-syringe', 'name' => 'Tetanus/Diphtheria/Polio', 'badge_color' => 'purple', 'badge' => 'Routine vaccination check', 'short' => 'Check your last dose', 'desc' => 'Check that your routine vaccinations are up to date. If you are travelling where medical care may be limited and your last tetanus dose was more than ten years ago, ask whether a booster is recommended.' ),
         );
         foreach ( $vaccines as $vax ) :
         ?>
@@ -273,7 +273,7 @@ get_header();
       <h2 class="india-cta-title"><?php echo esc_html( dp_field( 'in_cta_title', 'Ready for your India adventure?' ) ); ?></h2>
       <p class="india-cta-description">
         <?php
-        $india_cta_default = 'Book your India travel health consultation at our ' . dp_option( 'pharmacy_town', 'Denton' ) . ' clinic. Get expert advice and all recommended vaccinations in one visit.';
+        $india_cta_default = 'Book your India travel health consultation at our ' . dp_option( 'pharmacy_town', 'Denton' ) . ' clinic. A pharmacist can review your itinerary and discuss the timing of any vaccinations that may be suitable.';
         echo esc_html( dp_field( 'in_cta_description', $india_cta_default ) );
         ?>
       </p>
@@ -298,7 +298,7 @@ get_header();
         </div>
         <div class="india-cta-check">
           <i class="fas fa-shield-virus"></i>
-          <span><?php echo esc_html( dp_field( 'in_cta_check_3', 'All Vaccines Available' ) ); ?></span>
+          <span><?php echo esc_html( dp_field( 'in_cta_check_3', 'Bring your vaccination record if you have it' ) ); ?></span>
         </div>
       </div>
     </div>

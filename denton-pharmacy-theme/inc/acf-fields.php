@@ -6624,7 +6624,7 @@ function dp_register_acf_field_groups() {
         'title'      => 'India — Recommended Vaccinations',
         'fields'     => array(
             array( 'key' => 'field_dp_in_vaccines_title', 'label' => 'Title', 'name' => 'in_vaccines_title', 'type' => 'text', 'default_value' => 'Protect yourself in India' ),
-            array( 'key' => 'field_dp_in_vaccines_desc', 'label' => 'Description', 'name' => 'in_vaccines_description', 'type' => 'text', 'default_value' => 'These vaccinations are recommended for most travellers to India' ),
+            array( 'key' => 'field_dp_in_vaccines_desc', 'label' => 'Description', 'name' => 'in_vaccines_description', 'type' => 'text', 'default_value' => 'Which vaccinations you may need depends on your vaccination record, where you will stay and what you plan to do.' ),
             array(
                 'key' => 'field_dp_in_vaccinations', 'label' => 'Vaccinations', 'name' => 'in_vaccinations', 'type' => 'repeater', 'layout' => 'block', 'min' => 0, 'max' => 10, 'button_label' => 'Add Vaccination',
                 'sub_fields' => array(
@@ -6695,12 +6695,12 @@ function dp_register_acf_field_groups() {
         'title'      => 'India — Final CTA',
         'fields'     => array(
             array( 'key' => 'field_dp_in_cta_title', 'label' => 'Title', 'name' => 'in_cta_title', 'type' => 'text', 'default_value' => 'Ready for your India adventure?' ),
-            array( 'key' => 'field_dp_in_cta_description', 'label' => 'Description', 'name' => 'in_cta_description', 'type' => 'textarea', 'rows' => 2, 'default_value' => 'Book your India travel health consultation at our Denton clinic. Get expert advice and all recommended vaccinations in one visit.' ),
+            array( 'key' => 'field_dp_in_cta_description', 'label' => 'Description', 'name' => 'in_cta_description', 'type' => 'textarea', 'rows' => 2, 'default_value' => 'Book your India travel health consultation at our Denton clinic. A pharmacist can review your itinerary and discuss the timing of any vaccinations that may be suitable.' ),
             array( 'key' => 'field_dp_in_cta_primary_text', 'label' => 'Primary CTA Text', 'name' => 'in_cta_primary_text', 'type' => 'text', 'default_value' => 'Book India Consultation' ),
             array( 'key' => 'field_dp_in_cta_primary_url', 'label' => 'Primary CTA URL', 'name' => 'in_cta_primary_url', 'type' => 'url', 'instructions' => 'Leave blank to use booking page URL.' ),
             array( 'key' => 'field_dp_in_cta_check_1', 'label' => 'Check 1', 'name' => 'in_cta_check_1', 'type' => 'text', 'default_value' => 'Travel Ready' ),
             array( 'key' => 'field_dp_in_cta_check_2', 'label' => 'Check 2', 'name' => 'in_cta_check_2', 'type' => 'text', 'default_value' => 'Expert India Advice' ),
-            array( 'key' => 'field_dp_in_cta_check_3', 'label' => 'Check 3', 'name' => 'in_cta_check_3', 'type' => 'text', 'default_value' => 'All Vaccines Available' ),
+            array( 'key' => 'field_dp_in_cta_check_3', 'label' => 'Check 3', 'name' => 'in_cta_check_3', 'type' => 'text', 'default_value' => 'Bring your vaccination record if you have it' ),
         ),
         'location'   => $in_location,
         'menu_order' => 1540,
