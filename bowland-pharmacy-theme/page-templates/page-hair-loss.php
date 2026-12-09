@@ -180,11 +180,12 @@ get_header();
             <li><i class="fas fa-circle-check"></i> Pharmacy options explained, with their side effects</li>
             <li><i class="fas fa-circle-check"></i> Referral to your GP when that is the right step</li>
           </ul>
+          <p class="hairloss-treatment-text">You can also come in for advice without an appointment.</p>
           <div class="hairloss-treatment-details">
-            <div class="detail"><span class="label">Duration</span><span class="value">No appointment needed</span></div>
+            <div class="detail"><span class="label">Booked appointment</span><span class="value">15 minutes</span></div>
             <div class="detail"><span class="label">Where</span><span class="value">In the pharmacy</span></div>
           </div>
-          <a href="#hair-loss-calendar" class="cta-button secondary-cta hairloss-treatment-btn">Visit in Store</a>
+          <a href="#hair-loss-calendar" class="cta-button secondary-cta hairloss-treatment-btn">Book hair loss advice</a>
         </div>
       <?php endif; ?>
     </div>
@@ -243,8 +244,8 @@ get_header();
         <div class="hairloss-process-card">
           <div class="number">4</div>
           <div class="icon"><i class="fas fa-rotate"></i></div>
-          <h3>Ongoing Support</h3>
-          <p>Regular check-ins to see how you are getting on, check for side effects and decide together whether to carry on</p>
+          <h3>Can I come back for a hair loss review?</h3>
+          <p>Yes. If you start treatment through Bowland Pharmacy, the pharmacist will review how you are getting on before you have more. Before you leave, ask when to come back and how to book your review. At the review you can discuss any changes, side effects, your mood and whether to carry on.</p>
           <span class="time-badge">Reviews at least every 3 months</span>
         </div>
       <?php endif; ?>
@@ -302,7 +303,7 @@ get_header();
             <span class="text">Are there side effects?</span>
             <span class="icon"><i class="fas fa-plus"></i></span>
           </button>
-          <div class="hairloss-faq-content"><p>Like all medicines, the prescription tablet for male pattern hair loss can cause side effects, although not everyone gets them.</p><p><strong>Sexual side effects.</strong> These include lower sex drive, difficulty getting or keeping an erection, and problems with ejaculation, such as less semen. The patient leaflet says these affect up to 1 in 100 men. They may go away with time or when you stop the tablet, but in some men they have carried on after stopping. Please talk to us or your GP if you notice any of these.</p><p><strong>Mood, depression and suicidal thoughts.</strong> The tablet has been linked to low mood, depression and, less often, suicidal thoughts. Before you start, tell our pharmacist if you have ever had depression or suicidal thoughts. If you notice low mood, depression or suicidal thoughts while taking it, stop taking it straight away and contact your doctor or our pharmacist as soon as possible. If you have seriously harmed yourself or feel at risk of serious harm, call 999 straight away. Changes in mood can be hard to spot in yourself, so it helps to tell family or friends that you are taking it.</p><p><strong>Other things to know.</strong> Tell your doctor promptly about any breast changes, such as lumps, pain, swelling or nipple discharge. Women who are pregnant or may become pregnant should not handle crushed or broken tablets. The tablet can lower the result of a PSA blood test, so tell your doctor you take it if you have this test.</p><p><strong>Patient card.</strong> Each pack contains a patient card about these side effects. Please read it, keep it with you, and read the leaflet in the pack. You can report side effects through the MHRA Yellow Card scheme.</p><p><strong>Scalp lotion or foam (sold without a prescription).</strong> Scalp irritation, itching or dryness, headache, and unwanted hair growth on the face or body. Hair shedding can increase for a short time when you start. Stop using it and see a doctor if you get chest pain, a fast heartbeat, faintness or dizziness, sudden weight gain, or swollen hands or feet.</p><p>We'll go through all of this at your consultation.</p></div>
+          <div class="hairloss-faq-content"><p>Like all medicines, the prescription tablet for male pattern hair loss can cause side effects, although not everyone gets them.</p><p><strong>Sexual side effects.</strong> These include lower sex drive, difficulty getting or keeping an erection, and problems with ejaculation, such as less semen. The patient leaflet says these affect up to 1 in 100 men. They may go away with time or when you stop the tablet, but in some men they have carried on after stopping. Please talk to us or your GP if you notice any of these.</p><p><strong>Mood, depression and suicidal thoughts.</strong> The tablet has been linked to low mood, depression and, less often, suicidal thoughts. If you have depression or suicidal thoughts now, or have had them in the past, we cannot supply the tablet. Please tell our pharmacist at your consultation. If you notice low mood, depression or suicidal thoughts while taking it, stop taking it straight away and contact your doctor as soon as possible. If you have seriously harmed yourself or feel at risk of serious harm, call 999 straight away. Changes in mood can be hard to spot in yourself, so it helps to tell family or friends that you are taking it.</p><p><strong>Other things to know.</strong> Tell your doctor promptly about any breast changes, such as lumps, pain, swelling or nipple discharge. Women who are pregnant or may become pregnant should not handle crushed or broken tablets. The tablet can lower the result of a PSA blood test, so tell your doctor you take it if you have this test.</p><p><strong>Patient card.</strong> Each pack contains a patient card about these side effects. Please read it, keep it with you, and read the leaflet in the pack. You can report side effects through the MHRA Yellow Card scheme.</p><p><strong>Scalp lotion or foam (sold without a prescription).</strong> Scalp irritation, itching or dryness, headache, and unwanted hair growth on the face or body. Hair shedding can increase for a short time when you start. Stop using it and see a doctor if you get chest pain, a fast heartbeat, faintness or dizziness, sudden weight gain, or swollen hands or feet.</p><p>We'll go through all of this at your consultation.</p></div>
         </div>
         <div class="hairloss-faq-item">
           <button class="hairloss-faq-btn" onclick="toggleFAQ(this)">

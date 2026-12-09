@@ -128,7 +128,7 @@ $vaccine_name = dp_field('vaccine_name', 'MMR');
         <ul class="mmr-protect-features">
           <li class="mmr-protect-feature">
             <div class="icon"><i class="fas fa-syringe"></i></div>
-            <div class="text"><strong>Two-Dose Course</strong><p>Two injections give full protection. For adults and children aged 18 months or over, the second dose is at least 4 weeks after the first. For children under 18 months, our pharmacist plans the second dose so the course counts as complete, usually at least 3 months later.</p></div>
+            <div class="text"><strong>Two-Dose Course</strong><p>Two doses help protect against measles, mumps and rubella. For adults and children aged 18 months or over, the second dose is at least 4 weeks after the first. For children under 18 months, our pharmacist plans the second dose so the course counts as complete, usually at least 3 months later.</p></div>
           </li>
           <li class="mmr-protect-feature">
             <div class="icon"><i class="fas fa-people-roof"></i></div>
@@ -199,7 +199,7 @@ $vaccine_name = dp_field('vaccine_name', 'MMR');
     <div class="mmr-about-callout">
       <div class="badge"><?php echo esc_html(dp_field('vaccine_callout_badge', 'GOOD TO KNOW')); ?></div>
       <h3><?php echo esc_html(dp_field('vaccine_callout_title', 'Not Sure If You\'re Covered?')); ?></h3>
-      <p><?php echo esc_html(dp_field('vaccine_callout_text', 'Many adults are unsure whether they had both MMR doses as a child. There is no harm in having it again, so if your records are incomplete or uncertain, a catch-up course is a simple way to make sure you are protected.')); ?></p>
+      <p><?php echo esc_html(dp_field('vaccine_callout_text', 'If you are unsure which childhood doses you had, ask your GP surgery to check your record. They can advise whether you need a further dose and can arrange NHS vaccination if needed.')); ?></p>
     </div>
   </div>
 </section>
@@ -268,7 +268,7 @@ $vaccine_name = dp_field('vaccine_name', 'MMR');
         <span class="section-badge-text"><?php echo esc_html(dp_field('vaccine_pricing_badge', 'TRANSPARENT PRICING')); ?></span>
       </div>
       <h2 class="mmr-pricing-title"><?php echo esc_html(dp_field('vaccine_pricing_title', 'MMR Vaccination Pricing')); ?></h2>
-      <p class="mmr-pricing-desc"><?php echo esc_html(dp_field('vaccine_pricing_desc', 'Pay per dose, or save with the full course')); ?></p>
+      <p class="mmr-pricing-desc"><?php echo esc_html(dp_field('vaccine_pricing_desc', 'Price per dose and for the full course')); ?></p>
     </div>
 
     <div class="mmr-pricing-grid">
@@ -327,8 +327,8 @@ $vaccine_name = dp_field('vaccine_name', 'MMR');
     </div>
 
     <div class="mmr-faq-list">
-      <div class="mmr-faq-item"><button class="mmr-faq-btn" onclick="toggleFAQ(this)"><span class="num">01</span><span class="text">How many doses are needed?</span><i class="fas fa-plus icon"></i></button><div class="mmr-faq-content"><p>Two doses give full protection. For adults and children aged 18 months or over, the second dose is at least 4 weeks after the first. For children under 18 months, our pharmacist plans the second dose so the course counts as complete, usually at least 3 months later.</p></div></div>
-      <div class="mmr-faq-item"><button class="mmr-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">Can adults have the MMR vaccine?</span><i class="fas fa-plus icon"></i></button><div class="mmr-faq-content"><p>Yes — at any age if you were never vaccinated or are unsure of your history. There's no harm in having it again.</p></div></div>
+      <div class="mmr-faq-item"><button class="mmr-faq-btn" onclick="toggleFAQ(this)"><span class="num">01</span><span class="text">How many doses are needed?</span><i class="fas fa-plus icon"></i></button><div class="mmr-faq-content"><p>Two doses help protect against measles, mumps and rubella. For adults and children aged 18 months or over, the second dose is at least 4 weeks after the first. For children under 18 months, our pharmacist plans the second dose so the course counts as complete, usually at least 3 months later.</p></div></div>
+      <div class="mmr-faq-item"><button class="mmr-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">Can adults have the MMR vaccine?</span><i class="fas fa-plus icon"></i></button><div class="mmr-faq-content"><p>Yes. If you have not had two doses, or are unsure what you had, your GP surgery can check your record and arrange NHS vaccination if you need it. You can also book a private appointment, where a pharmacist will check the vaccine is suitable for you.</p></div></div>
       <div class="mmr-faq-item"><button class="mmr-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">Is the vaccine safe?</span><i class="fas fa-plus icon"></i></button><div class="mmr-faq-content"><p>MMR has been used in the UK since 1988 and has a well-established safety record. Most side effects are mild and short-lived.</p></div></div>
       <div class="mmr-faq-item"><button class="mmr-faq-btn" onclick="toggleFAQ(this)"><span class="num">04</span><span class="text">Are there any side effects?</span><i class="fas fa-plus icon"></i></button><div class="mmr-faq-content"><p>Usually mild — a mild fever, a faint rash, or swelling at the injection site, which soon settle. Serious side effects are rare.</p></div></div>
       <div class="mmr-faq-item"><button class="mmr-faq-btn" onclick="toggleFAQ(this)"><span class="num">05</span><span class="text">How soon before travel should I have it?</span><i class="fas fa-plus icon"></i></button><div class="mmr-faq-content"><p>As early as possible — ideally several weeks before travel, especially if you're visiting an area with active measles outbreaks. Babies under 12 months should speak to their GP.</p></div></div>
