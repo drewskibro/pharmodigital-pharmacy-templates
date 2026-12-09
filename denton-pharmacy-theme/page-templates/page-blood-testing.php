@@ -159,7 +159,7 @@ if ( ! empty( $bt_mr_ids ) ) :
         $bt_tests = get_post_meta( $bt_pid, 'tsbt_tests', true );
         $bt_acuity = get_post_meta( $bt_pid, 'bt_acuity_type_id', true );
       ?>
-        <article class="bt-featured-card">
+        <article id="blood-test-<?php echo esc_attr( $bt_pid ); ?>" class="bt-featured-card">
           <span class="bt-featured-ribbon"><i class="fas fa-star"></i> Most Requested</span>
           <div class="bt-featured-card-head">
             <?php if ( $bt_code ) : ?><span class="bt-featured-code"><?php echo esc_html( $bt_code ); ?></span><?php endif; ?>
@@ -198,7 +198,9 @@ if ( ! empty( $bt_mr_ids ) ) :
       <p class="bloodtest-tests-description"><?php echo esc_html( dp_field( 'bt_tests_description', 'We offer a comprehensive range of blood tests to help you monitor your health, diagnose conditions, and gain peace of mind — all without a GP referral.' ) ); ?></p>
     </div>
 
-    <?php echo do_shortcode( '[ts_blood_tests]' ); ?>
+    <div id="blood-test-catalogue">
+      <?php echo do_shortcode( '[ts_blood_tests]' ); ?>
+    </div>
   </div>
 </section>
 

@@ -1138,6 +1138,11 @@
   gap: 1.5rem;
 }
 
+.bt-featured-card,
+#blood-test-catalogue {
+  scroll-margin-top: calc(var(--nav-height, 80px) + 1rem);
+}
+
 .bt-featured-card {
   position: relative;
   display: flex;
