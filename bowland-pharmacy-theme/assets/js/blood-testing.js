@@ -58,6 +58,24 @@ function toggleBloodTestFAQ(button) {
   var list = document.getElementById('tsbt-list');
   var appointmentTypes = catalogue ? JSON.parse(catalogue.dataset.appointmentTypes || '{}') : {};
   var generalType = '59509551';
+  // Acuity "*Blood Test" form: the drop-down list (listField) and the free
+  // text box (boxField). A listed test sets the list and leaves the box empty;
+  // any other test sets "Another test" and puts the test in the box.
+  var boxField = '19120441';
+  var listField = '19561985';
+  var otherTest = 'Another test (type it in the box below)';
+  var listChoices = {"LIP":"Cholesterol lipid profile (LIP)","GHB":"HbA1c blood sugar test (GHB)","VTD":"Vitamin D (VTD)","TF2":"Full thyroid profile (TF2)","ISP":"Iron Status Profile (ISP)","ML7":"Well Man Premier Plus (ML7)","ML8":"Well Woman Premier Plus (ML8)","TESTP":"Testosterone Plus Profile (TESTP)","FMP":"Menopause Hormone Profile (FMP)","AL3":"Allergy Complete (AL3)","ANE":"Anaemia Profile (ANE)","AGE":"Biological age blood test (AGE)","BG":"Blood group test (BG)","SH4":"Blood test for HIV and hepatitis B and C and syphilis (SH4)","TER":"Extended male hormone profile with PSA (TER)","FIP":"Female hormone profile (FIP)","FBC":"Full blood count (FBC)","ML1":"General Health Profile (ML1)","HHP":"Heart Health Profile (HHP)","HBI":"Hepatitis B immunity (HBI)","KF":"Kidney function (KF)","LFT":"Liver function (LFT)","MHP":"Male Hormone Profile (MHP)","IMP":"Men\u0027s health blood profile with PSA (IMP)","ML2P":"Premier Health Profile (ML2P)","PR2":"Prostate profile with PSA (PR2)","MLSB":"Sports Fitness Profile (MLSB)","MLSH":"Sports Hormone Profile (MLSH)","TF":"Thyroid check TSH and free T4 (TF)","TP":"Tiredness and Fatigue Profile (TP)","NHU":"Ultimate Athlete profile with PSA (NHU)","B12":"Vitamin B12 (B12)","VP":"Vitamin Profile (VP)","VPM":"Vitamins and Minerals Profile (VPM)","WLM":"Weight and metabolic profile (WLM)","ML6":"Well Person Premier Plus (ML6)"};
+
+  function setGeneralTest(url, test) {
+    var code = String(test || '').split(' · ')[0].trim().toUpperCase();
+    if (Object.prototype.hasOwnProperty.call(listChoices, code)) {
+      url.searchParams.set('field:' + listField, listChoices[code]);
+      url.searchParams.delete('field:' + boxField);
+    } else {
+      url.searchParams.set('field:' + listField, otherTest);
+      url.searchParams.set('field:' + boxField, test);
+    }
+  }
 
   function bindBooking(control, type, test) {
     control.addEventListener('click', function (event) {
@@ -65,7 +83,7 @@ function toggleBloodTestFAQ(button) {
       // Keep the selection in Bowland's existing booking frame.
       var url = new URL(categoryUrl);
       url.searchParams.set('appointmentType', type);
-      if (type === generalType) url.searchParams.set('field:19120441', test);
+      if (type === generalType) setGeneralTest(url, test);
       frame.src = url.href;
       selection.textContent = 'Selected: ' + test;
       var clear = document.createElement('span');
