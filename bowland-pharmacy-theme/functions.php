@@ -1005,6 +1005,15 @@ function bowland_pharmacy_add_consultation_closer( $content ) {
         }
     }
 
+    // Posts that make no same day promise in the closer (Ahmed's yes to the question pack,
+    // 10 Dec 2026, fix G): 888 is the yellow fever guide. Other posts keep the usual lines.
+    $no_same_day_posts   = array( 888 );
+    $no_same_day         = in_array( (int) get_the_ID(), $no_same_day_posts, true );
+    $closer_availability = $no_same_day
+        ? 'Check online for the next available appointment, or call us on 0161 998 7114.'
+        : 'Same-day and next-day appointments usually available.';
+    $closer_first_trust  = $no_same_day ? 'Book online' : 'Same-Day Appointments';
+
     // Build the HTML
     $avatar_html = '';
     if ( $reviewer_avatar ) {
@@ -1033,7 +1042,7 @@ function bowland_pharmacy_add_consultation_closer( $content ) {
     $closer .= '    </div>';
     $closer .= '    <div class="article-closer-action">';
     $closer .= '      <p class="article-closer-title">Ready to take the next step?</p>';
-    $closer .= '      <p class="article-closer-description">Book your consultation with ' . esc_html( $pharmacy_name ) . ' in ' . esc_html( $pharmacy_town ) . '. Same-day and next-day appointments usually available.</p>';
+    $closer .= '      <p class="article-closer-description">Book your consultation with ' . esc_html( $pharmacy_name ) . ' in ' . esc_html( $pharmacy_town ) . '. ' . esc_html( $closer_availability ) . '</p>';
     $closer .= '      <div class="article-closer-buttons">';
     $closer .= '        <a href="' . esc_url( at_travel_article_route() ? at_travel_booking_url( 't1', 'article-body' ) : $booking_url ) . '" class="cta-button primary-cta article-closer-book">';
     $closer .= '          Book a Consultation';
@@ -1047,7 +1056,7 @@ function bowland_pharmacy_add_consultation_closer( $content ) {
     $closer .= '    </div>';
     $closer .= '  </div>';
     $closer .= '  <div class="article-closer-trust">';
-    $closer .= '    <span class="article-closer-trust-item"><i class="fas fa-check-circle"></i> Same-Day Appointments</span>';
+    $closer .= '    <span class="article-closer-trust-item"><i class="fas fa-check-circle"></i> ' . esc_html( $closer_first_trust ) . '</span>';
     $closer .= '    <span class="article-closer-trust-item"><i class="fas fa-check-circle"></i> No GP Referral Needed</span>';
     $closer .= '    <span class="article-closer-trust-item"><i class="fas fa-check-circle"></i> Face-to-Face Consultations</span>';
     $closer .= '  </div>';

@@ -162,7 +162,7 @@ $pharmacy_town     = dp_option( 'pharmacy_town', 'Denton' );
       <h2 class="travel-services-title">
         <?php echo esc_html( dp_field( 'th_services_title_highlight', 'Everything you need' ) ); ?> <?php echo esc_html( dp_field( 'th_services_title_rest', 'for safe travel' ) ); ?>
       </h2>
-      <p class="travel-services-description"><?php echo esc_html( dp_field( 'th_services_description', 'From expert consultations to vaccinations and yellow fever certificates' ) ); ?></p>
+      <p class="travel-services-description"><?php echo esc_html( dp_field( 'th_services_description', 'From pharmacist consultations to travel vaccinations and yellow fever certificates' ) ); ?></p>
     </div>
 
     <div class="travel-services-grid">
@@ -407,7 +407,7 @@ $pharmacy_town     = dp_option( 'pharmacy_town', 'Denton' );
       <?php
       $steps = array(
         array( 'title' => 'Book Consultation', 'desc' => 'Book your appointment online or call us. The NHS advises getting travel health advice at least 4 to 6 weeks before you go. If you travel sooner, we can still help.', 'icon' => 'fas fa-calendar-check', 'meta_icon' => 'fas fa-clock', 'meta_text' => 'Book online 24/7' ),
-        array( 'title' => 'Consultation & Vaccination', 'desc' => 'Meet with our pharmacist to discuss your itinerary and health history. We\'ll administer necessary vaccinations and provide health advice.', 'icon' => 'fas fa-user-doctor', 'meta_icon' => 'fas fa-check-circle', 'meta_text' => 'Safe & professional' ),
+        array( 'title' => 'Consultation & Vaccination', 'desc' => 'Meet with our pharmacist to discuss your itinerary and health history. We\'ll administer necessary vaccinations and provide health advice.', 'icon' => 'fas fa-user-doctor', 'meta_icon' => 'fas fa-check-circle', 'meta_text' => 'Professional and pharmacist led' ),
         array( 'title' => 'Travel with Confidence', 'desc' => 'Leave with your vaccination record card and any necessary medication (like antimalarials).', 'icon' => 'fas fa-plane-departure', 'meta_icon' => 'fas fa-passport', 'meta_text' => 'Yellow fever certificates' ),
       );
       foreach ( $steps as $i => $step ) :
@@ -524,8 +524,8 @@ $pharmacy_town     = dp_option( 'pharmacy_town', 'Denton' );
         <?php
         $faqs = array(
           array( 'q' => 'When should I book my travel vaccinations?', 'a' => 'The NHS advises getting travel health advice at least 4 to 6 weeks before you go. Some vaccinations require multiple doses over a few weeks to be fully effective. However, we can often accommodate last-minute travellers, so please contact us even if you\'re travelling sooner.' ),
-          array( 'q' => 'Do I need a yellow fever certificate?', 'a' => 'Some countries require an International Certificate of Vaccination or Prophylaxis (ICVP) for yellow fever as a condition of entry. We are a designated Yellow Fever Vaccination Centre and can provide this official certificate. We\'ll advise you on the specific requirements for your destination during your consultation.' ),
-          array( 'q' => 'What should I bring to my appointment?', 'a' => 'Please bring details of your itinerary (countries, regions, duration), any previous vaccination records, and a list of current medications. This helps us provide the most accurate and safe advice for your trip.' ),
+          array( 'q' => 'Do I need a yellow fever certificate?', 'a' => 'Some countries require an International Certificate of Vaccination or Prophylaxis (ICVP) for yellow fever as a condition of entry. We are a designated Yellow Fever Vaccination Centre and can provide this certificate. We\'ll advise you on the specific requirements for your destination during your consultation.' ),
+          array( 'q' => 'What should I bring to my appointment?', 'a' => 'Please bring details of your itinerary (countries, regions, duration), any previous vaccination records, and a list of current medications. This helps us provide advice that fits your trip.' ),
           array( 'q' => 'Do you provide malaria tablets?', 'a' => 'If your trip has a malaria risk, the pharmacist explains how to avoid mosquito bites and whether you need malaria prevention tablets. If you do, we supply them only after a consultation, and only if the pharmacist confirms they are suitable for you.' ),
         );
         foreach ( $faqs as $i => $faq ) :
@@ -568,7 +568,7 @@ $pharmacy_town     = dp_option( 'pharmacy_town', 'Denton' );
         </div>
         <div class="travel-cta-badge">
           <i class="fas fa-calendar-check"></i>
-          <span><?php echo esc_html( dp_field( 'th_cta_badge_3', 'Same Day Service' ) ); ?></span>
+          <span><?php echo esc_html( dp_field( 'th_cta_badge_3', 'Book online' ) ); ?></span>
         </div>
       </div>
       <h2 class="travel-cta-title"><?php echo esc_html( dp_field( 'th_cta_title', 'Ready to protect your travels?' ) ); ?></h2>
