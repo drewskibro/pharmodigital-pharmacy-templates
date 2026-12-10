@@ -41,7 +41,7 @@ $company_reg       = dp_option( 'company_registration', '14519140' );
 $sp_name           = dp_option( 'superintendent_pharmacist', 'Ahmed Nizar Al-Liabi' );
 $sp_gphc           = dp_option( 'superintendent_gphc_number', '2208502' );
 $sp_register_url   = 'https://www.pharmacyregulation.org/registers/pharmacist/' . rawurlencode( $sp_gphc );
-$established       = dp_option( 'established_year', '2024' );
+$established       = dp_option( 'established_year', '2023' );
 
 $tagline = dp_option( 'footer_tagline', 'Your trusted partner in health and wellness across Denton, Manchester, and beyond.' );
 ?>

@@ -3556,7 +3556,7 @@ function bp_register_acf_field_groups() {
             array( 'key' => 'field_bp_th_services_badge', 'label' => 'Badge Text', 'name' => 'th_services_badge', 'type' => 'text', 'default_value' => 'COMPREHENSIVE TRAVEL HEALTH' ),
             array( 'key' => 'field_bp_th_services_title_highlight', 'label' => 'Title Highlight (gradient)', 'name' => 'th_services_title_highlight', 'type' => 'text', 'default_value' => 'Everything you need' ),
             array( 'key' => 'field_bp_th_services_title_rest', 'label' => 'Title (after highlight)', 'name' => 'th_services_title_rest', 'type' => 'text', 'default_value' => 'for safe travel' ),
-            array( 'key' => 'field_bp_th_services_description', 'label' => 'Description', 'name' => 'th_services_description', 'type' => 'text', 'default_value' => 'From expert consultations to vaccinations and yellow fever certificates' ),
+            array( 'key' => 'field_bp_th_services_description', 'label' => 'Description', 'name' => 'th_services_description', 'type' => 'text', 'default_value' => 'From pharmacist consultations to travel vaccinations and yellow fever certificates' ),
             array(
                 'key'          => 'field_bp_th_services',
                 'label'        => 'Service Cards',

@@ -50,7 +50,7 @@ $vaccine_name = bp_field('vaccine_name', 'Meningitis ACWY');
         <div class="meningitis-acwy-hero-trust">
           <div class="meningitis-acwy-hero-trust-item"><i class="fas fa-syringe"></i><span>Single Dose</span></div>
           <div class="meningitis-acwy-hero-trust-item"><i class="fas fa-shield-virus"></i><span>Covers A, C, W &amp; Y</span></div>
-          <div class="meningitis-acwy-hero-trust-item"><i class="fas fa-plane"></i><span>Hajj &amp; Umrah Accepted</span></div>
+          <div class="meningitis-acwy-hero-trust-item"><i class="fas fa-plane"></i><span>For Hajj and Umrah travel</span></div>
         </div>
       </div>
 
@@ -74,7 +74,7 @@ $vaccine_name = bp_field('vaccine_name', 'Meningitis ACWY');
             <ul class="meningitis-acwy-trust-card-list">
               <li><i class="fas fa-check"></i> <span>Covers groups A, C, W &amp; Y</span></li>
               <li><i class="fas fa-check"></i> <span>Travel certificate included</span></li>
-              <li><i class="fas fa-check"></i> <span>Accepted for Hajj and Umrah for 5 years (conjugate vaccine)</span></li>
+              <li><i class="fas fa-check"></i> <span>For Hajj and Umrah, have the vaccine at least 10 days before you arrive in Saudi Arabia.</span></li>
             </ul>
             <div class="meningitis-acwy-trust-card-footer">
               <i class="fas fa-shield-halved"></i>
@@ -280,7 +280,7 @@ $vaccine_name = bp_field('vaccine_name', 'Meningitis ACWY');
           <li><i class="fas fa-check"></i> Covers groups A, C, W &amp; Y</li>
           <li><i class="fas fa-check"></i> Administration by our pharmacist</li>
           <li><i class="fas fa-check"></i> Travel certificate included</li>
-          <li><i class="fas fa-check"></i> Accepted for Hajj and Umrah for 5 years (conjugate vaccine)</li>
+          <li><i class="fas fa-check"></i> For Hajj and Umrah, have the vaccine at least 10 days before you arrive in Saudi Arabia.</li>
         </ul>
         <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="cta-button primary-cta">Book Now</a>
       </div>

@@ -75,7 +75,7 @@ $vaccine_name = bp_field('vaccine_name', 'Corporate Vaccinations');
             <div class="corporate-trust-card-divider"></div>
             <ul class="corporate-trust-card-list">
               <li><i class="fas fa-check"></i> <span>On-site or at our clinic</span></li>
-              <li><i class="fas fa-check"></i> <span>Bulk discounts for 10+ staff</span></li>
+              <li><i class="fas fa-check"></i> <span>Written group quotes</span></li>
               <li><i class="fas fa-check"></i> <span>Records &amp; certificates for HR</span></li>
             </ul>
             <div class="corporate-trust-card-footer">
@@ -138,7 +138,7 @@ $vaccine_name = bp_field('vaccine_name', 'Corporate Vaccinations');
           </li>
           <li class="corporate-protect-feature">
             <div class="icon"><i class="fas fa-tags"></i></div>
-            <div class="text"><strong>Bulk Discounts</strong><p>Special pricing for 10+ employees, with bespoke quotes for larger groups.</p></div>
+            <div class="text"><strong>Written Group Quotes</strong><p>Contact us for a written group quote; any discount is agreed in that quote.</p></div>
           </li>
         </ul>
 
@@ -281,7 +281,7 @@ $vaccine_name = bp_field('vaccine_name', 'Corporate Vaccinations');
         </div>
         <ul class="corporate-pricing-includes">
           <li><i class="fas fa-check"></i> Bespoke pricing for your team size</li>
-          <li><i class="fas fa-check"></i> Bulk discounts for 10+ employees</li>
+          <li><i class="fas fa-check"></i> Any discount agreed in your written quote</li>
           <li><i class="fas fa-check"></i> On-site or in-clinic delivery</li>
           <li><i class="fas fa-check"></i> Records &amp; certificates for HR</li>
         </ul>
@@ -289,7 +289,7 @@ $vaccine_name = bp_field('vaccine_name', 'Corporate Vaccinations');
       </div>
     </div>
 
-    <p class="corporate-pricing-note"><?php echo esc_html(bp_field('vaccine_price_note', 'Pricing is tailored to your team size, the vaccines needed and your preferred delivery method. Bulk discounts apply for 10+ employees. Contact us for a fast, no-obligation quote.')); ?></p>
+    <p class="corporate-pricing-note"><?php echo esc_html(bp_field('vaccine_price_note', 'Pricing is tailored to your team size, the vaccines needed and your preferred delivery method. Contact us for a written group quote; any discount is agreed in that quote.')); ?></p>
   </div>
 </section>
 
@@ -307,7 +307,7 @@ $vaccine_name = bp_field('vaccine_name', 'Corporate Vaccinations');
 
     <div class="corporate-details-grid">
       <div class="corporate-detail-card"><div class="icon"><i class="fas fa-phone"></i></div><h3>1. Get in Touch</h3><p>Tell us your team size, the vaccines you need and your preferred delivery method.</p></div>
-      <div class="corporate-detail-card"><div class="icon"><i class="fas fa-file-signature"></i></div><h3>2. Tailored Quote</h3><p>We send a fast, transparent quote with no hidden charges, plus bulk discounts for 10+.</p></div>
+      <div class="corporate-detail-card"><div class="icon"><i class="fas fa-file-signature"></i></div><h3>2. Tailored Quote</h3><p>We send a written quote. Any discount is agreed in that quote, and we confirm the full price before we start.</p></div>
       <div class="corporate-detail-card"><div class="icon"><i class="fas fa-calendar-check"></i></div><h3>3. We Schedule</h3><p>We agree dates that work around your operations — on-site or at our clinic.</p></div>
       <div class="corporate-detail-card"><div class="icon"><i class="fas fa-syringe"></i></div><h3>4. We Vaccinate</h3><p>Our GPhC-registered team vaccinates your staff quickly and professionally.</p></div>
       <div class="corporate-detail-card"><div class="icon"><i class="fas fa-file-medical"></i></div><h3>5. Records for HR</h3><p>Every employee gets a certificate, and you receive full records for compliance.</p></div>
@@ -329,10 +329,11 @@ $vaccine_name = bp_field('vaccine_name', 'Corporate Vaccinations');
 
     <div class="corporate-faq-list">
       <div class="corporate-faq-item"><button class="corporate-faq-btn" onclick="toggleFAQ(this)"><span class="num">01</span><span class="text">Do you come to our workplace?</span><i class="fas fa-plus icon"></i></button><div class="corporate-faq-content"><p>Yes. A qualified nurse can run an on-site clinic at your premises. Alternatively, your team can attend our Wythenshawe pharmacy at flexible times.</p></div></div>
-      <div class="corporate-faq-item"><button class="corporate-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">What size teams do you cover?</span><i class="fas fa-plus icon"></i></button><div class="corporate-faq-content"><p>Any size — from a handful of staff to several hundred. Bulk discounts apply for groups of 10 or more.</p></div></div>
+      <div class="corporate-faq-item"><button class="corporate-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">What size teams do you cover?</span><i class="fas fa-plus icon"></i></button><div class="corporate-faq-content"><p>Any size, from a handful of staff to several hundred. Contact us for a written group quote; any discount is agreed in that quote.</p></div></div>
       <div class="corporate-faq-item"><button class="corporate-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">Which vaccines can you provide?</span><i class="fas fa-plus icon"></i></button><div class="corporate-faq-content"><p>Over 50, including seasonal flu, COVID-19 boosters, travel vaccinations and occupational hepatitis B, plus blood testing and health screening.</p></div></div>
       <div class="corporate-faq-item"><button class="corporate-faq-btn" onclick="toggleFAQ(this)"><span class="num">04</span><span class="text">Do you provide records for HR?</span><i class="fas fa-plus icon"></i></button><div class="corporate-faq-content"><p>Yes. Every employee receives a certificate, and we provide full vaccination records for HR and compliance.</p></div></div>
       <div class="corporate-faq-item"><button class="corporate-faq-btn" onclick="toggleFAQ(this)"><span class="num">05</span><span class="text">How do we get started?</span><i class="fas fa-plus icon"></i></button><div class="corporate-faq-content"><p>Request a quote with your team size, the vaccines you need and your preferred delivery method — we'll respond quickly with a tailored proposal.</p></div></div>
+      <div class="corporate-faq-item"><button class="corporate-faq-btn" onclick="toggleFAQ(this)"><span class="num">06</span><span class="text">Do you offer group or team discounts?</span><i class="fas fa-plus icon"></i></button><div class="corporate-faq-content"><p>Contact us for a written group quote; any discount is agreed in that quote. Tell us how many people need vaccinating, which vaccines or services you need, and whether you would prefer us on site or at our clinic. To start, call <a href="tel:01619987114">0161 998 7114</a> or send an enquiry through <a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">our contact page</a>.</p></div></div>
     </div>
   </div>
 </section>
@@ -375,7 +376,7 @@ $vaccine_name = bp_field('vaccine_name', 'Corporate Vaccinations');
     <div class="corporate-cta-content">
       <div class="corporate-cta-badges">
         <span class="badge">On-Site or In-Clinic</span>
-        <span class="badge">Bulk Discounts</span>
+        <span class="badge">Written Quotes</span>
         <span class="badge">Fast Response</span>
       </div>
 
