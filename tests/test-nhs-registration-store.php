@@ -3,9 +3,10 @@
  * Run: php tests/test-nhs-registration-store.php
  *
  * Denton and Bowland NHS prescription registration form (inc/nhs-registration.php):
- * answers are kept in a private record, the email carries none of them, the record
- * is deleted after 2 years by a daily scheduled task, and the medication question
- * has gone. WordPress is replaced by small in-memory fakes; each theme runs in its
+ * answers are kept in a private record, the email carries none of them, nothing is
+ * deleted automatically (at 2 years a record is "Due for deletion" until an administrator
+ * deletes it, and an administrator can hold one off that list), and the medication
+ * question has gone. WordPress is replaced by small in-memory fakes; each theme runs in its
  * own PHP process. The last part reads the changed templates as text and renders
  * the three legal pages, so no draft marker or third-party font address ships.
  * The access cases check that administrators and the branch login (its own role) can
@@ -75,8 +76,10 @@ function t_reset() {
         'pagenow'    => '',
         'submenus'   => array(),
         'user_obj'   => (object) array( 'ID' => 7, 'display_name' => 'Jo Smith' ),
+        'doing'      => null,
     );
     $_POST   = array();
+    $_GET    = array();
     $_SERVER = array( 'REMOTE_ADDR' => '203.0.113.7' );
 }
 
@@ -85,6 +88,11 @@ function add_filter( $hook, $callback, $priority = 10, $args = 1 ) { $GLOBALS['T
 function do_action( $hook ) {
     foreach ( isset( $GLOBALS['T']['actions'][ $hook ] ) ? $GLOBALS['T']['actions'][ $hook ] : array() as $cb ) {
         call_user_func( $cb );
+    }
+}
+function do_action_ref( $hook, $arg ) {
+    foreach ( isset( $GLOBALS['T']['actions'][ $hook ] ) ? $GLOBALS['T']['actions'][ $hook ] : array() as $cb ) {
+        call_user_func( $cb, $arg );
     }
 }
 function register_post_type( $type, $args ) { $GLOBALS['T']['post_types'][ $type ] = $args; }
@@ -145,22 +153,54 @@ function wp_insert_post( $args, $wp_error = false ) {
 }
 function update_post_meta( $id, $key, $value ) { $GLOBALS['T']['meta'][ $id ][ $key ] = $value; }
 function get_post_meta( $id, $key, $single = false ) { return isset( $GLOBALS['T']['meta'][ $id ][ $key ] ) ? $GLOBALS['T']['meta'][ $id ][ $key ] : ''; }
+/** A small WP_Query: post type, status ('any' leaves out the bin), an inclusive date_query on post_date_gmt and a NOT EXISTS meta_query. */
+function t_query_matches( $p, $q ) {
+    if ( $p['post_type'] !== $q['post_type'] ) {
+        return false;
+    }
+    $statuses = (array) ( $q['post_status'] ?? 'any' );
+    $status   = $p['post_status'] ?? 'private';
+    if ( ! in_array( $status, $statuses, true ) && ! ( in_array( 'any', $statuses, true ) && 'trash' !== $status ) ) {
+        return false;
+    }
+    foreach ( (array) ( $q['date_query'] ?? array() ) as $d ) {
+        if ( 'post_date_gmt' !== $d['column'] || true !== $d['inclusive'] ) {
+            throw new Exception( 'due must compare post_date_gmt inclusively' );
+        }
+        if ( $p['post_date_gmt'] > $d['before'] ) {
+            return false;
+        }
+    }
+    foreach ( (array) ( $q['meta_query'] ?? array() ) as $m ) {
+        if ( 'NOT EXISTS' !== $m['compare'] ) {
+            throw new Exception( 'unexpected meta_query' );
+        }
+        if ( isset( $GLOBALS['T']['meta'][ $p['ID'] ][ $m['key'] ] ) ) {
+            return false;
+        }
+    }
+    return true;
+}
 function get_posts( $q ) {
-    if ( ! in_array( 'trash', (array) $q['post_status'], true ) || ! in_array( 'any', (array) $q['post_status'], true ) ) {
-        throw new Exception( 'purge must look at every status, the bin included' );
-    }
-    $before = $q['date_query'][0]['before'];
-    if ( 'post_date_gmt' !== $q['date_query'][0]['column'] || true !== $q['date_query'][0]['inclusive'] ) {
-        throw new Exception( 'purge must compare post_date_gmt inclusively' );
-    }
     $ids = array();
     foreach ( $GLOBALS['T']['posts'] as $id => $p ) {
-        if ( $p['post_type'] === $q['post_type'] && $p['post_date_gmt'] <= $before ) {
+        if ( t_query_matches( $p, $q ) ) {
             $ids[] = $id;
         }
     }
-    return array_slice( $ids, 0, $q['posts_per_page'] );
+    return -1 === (int) $q['posts_per_page'] ? $ids : array_slice( $ids, 0, $q['posts_per_page'] );
 }
+class T_Query {
+    public $vars;
+    public $main;
+    public function __construct( $vars, $main = true ) { $this->vars = $vars; $this->main = $main; }
+    public function get( $k ) { return isset( $this->vars[ $k ] ) ? $this->vars[ $k ] : ''; }
+    public function set( $k, $v ) { $this->vars[ $k ] = $v; }
+    public function is_main_query() { return $this->main; }
+}
+function is_admin() { return true; }
+function doing_action( $hook ) { return isset( $GLOBALS['T']['doing'] ) && $hook === $GLOBALS['T']['doing']; }
+function delete_post_meta( $id, $key ) { unset( $GLOBALS['T']['meta'][ $id ][ $key ] ); return true; }
 function wp_delete_post( $id, $force = false ) {
     if ( true !== $force ) {
         throw new Exception( 'registrations must be deleted outright, not sent to the bin' );
@@ -172,7 +212,10 @@ function wp_delete_post( $id, $force = false ) {
     return true;
 }
 function get_post_field( $field, $post ) { return $GLOBALS['T']['posts'][ is_object( $post ) ? $post->ID : $post ][ $field ]; }
-function get_post( $id ) { return isset( $GLOBALS['T']['posts'][ $id ] ) ? (object) $GLOBALS['T']['posts'][ $id ] : null; }
+function get_post( $id ) {
+    $id = is_object( $id ) ? $id->ID : $id;
+    return isset( $GLOBALS['T']['posts'][ $id ] ) ? (object) $GLOBALS['T']['posts'][ $id ] : null;
+}
 function wp_get_current_user() { return $GLOBALS['T']['user_obj']; }
 function wp_create_nonce( $action ) { return 'ok:' . $action; }
 class T_Die extends Exception {}
@@ -380,7 +423,9 @@ function run_theme_cases( $slug, $P ) {
         call_user_func( $sub['cb'] );
         $html = ob_get_clean();
         t_assert( false !== strpos( $html, 'Mark as set up' ) && false !== strpos( $html, 'PMR' ), 'help page explains Mark as set up' );
-        t_assert( false !== strpos( $html, 'kept for 2 years and then deleted automatically' ), 'help page gives the 2 years' );
+        t_assert( false !== strpos( $html, 'Registrations are kept for 2 years, then reviewed by an administrator and deleted. Only administrators can delete a registration.' ), 'help page gives the 2 years and the review' );
+        t_assert( false !== strpos( $html, 'its Status shows "Due for deletion". An administrator can press "Hold"' ), 'help page explains Due for deletion and Hold' );
+        t_assert( false === stripos( $html, 'automatically' ), 'help page no longer says deleted automatically' );
         t_assert( false !== strpos( $html, 'Only administrators can delete a registration.' ), 'help page says only administrators delete' );
         t_assert( false === strpos( $html, 'Delete this registration now' ) && false === strpos( $html, '14 days' ), 'old delete wording gone' );
         t_assert( false === strpos( $html, ' - ' ) && false === strpos( $html, '—' ) && false === strpos( $html, '–' ), 'no dashes as punctuation' );
@@ -573,7 +618,8 @@ function run_theme_cases( $slug, $P ) {
             t_assert( 0 !== stripos( $h, 'Reply-To' ), 'alert email must not reply to the patient' );
         }
         t_assert( false !== strpos( $mail['body'], 'post=' . $id . '&action=edit' ), 'alert links to the record' );
-        t_assert( false !== strpos( $mail['body'], 'kept for 2 years and then deleted automatically' ), 'alert says when the copy is deleted' );
+        t_assert( false !== strpos( $mail['body'], 'The website copy is kept for 2 years, then reviewed by an administrator and deleted.' ), 'alert says the copy is reviewed and deleted at 2 years' );
+        t_assert( false === stripos( $mail['body'], 'automatically' ), 'alert no longer says deleted automatically' );
         t_assert( false !== strpos( $mail['body'], 'Mark as set up' ) && false === strpos( $mail['body'], '14 days' ), 'alert says to mark it as set up' );
     };
 
@@ -635,64 +681,266 @@ function run_theme_cases( $slug, $P ) {
         t_assert( $ok && 1 === count( $GLOBALS['T']['posts'] ) && 0 === count( $GLOBALS['T']['mail'] ), 'stored, no alert' );
     };
 
-    $cases['clear-out deletes at 2 years and keeps younger forms'] = function () use ( $P, $C ) {
+    $cases['nothing is deleted automatically, at any age, by any route'] = function () use ( $P, $C ) {
+        do_action( 'init' );
+        t_assert( ! function_exists( $P . '_npreg_purge' ), 'the clear-out function is gone' );
+        $values = t_call( 'npreg_validate', t_good_post() )['values'];
+        $ids    = array();
+        foreach ( array( 'fresh' => 0, 'edge' => t_keep_seconds(), 'three' => 3 * 365 * DAY_IN_SECONDS, 'ten' => 10 * 365 * DAY_IN_SECONDS, 'binned' => 3 * 365 * DAY_IN_SECONDS ) as $k => $age ) {
+            $ids[ $k ] = t_call( 'npreg_store', $values );
+            t_age_post( $ids[ $k ], $age );
+        }
+        $GLOBALS['T']['posts'][ $ids['binned'] ]['post_status'] = 'trash';
+        $all = function () use ( &$ids ) {
+            foreach ( $ids as $k => $id ) {
+                if ( ! isset( $GLOBALS['T']['posts'][ $id ], $GLOBALS['T']['meta'][ $id ] ) ) {
+                    return $k;
+                }
+            }
+            return '';
+        };
+        // The old daily task's hook has nothing attached, whoever is signed in.
+        foreach ( array( 'signed out' => null, 'branch login' => t_branch_caps(), 'administrator' => t_admin_caps() ) as $label => $caps ) {
+            $GLOBALS['T']['user_caps'] = $caps;
+            t_assert( empty( $GLOBALS['T']['actions'][ constant( $C . '_NPREG_PURGE_HOOK' ) ] ), 'nothing runs on the old daily task' );
+            do_action( constant( $C . '_NPREG_PURGE_HOOK' ) );
+            t_assert( '' === $all(), "$label: the old daily task deleted " . $all() );
+            foreach ( array( constant( $C . '_NPREG_POST_TYPE' ), 'page' ) as $type ) {
+                $GLOBALS['T']['screen'] = (object) array( 'post_type' => $type, 'base' => 'edit' );
+                do_action( 'current_screen' );
+            }
+            t_assert( '' === $all(), "$label: opening NHS registrations deleted " . $all() );
+        }
+        $GLOBALS['T']['user_caps'] = null;
+        list( $ok ) = t_submit( t_good_post() );
+        t_assert( $ok && '' === $all(), 'a new form deletes nothing: ' . $all() );
+        // A bin request with nobody signed in (a scheduled task or another plugin) is refused.
+        $reg = get_post( $ids['three'] );
+        t_assert( false === t_call( 'npreg_never_bin', null, $reg ) && '' === $all(), 'a bin request with nobody signed in is refused' );
+        // WordPress's own 30 day bin clear-out skips registrations; deliberate deletes still go through.
+        $GLOBALS['T']['doing'] = 'wp_scheduled_delete';
+        t_assert( false === apply_filters( 'pre_delete_post', null, get_post( $ids['binned'] ), true ), 'the bin clear-out is refused for a registration' );
+        t_assert( null === apply_filters( 'pre_delete_post', null, (object) array( 'ID' => 5, 'post_type' => 'page' ), true ), 'other content still leaves the bin as normal' );
+        $GLOBALS['T']['doing'] = null;
+        t_assert( null === apply_filters( 'pre_delete_post', null, get_post( $ids['binned'] ), true ), 'an administrator delete is not blocked' );
+        t_assert( 'private' === apply_filters( 'wp_untrash_post_status', 'draft', $ids['binned'], 'private' ), 'a restored registration goes back to private' );
+        t_assert( 'draft' === apply_filters( 'wp_untrash_post_status', 'draft', 4040, 'publish' ), 'other content restores as WordPress decides' );
+    };
+
+    $cases['the old daily task is taken off the schedule and never added back'] = function () use ( $P, $C ) {
+        $hook = constant( $C . '_NPREG_PURGE_HOOK' );
+        $GLOBALS['T']['events'][ $hook ] = array( 'ts' => time() + 60, 'recurrence' => 'daily' );
+        do_action( 'init' );
+        t_assert( 0 === count( $GLOBALS['T']['events'] ), 'the leftover event is cleared on init' );
+        do_action( 'init' );
+        do_action( 'init' );
+        t_assert( 0 === count( $GLOBALS['T']['events'] ), 'nothing is scheduled again' );
+        $GLOBALS['T']['events'][ $hook ] = array( 'ts' => time() + 60, 'recurrence' => 'daily' );
+        do_action( 'switch_theme' );
+        t_assert( 0 === count( $GLOBALS['T']['events'] ), 'switching theme clears it too' );
+    };
+
+    $cases['due for deletion at exactly 2 years, shown with New or Set up'] = function () use ( $P, $C ) {
         do_action( 'init' );
         $values = t_call( 'npreg_validate', t_good_post() )['values'];
-        $fresh  = t_call( 'npreg_store', $values );
-        $weeks  = t_call( 'npreg_store', $values );
         $young  = t_call( 'npreg_store', $values );
         $edge   = t_call( 'npreg_store', $values );
         $old    = t_call( 'npreg_store', $values );
-        t_age_post( $weeks, 15 * DAY_IN_SECONDS );
-        t_age_post( $young, t_keep_seconds() - 120 );
+        $fresh  = t_call( 'npreg_store', $values );
+        t_age_post( $young, t_keep_seconds() - 1 );
         t_age_post( $edge, t_keep_seconds() );
         t_age_post( $old, 3 * 365 * DAY_IN_SECONDS );
+        t_assert( ! t_call( 'npreg_is_due', $young ), 'one second short of 2 years is not due' );
+        t_assert( t_call( 'npreg_is_due', $edge ), 'exactly 2 years is due' );
+        t_assert( t_call( 'npreg_is_due', get_post( $old ) ) && ! t_call( 'npreg_is_due', $fresh ), 'a 3 year old form is due, a new one is not' );
+        t_assert( ! t_call( 'npreg_is_due', 4040 ), 'a missing record is not due' );
+        $GLOBALS['T']['user_caps'] = t_admin_caps();
+        t_assert( 2 === t_call( 'npreg_due_count' ), 'the due count uses the same rule' );
+        $GLOBALS['T']['posts'][ $old ]['post_status'] = 'trash';
+        t_assert( 1 === t_call( 'npreg_due_count' ), 'the bin is not counted' );
+        $GLOBALS['T']['posts'][ $old ]['post_status'] = 'private';
+
+        $col = function ( $id ) use ( $P ) {
+            ob_start();
+            t_call( 'npreg_column', $P . '_npreg_status', $id );
+            return ob_get_clean();
+        };
         $GLOBALS['T']['user_caps'] = t_branch_caps();
-        $gone = t_call( 'npreg_purge' );
-        t_assert( 2 === $gone, "two must go, $gone went" );
-        t_assert( isset( $GLOBALS['T']['posts'][ $fresh ], $GLOBALS['T']['posts'][ $weeks ] ), 'new and 15 day old forms stay' );
-        t_assert( isset( $GLOBALS['T']['posts'][ $young ] ), 'a form just under 2 years old stays' );
-        t_assert( ! isset( $GLOBALS['T']['posts'][ $edge ] ) && ! isset( $GLOBALS['T']['meta'][ $edge ] ), 'a form exactly 2 years old goes, answers too, even with the branch login signed in' );
-        t_assert( ! isset( $GLOBALS['T']['posts'][ $old ] ), 'an older form goes' );
+        t_assert( 'New' === $col( $young ) && 'New' === $col( $fresh ), 'not due: just New' );
+        t_assert( 'New<br><strong>Due for deletion</strong>' === $col( $edge ), 'due and not set up: New and Due for deletion' );
+        t_assert( t_call( 'npreg_mark_setup', $old, 'ok:' . constant( $C . '_NPREG_SETUP_ACTION' ) . '_' . $old ), 'mark the old one as set up' );
+        $when = wp_date( 'j M Y, H:i', $GLOBALS['T']['meta'][ $old ][ '_' . $P . '_npreg_setup__at' ] );
+        t_assert( 'Set up (Jo Smith, ' . $when . ')<br><strong>Due for deletion</strong>' === $col( $old ), 'due and set up: both shown' );
+
+        $cols = apply_filters( 'manage_' . constant( $C . '_NPREG_POST_TYPE' ) . '_posts_columns', array( 'cb' => '<input>', 'title' => 'Title', 'date' => 'Date' ) );
+        t_assert( 'Review due on' === $cols[ $P . '_npreg_review' ], 'the column is Review due on' );
+        t_assert( ! in_array( 'Deleted automatically on', $cols, true ), 'the old column title is gone' );
         $arrived = strtotime( '2026-12-11 10:00:00 UTC' );
-        t_assert( '11 December 2028' === gmdate( 'j F Y', t_call( 'npreg_expiry', $arrived ) ), 'deletion date is 2 years after arrival' );
+        t_assert( '11 December 2028' === gmdate( 'j F Y', t_call( 'npreg_review_due', $arrived ) ), 'review date is 2 years after arrival' );
+        $GLOBALS['T']['posts'][ $fresh ]['post_date_gmt'] = '2026-12-11 10:00:00';
+        ob_start();
+        t_call( 'npreg_column', $P . '_npreg_review', $fresh );
+        t_assert( '11 December 2028' === ob_get_clean(), 'the column shows the 2 year date' );
+        ob_start();
+        t_call( 'npreg_meta_box_html', get_post( $edge ) );
+        $html = ob_get_clean();
+        t_assert( false !== strpos( $html, 'Review due on ' ) && false !== strpos( $html, 'An administrator then reviews this copy and deletes it.' ) && false !== strpos( $html, '<strong>Due for deletion.</strong>' ), 'the record says when it is due and that it is due' );
+        t_assert( false === stripos( $html, 'automatically' ), 'the record no longer says deleted automatically' );
     };
 
-    $cases['clear-out handles a backlog in batches'] = function () use ( $P ) {
+    $cases['only an administrator can hold a registration off the due list, and remove the hold'] = function () use ( $P, $C ) {
+        do_action( 'init' );
         $values = t_call( 'npreg_validate', t_good_post() )['values'];
-        for ( $i = 0; $i < 250; $i++ ) {
-            t_age_post( t_call( 'npreg_store', $values ), 3 * 365 * DAY_IN_SECONDS );
+        $id     = t_call( 'npreg_store', $values );
+        $other  = t_call( 'npreg_store', $values );
+        t_age_post( $id, 3 * 365 * DAY_IN_SECONDS );
+        t_age_post( $other, 3 * 365 * DAY_IN_SECONDS );
+        $nonce = 'ok:' . constant( $C . '_NPREG_HOLD_ACTION' ) . '_' . $id;
+        $GLOBALS['T']['posts'][5] = array( 'ID' => 5, 'post_type' => 'page', 'post_date_gmt' => gmdate( 'Y-m-d H:i:s' ) );
+
+        foreach ( array( 'branch login' => t_branch_caps(), 'editor' => array( 'read' => true, 'edit_posts' => true, 'edit_others_posts' => true, 'delete_others_posts' => true ), 'subscriber' => array( 'read' => true ), 'signed out' => null ) as $label => $caps ) {
+            $GLOBALS['T']['user_caps'] = $caps;
+            t_assert( ! t_call( 'npreg_set_hold', $id, true, $nonce ), "$label cannot hold, even with a valid nonce" );
         }
-        t_assert( 250 === t_call( 'npreg_purge' ) && 0 === count( $GLOBALS['T']['posts'] ), 'all 250 old forms deleted' );
+        t_assert( null === t_call( 'npreg_hold_record', $id ) && t_call( 'npreg_is_due', $id ), 'still due after refusals' );
+
+        $GLOBALS['T']['user_caps'] = t_admin_caps();
+        t_assert( ! t_call( 'npreg_set_hold', $id, true, '' ) && ! t_call( 'npreg_set_hold', $id, true, 'forged' ), 'no or a forged nonce is refused' );
+        t_assert( ! t_call( 'npreg_set_hold', $id, true, 'ok:' . constant( $C . '_NPREG_HOLD_ACTION' ) . '_' . $other ), 'a nonce for another registration is refused' );
+        t_assert( ! t_call( 'npreg_set_hold', 5, true, 'ok:' . constant( $C . '_NPREG_HOLD_ACTION' ) . '_5' ) && ! isset( $GLOBALS['T']['meta'][5] ), 'something that is not a registration is refused' );
+        t_assert( ! t_call( 'npreg_set_hold', 4040, true, 'ok:' . constant( $C . '_NPREG_HOLD_ACTION' ) . '_4040' ), 'a missing registration is refused' );
+
+        $GLOBALS['T']['user_obj'] = (object) array( 'ID' => 1, 'display_name' => 'Admin Person' );
+        $before = time();
+        t_assert( t_call( 'npreg_set_hold', $id, true, $nonce ), 'an administrator can hold it' );
+        $rec = t_call( 'npreg_hold_record', $id );
+        t_assert( 'Admin Person' === $rec['by'] && 1 === $rec['user'] && $rec['at'] >= $before && $rec['at'] <= time(), 'who held it and when are stored' );
+        t_assert( ! t_call( 'npreg_is_due', $id ) && t_call( 'npreg_is_due', $other ), 'a held form is not due; others still are' );
+        t_assert( 1 === t_call( 'npreg_due_count' ), 'the due count leaves out the held form' );
+        ob_start();
+        t_call( 'npreg_column', $P . '_npreg_status', $id );
+        t_assert( 'New<br>' . esc_html( 'On hold (Admin Person, ' . wp_date( 'j M Y, H:i', $rec['at'] ) . ')' ) === ob_get_clean(), 'the list shows On hold instead of Due for deletion' );
+        $GLOBALS['T']['user_obj'] = (object) array( 'ID' => 9, 'display_name' => 'Second Admin' );
+        t_assert( t_call( 'npreg_set_hold', $id, true, $nonce ) && 'Admin Person' === t_call( 'npreg_hold_record', $id )['by'], 'holding again keeps the first record' );
+
+        ob_start();
+        t_call( 'npreg_meta_box_html', get_post( $id ) );
+        $html = ob_get_clean();
+        t_assert( false !== strpos( $html, 'form="' . $P . '-npreg-hold-form"' ) && false !== strpos( $html, '>Remove hold</button>' ), 'the administrator sees Remove hold' );
+        t_assert( false !== strpos( $html, 'It stays off the due list until an administrator removes the hold.' ), 'the record explains the hold' );
+
+        $GLOBALS['T']['user_caps'] = t_branch_caps();
+        t_assert( ! t_call( 'npreg_set_hold', $id, false, $nonce ) && null !== t_call( 'npreg_hold_record', $id ), 'the branch login cannot remove the hold' );
+        ob_start();
+        t_call( 'npreg_meta_box_html', get_post( $other ) );
+        $html = ob_get_clean();
+        t_assert( false === strpos( $html, 'hold-form' ) && false === strpos( $html, '>Hold</button>' ), 'the branch login has no Hold button' );
+        $GLOBALS['T']['screen'] = (object) array( 'post_type' => constant( $C . '_NPREG_POST_TYPE' ), 'base' => 'post' );
+        $GLOBALS['post']        = get_post( $other );
+        ob_start();
+        do_action( 'admin_footer' );
+        $foot = ob_get_clean();
+        t_assert( false === strpos( $foot, 'hold-form' ) && false !== strpos( $foot, 'setup-form' ), 'the branch login gets the set up form but not the hold form' );
+
+        $GLOBALS['T']['user_caps'] = t_admin_caps();
+        ob_start();
+        do_action( 'admin_footer' );
+        $foot = ob_get_clean();
+        t_assert( false !== strpos( $foot, 'id="' . $P . '-npreg-hold-form"' ) && false !== strpos( $foot, 'value="hold"' ) && false !== strpos( $foot, 'value="ok:' . constant( $C . '_NPREG_HOLD_ACTION' ) . '_' . $other . '"' ), 'the administrator gets the hold form with its own nonce' );
+        unset( $GLOBALS['post'] );
+        ob_start();
+        t_call( 'npreg_meta_box_html', get_post( $other ) );
+        t_assert( false !== strpos( ob_get_clean(), '>Hold</button>' ), 'the administrator sees Hold on a form not on hold' );
+
+        t_assert( t_call( 'npreg_set_hold', $id, false, $nonce ), 'an administrator can remove the hold' );
+        t_assert( null === t_call( 'npreg_hold_record', $id ) && empty( $GLOBALS['T']['meta'][ $id ][ '_' . $P . '_npreg_hold__by_name' ] ) && t_call( 'npreg_is_due', $id ), 'the hold is gone and the form is due again' );
+
+        t_assert( in_array( $P . '_npreg_hold_handler', $GLOBALS['T']['actions'][ 'admin_post_' . constant( $C . '_NPREG_HOLD_ACTION' ) ], true ), 'the button is wired to admin-post.php' );
+        t_assert( ! isset( $GLOBALS['T']['actions'][ 'admin_post_nopriv_' . constant( $C . '_NPREG_HOLD_ACTION' ) ] ), 'not open to visitors' );
+        $GLOBALS['T']['user_caps'] = t_branch_caps();
+        $_POST = array( $P . '_npreg_post' => $id, $P . '_npreg_hold' => 'hold', $P . '_npreg_hold_nonce' => $nonce );
+        $died  = false;
+        try {
+            t_call( 'npreg_hold_handler' );
+        } catch ( T_Die $e ) {
+            $died = true;
+        }
+        t_assert( $died && null === t_call( 'npreg_hold_record', $id ), 'the handler refuses the branch login' );
+        $GLOBALS['T']['user_caps'] = t_admin_caps();
+        $sent = '';
+        try {
+            t_call( 'npreg_hold_handler' );
+        } catch ( T_Redirect $r ) {
+            $sent = $r->getMessage();
+        }
+        t_assert( 'https://example.test/wp-admin/post.php?post=' . $id . '&action=edit' === $sent && null !== t_call( 'npreg_hold_record', $id ), 'the handler holds it and returns to the record' );
+        $_POST[ $P . '_npreg_hold' ] = 'release';
+        try {
+            t_call( 'npreg_hold_handler' );
+        } catch ( T_Redirect $r ) {
+            $sent = $r->getMessage();
+        }
+        t_assert( null === t_call( 'npreg_hold_record', $id ), 'the handler removes the hold' );
     };
 
-    $cases['each new form and the admin screen run the clear-out'] = function () use ( $P, $C ) {
+    $cases['administrators can list only the forms due for deletion'] = function () use ( $P, $C ) {
+        do_action( 'init' );
         $values = t_call( 'npreg_validate', t_good_post() )['values'];
-        $stale  = t_call( 'npreg_store', $values );
-        t_age_post( $stale, 3 * 365 * DAY_IN_SECONDS );
-        list( $ok ) = t_submit( t_good_post() );
-        t_assert( $ok && ! isset( $GLOBALS['T']['posts'][ $stale ] ), 'submitting a form clears stale ones' );
+        $due    = t_call( 'npreg_store', $values );
+        t_call( 'npreg_store', $values );
+        t_age_post( $due, 3 * 365 * DAY_IN_SECONDS );
+        $type  = constant( $C . '_NPREG_POST_TYPE' );
+        $views = array( 'all' => '<a href="edit.php?post_type=' . $type . '" class="current" aria-current="page">All <span class="count">(2)</span></a>' );
 
-        $stale = t_call( 'npreg_store', $values );
-        t_age_post( $stale, 3 * 365 * DAY_IN_SECONDS );
-        $GLOBALS['T']['screen'] = (object) array( 'post_type' => 'page' );
-        do_action( 'current_screen' );
-        t_assert( isset( $GLOBALS['T']['posts'][ $stale ] ), 'other admin screens do not run it' );
-        $GLOBALS['T']['screen'] = (object) array( 'post_type' => constant( $C . '_NPREG_POST_TYPE' ) );
-        do_action( 'current_screen' );
-        t_assert( ! isset( $GLOBALS['T']['posts'][ $stale ] ), 'opening NHS registrations clears stale ones' );
+        $GLOBALS['T']['user_caps'] = t_admin_caps();
+        $got = apply_filters( 'views_edit-' . $type, $views );
+        t_assert( false !== strpos( $got[ constant( $C . '_NPREG_DUE_VIEW' ) ], 'Due for deletion <span class="count">(1)</span>' ) && false !== strpos( $got[ constant( $C . '_NPREG_DUE_VIEW' ) ], '&amp;' . constant( $C . '_NPREG_DUE_VIEW' ) . '=1' ), 'administrators get a Due for deletion link with the count' );
+        $_GET[ constant( $C . '_NPREG_DUE_VIEW' ) ] = '1';
+        $got = apply_filters( 'views_edit-' . $type, $views );
+        t_assert( false !== strpos( $got[ constant( $C . '_NPREG_DUE_VIEW' ) ], 'class="current"' ) && false === strpos( $got['all'], 'current' ), 'the due link is marked as the current view' );
+        $q = new T_Query( array( 'post_type' => $type ) );
+        do_action_ref( 'pre_get_posts', $q );
+        t_assert( isset( $q->vars['date_query'], $q->vars['meta_query'] ), 'the due view narrows the list' );
+        $matched = array();
+        foreach ( $GLOBALS['T']['posts'] as $p ) {
+            if ( t_query_matches( $p, $q->vars ) ) {
+                $matched[] = $p['ID'];
+            }
+        }
+        t_assert( array( $due ) === $matched, 'the due view lists only the due form' );
+        $q2 = new T_Query( array( 'post_type' => 'page' ) );
+        do_action_ref( 'pre_get_posts', $q2 );
+        t_assert( ! isset( $q2->vars['date_query'] ), 'other lists are left alone' );
+        $q3 = new T_Query( array( 'post_type' => $type ), false );
+        do_action_ref( 'pre_get_posts', $q3 );
+        t_assert( ! isset( $q3->vars['date_query'] ), 'only the main list query is narrowed' );
+
+        $GLOBALS['T']['user_caps'] = t_branch_caps();
+        t_assert( $views === apply_filters( 'views_edit-' . $type, $views ), 'the branch login gets no due link' );
+        $q4 = new T_Query( array( 'post_type' => $type ) );
+        do_action_ref( 'pre_get_posts', $q4 );
+        t_assert( ! isset( $q4->vars['date_query'] ), 'the branch login cannot use the due view' );
     };
 
-    $cases['daily clear-out is scheduled once and removed on theme switch'] = function () use ( $P, $C ) {
-        $hook = constant( $C . '_NPREG_PURGE_HOOK' );
-        do_action( 'init' );
-        do_action( 'init' );
-        do_action( 'init' );
-        t_assert( 1 === count( $GLOBALS['T']['events'] ), 'one scheduled event' );
-        t_assert( 'daily' === $GLOBALS['T']['events'][ $hook ]['recurrence'], 'runs daily' );
-        t_assert( in_array( $P . '_npreg_purge', $GLOBALS['T']['actions'][ $hook ], true ), 'event runs the clear-out' );
-        do_action( 'switch_theme' );
-        t_assert( 0 === count( $GLOBALS['T']['events'] ), 'switching theme removes the event' );
+    $cases['patient, help and email wording say we review then delete'] = function () use ( $P, $root ) {
+        $form = file_get_contents( $root . '/page-templates/page-nhs-prescriptions-register.php' );
+        t_assert( false !== strpos( $form, 'We keep the website copy for <?php echo esc_html( ' . $P . '_npreg_keep_label() ); ?>, then review it and delete it.' ), 'form page privacy text' );
+        $priv = file_get_contents( $root . '/page-templates/page-privacy-policy.php' );
+        t_assert( false !== strpos( $priv, 'We do not email them: our pharmacy team receives only a note that a registration is waiting. We keep the website copy for 2 years, then review it and delete it. Once you are registered' ), 'privacy policy NHS form section' );
+        t_assert( false !== strpos( $priv, 'NHS registration forms: we keep the website copy for 2 years, then review it and delete it. The email telling us a form is waiting is deleted once we have dealt with it, within 30 days.' ), 'privacy policy retention list' );
+        t_assert( false !== strpos( $priv, "'December 2026'" ) || false !== strpos( $priv, 'December 2026' ), 'privacy policy last updated stays December 2026' );
+        foreach ( array( $form, $priv, file_get_contents( $root . '/inc/nhs-registration.php' ) ) as $text ) {
+            t_assert( false === strpos( $text, 'deleted automatically' ) && false === strpos( $text, 'Deleted automatically' ), 'no deleted automatically wording left' );
+        }
+        foreach ( array( 'then review it and delete it', 'then reviewed by an administrator and deleted' ) as $phrase ) {
+            foreach ( array( $form, $priv, file_get_contents( $root . '/inc/nhs-registration.php' ) ) as $text ) {
+                foreach ( explode( "\n", $text ) as $line ) {
+                    if ( false !== strpos( $line, $phrase ) ) {
+                        t_assert( false === strpos( $line, ' - ' ) && false === strpos( $line, '—' ) && false === strpos( $line, '–' ), 'no dashes as punctuation: ' . trim( $line ) );
+                    }
+                }
+            }
+        }
     };
 
     $cases['handler is wired for visitors'] = function () use ( $P ) {
@@ -747,7 +995,7 @@ function run_theme_cases( $slug, $P ) {
 
     $cases['legal pages render with no square bracket and the agreed wording'] = function () use ( $P, $root ) {
         $want = array(
-            'page-privacy-policy.php'   => array( 'privacy lead', 'Information Commission (the ICO)', 'Complaining to us first', 'id="nhs-registration-form"', 'deleted automatically 2 years after you send it', 'the website copy is deleted automatically after 2 years,', "We use Deltera (Deltera HealthTech Ltd) to run our private clinical services. When you fill in a health questionnaire or have a private consultation, your answers and record are stored on Deltera's system, on UK servers. Only authorised staff can see them. AT Health Ltd remains responsible for your information.", '<h2>AI Website Assistant</h2>
+            'page-privacy-policy.php'   => array( 'privacy lead', 'Information Commission (the ICO)', 'Complaining to us first', 'id="nhs-registration-form"', 'We keep the website copy for 2 years, then review it and delete it.', 'NHS registration forms: we keep the website copy for 2 years, then review it and delete it. The email telling us a form is waiting is deleted once we have dealt with it, within 30 days.', "We use Deltera (Deltera HealthTech Ltd) to run our private clinical services. When you fill in a health questionnaire or have a private consultation, your answers and record are stored on Deltera's system, on UK servers. Only authorised staff can see them. AT Health Ltd remains responsible for your information.", '<h2>AI Website Assistant</h2>
     <p>We switched this assistant off in November 2026. While it is off, it collects nothing.', 'Your data protection rights, and how to complain to us or to the Information Commission (the ICO), are described elsewhere in this policy.', 'Website statistics: Google Analytics keeps them for up to 14 months. Clarity keeps recordings for 30 days, and a small sample for up to 9 months.', 'Unsplash provides some of our photographs.', 'Registered office: Wilmslow Pharmacy', t_phone() ),
             'page-cookie-policy.php'    => array( $P . '_consent', 'Kept for 30 minutes.', '"Essential only" is just as easy', 'Google Maps' ),
             'page-terms-conditions.php' => array( 'id="appointments"', 'id="complaints"', 'There is no charge for cancelling or moving.', 'For private services, you pay after your appointment, at the pharmacy, for the service you receive. Nothing is paid in advance. NHS services are free, apart from any NHS prescription charge for medicines you take away, unless you are exempt.', 'If it has changed since you booked, we will tell you before your appointment starts, and you can cancel free.', 'NHS Greater Manchester Integrated Care Board', 'GB 429880260' ),

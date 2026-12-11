@@ -14,14 +14,19 @@
  *   who did it and when. The list shows each form as New or Set up.
  * - Only administrators can delete a registration (capability BP_NPREG_DELETE_CAP, which
  *   the branch role never has). Deleting removes it for good at once; it never sits in the bin.
+ *   A registration already in the bin from before stays there until an administrator
+ *   restores it or deletes it; WordPress's own 30 day bin clear-out skips these records.
  * - The branch login lands on NHS registrations after signing in.
  * - The email to the pharmacy inbox says only that a new form is waiting. None of the
  *   answers are in it, because email is not a safe place for a date of birth, an NHS
  *   number or an exemption category (which can reveal a health condition).
- * - A stored registration is kept for BP_NPREG_KEEP_YEARS years (2) after it arrives and is
- *   then deleted by a daily WordPress scheduled task. The same clear-out also runs when a
- *   new form arrives and when the NHS registrations screen is opened, so a quiet site cannot
- *   hold one longer. The pharmacy's own NHS system remains the record that counts.
+ * - The website never deletes a registration on its own (the owner's decision, following
+ *   the NHS Records Management Code and SPS advice). BP_NPREG_KEEP_YEARS years (2) after a registration
+ *   arrives it is "Due for deletion": the list says so and administrators can list only the
+ *   due ones. It stays until an administrator reviews it and deletes it. An administrator can
+ *   put a registration on hold, which keeps it off the due list until the hold is removed.
+ *   The daily clear-out that PR 465 scheduled is removed from the schedule on sight.
+ *   The pharmacy's own NHS system remains the record that counts.
  *
  * Same approach as the Wilmslow Pharmacy registration form. The form no longer asks what
  * medication someone needs, the NHS number is optional (checked when given), and the
@@ -44,6 +49,8 @@ define( 'BP_NPREG_CAP', 'bp_nhs_registrations' );
 define( 'BP_NPREG_ROLE', 'bp_branch_registrations' );
 define( 'BP_NPREG_DELETE_CAP', 'bp_nhs_registrations_delete' );
 define( 'BP_NPREG_SETUP_ACTION', 'bp_npreg_mark_setup' );
+define( 'BP_NPREG_HOLD_ACTION', 'bp_npreg_hold' );
+define( 'BP_NPREG_DUE_VIEW', 'bp_npreg_due' );
 
 /** How long a registration is kept, in words: "2 years". */
 function bp_npreg_keep_label() {
@@ -51,9 +58,14 @@ function bp_npreg_keep_label() {
     return $years . ( 1 === $years ? ' year' : ' years' );
 }
 
-/** The moment a registration that arrived at $arrived (a timestamp) is deleted. */
-function bp_npreg_expiry( $arrived ) {
+/** The moment a registration that arrived at $arrived (a timestamp) is due for review and deletion. */
+function bp_npreg_review_due( $arrived ) {
     return strtotime( '+' . (int) BP_NPREG_KEEP_YEARS . ' years', (int) $arrived );
+}
+
+/** A registration that arrived on or before this GMT date and time is due ("Y-m-d H:i:s"). */
+function bp_npreg_due_cutoff() {
+    return gmdate( 'Y-m-d H:i:s', strtotime( '-' . (int) BP_NPREG_KEEP_YEARS . ' years', time() ) );
 }
 
 /* ------------------------------------------------------------------ the answers */
@@ -311,7 +323,8 @@ function bp_npreg_help_page() {
     echo '<li>Set them up on the PMR, as you would for anyone registering in person.</li>';
     echo '<li>Press "Mark as set up". The list then shows who set them up and when.</li>';
     echo '</ol>';
-    echo '<p>Registrations are kept for ' . esc_html( bp_npreg_keep_label() ) . ' and then deleted automatically. Only administrators can delete a registration.</p>';
+    echo '<p>Registrations are kept for ' . esc_html( bp_npreg_keep_label() ) . ', then reviewed by an administrator and deleted. Only administrators can delete a registration.</p>';
+    echo '<p>When a registration reaches ' . esc_html( bp_npreg_keep_label() ) . ', its Status shows "Due for deletion". An administrator can press "Hold" on it to keep it off the due list while it is still needed.</p>';
     echo '</div>';
 }
 
@@ -347,7 +360,7 @@ function bp_npreg_alert_body( $post_id ) {
         'For privacy, the answers are not in this email. Log in to WordPress and open NHS registrations to read it:',
         admin_url( 'post.php?post=' . (int) $post_id . '&action=edit' ),
         '',
-        'Once you have set them up on the PMR, open the registration and press "Mark as set up". The website copy is kept for ' . bp_npreg_keep_label() . ' and then deleted automatically.',
+        'Once you have set them up on the PMR, open the registration and press "Mark as set up". The website copy is kept for ' . bp_npreg_keep_label() . ', then reviewed by an administrator and deleted.',
         '',
         'Received ' . wp_date( 'j F Y, H:i' ) . '.',
     );
@@ -367,62 +380,135 @@ function bp_npreg_send_alert( $post_id ) {
     return wp_mail( $to, bp_npreg_alert_subject(), bp_npreg_alert_body( $post_id ), $headers );
 }
 
-/* ------------------------------------------------------------------ the clear-out */
+/* ------------------------------------------------------------------ the review (only an administrator deletes) */
+
+/** Who put a registration on hold and when: array( 'by' => name, 'user' => ID, 'at' => timestamp ), or null. */
+function bp_npreg_hold_record( $post_id ) {
+    $at = (int) get_post_meta( $post_id, '_bp_npreg_hold__at', true );
+    if ( ! $at ) {
+        return null;
+    }
+    return array(
+        'by'   => (string) get_post_meta( $post_id, '_bp_npreg_hold__by_name', true ),
+        'user' => (int) get_post_meta( $post_id, '_bp_npreg_hold__by_user', true ),
+        'at'   => $at,
+    );
+}
+
+/** True once a registration is BP_NPREG_KEEP_YEARS years old (exactly then included) and not on hold. */
+function bp_npreg_is_due( $post ) {
+    $post = get_post( $post );
+    if ( ! $post || BP_NPREG_POST_TYPE !== $post->post_type || bp_npreg_hold_record( $post->ID ) ) {
+        return false;
+    }
+    return (string) $post->post_date_gmt <= bp_npreg_due_cutoff();
+}
 
 /**
- * Deletes stored registrations older than BP_NPREG_KEEP_YEARS years. Returns how many went.
- * Runs whoever is signed in (or nobody): the retention period applies to every form.
+ * Puts a registration on hold ($hold true) or removes the hold ($hold false). Administrators
+ * only (they alone can delete), with a nonce for this registration, and only a registration.
+ * Returns true if the registration is now in the state asked for.
  */
-function bp_npreg_purge() {
-    $years = (int) BP_NPREG_KEEP_YEARS;
-    if ( $years <= 0 ) {
-        return 0;
+function bp_npreg_set_hold( $post_id, $hold, $nonce ) {
+    $post_id = (int) $post_id;
+    if ( ! $post_id || ! wp_verify_nonce( (string) $nonce, BP_NPREG_HOLD_ACTION . '_' . $post_id ) ) {
+        return false;
     }
-    $cutoff  = gmdate( 'Y-m-d H:i:s', strtotime( '-' . $years . ' years', time() ) );
-    $deleted = 0;
-    for ( $batch = 0; $batch < 20; $batch++ ) {
-        $old = get_posts( array(
-            'post_type'        => BP_NPREG_POST_TYPE,
-            'post_status'      => array( 'any', 'trash' ),
-            'date_query'       => array( array( 'before' => $cutoff, 'column' => 'post_date_gmt', 'inclusive' => true ) ),
-            'fields'           => 'ids',
-            'posts_per_page'   => 100,
-            'no_found_rows'    => true,
-            'suppress_filters' => true,
-        ) );
-        if ( empty( $old ) ) {
-            break;
-        }
-        foreach ( $old as $id ) {
-            if ( wp_delete_post( (int) $id, true ) ) {
-                $deleted++;
-            }
-        }
+    $post = get_post( $post_id );
+    if ( ! $post || BP_NPREG_POST_TYPE !== $post->post_type || ! current_user_can( 'delete_post', $post_id ) ) {
+        return false;
     }
-    return $deleted;
+    if ( ! $hold ) {
+        delete_post_meta( $post_id, '_bp_npreg_hold__at' );
+        delete_post_meta( $post_id, '_bp_npreg_hold__by_user' );
+        delete_post_meta( $post_id, '_bp_npreg_hold__by_name' );
+        return true;
+    }
+    if ( bp_npreg_hold_record( $post_id ) ) {
+        return true;
+    }
+    $user = wp_get_current_user();
+    update_post_meta( $post_id, '_bp_npreg_hold__by_user', (int) $user->ID );
+    update_post_meta( $post_id, '_bp_npreg_hold__by_name', (string) $user->display_name );
+    update_post_meta( $post_id, '_bp_npreg_hold__at', time() );
+    return true;
 }
-add_action( BP_NPREG_PURGE_HOOK, 'bp_npreg_purge' );
 
-function bp_npreg_schedule_purge() {
-    if ( ! wp_next_scheduled( BP_NPREG_PURGE_HOOK ) ) {
-        wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', BP_NPREG_PURGE_HOOK );
+/** admin-post.php handler for the "Hold" and "Remove hold" buttons. */
+function bp_npreg_hold_handler() {
+    $post_id = isset( $_POST['bp_npreg_post'] ) ? (int) $_POST['bp_npreg_post'] : 0;
+    $nonce   = isset( $_POST['bp_npreg_hold_nonce'] ) ? (string) $_POST['bp_npreg_hold_nonce'] : '';
+    $hold    = isset( $_POST['bp_npreg_hold'] ) && 'release' !== $_POST['bp_npreg_hold'];
+    if ( ! bp_npreg_set_hold( $post_id, $hold, $nonce ) ) {
+        wp_die( 'Sorry, the hold on this registration could not be changed. Only administrators can do this. Please go back, refresh the page and try again.', 'Hold not changed', array( 'response' => 403, 'back_link' => true ) );
     }
+    wp_safe_redirect( admin_url( 'post.php?post=' . $post_id . '&action=edit' ) );
+    exit;
 }
-add_action( 'init', 'bp_npreg_schedule_purge' );
+add_action( 'admin_post_' . BP_NPREG_HOLD_ACTION, 'bp_npreg_hold_handler' );
 
-/** Never show staff a registration that is past its deletion date. */
-function bp_npreg_purge_on_admin_screen() {
-    $screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-    if ( $screen && BP_NPREG_POST_TYPE === $screen->post_type ) {
-        bp_npreg_purge();
-    }
-}
-add_action( 'current_screen', 'bp_npreg_purge_on_admin_screen' );
-
+/**
+ * PR 465 scheduled a daily task that deleted registrations at 2 years. Nothing is attached to
+ * it any more; this removes the leftover event from the schedule.
+ */
 function bp_npreg_unschedule_purge() {
-    wp_clear_scheduled_hook( BP_NPREG_PURGE_HOOK );
+    if ( wp_next_scheduled( BP_NPREG_PURGE_HOOK ) ) {
+        wp_clear_scheduled_hook( BP_NPREG_PURGE_HOOK );
+    }
 }
+add_action( 'init', 'bp_npreg_unschedule_purge' );
 add_action( 'switch_theme', 'bp_npreg_unschedule_purge' );
+
+/** Administrators only: the list can show just the registrations due for deletion. */
+function bp_npreg_due_view_requested() {
+    return isset( $_GET[ BP_NPREG_DUE_VIEW ] ) && '1' === (string) $_GET[ BP_NPREG_DUE_VIEW ] && current_user_can( BP_NPREG_DELETE_CAP );
+}
+
+/** The query arguments that pick out due registrations (same rule as bp_npreg_is_due). */
+function bp_npreg_due_query_args() {
+    return array(
+        'date_query' => array( array( 'before' => bp_npreg_due_cutoff(), 'column' => 'post_date_gmt', 'inclusive' => true ) ),
+        'meta_query' => array( array( 'key' => '_bp_npreg_hold__at', 'compare' => 'NOT EXISTS' ) ),
+    );
+}
+
+function bp_npreg_due_view_query( $query ) {
+    if ( ! is_admin() || ! $query->is_main_query() || BP_NPREG_POST_TYPE !== $query->get( 'post_type' ) || ! bp_npreg_due_view_requested() ) {
+        return;
+    }
+    foreach ( bp_npreg_due_query_args() as $key => $value ) {
+        $query->set( $key, $value );
+    }
+}
+add_action( 'pre_get_posts', 'bp_npreg_due_view_query' );
+
+/** How many registrations are due (not counting the bin). */
+function bp_npreg_due_count() {
+    $ids = get_posts( array_merge( array(
+        'post_type'        => BP_NPREG_POST_TYPE,
+        'post_status'      => 'any',
+        'fields'           => 'ids',
+        'posts_per_page'   => -1,
+        'no_found_rows'    => true,
+        'suppress_filters' => true,
+    ), bp_npreg_due_query_args() ) );
+    return count( $ids );
+}
+
+/** Adds "Due for deletion (n)" to the links above the list, for administrators. */
+function bp_npreg_views( $views ) {
+    if ( ! current_user_can( BP_NPREG_DELETE_CAP ) ) {
+        return $views;
+    }
+    $url   = admin_url( 'edit.php?post_type=' . BP_NPREG_POST_TYPE . '&' . BP_NPREG_DUE_VIEW . '=1' );
+    $class = bp_npreg_due_view_requested() ? ' class="current" aria-current="page"' : '';
+    if ( $class && isset( $views['all'] ) ) {
+        $views['all'] = str_replace( array( ' class="current"', ' aria-current="page"' ), '', $views['all'] );
+    }
+    $views[ BP_NPREG_DUE_VIEW ] = '<a href="' . esc_url( $url ) . '"' . $class . '>Due for deletion <span class="count">(' . (int) bp_npreg_due_count() . ')</span></a>';
+    return $views;
+}
+add_filter( 'views_edit-' . BP_NPREG_POST_TYPE, 'bp_npreg_views' );
 
 /* ------------------------------------------------------------------ deleting one (administrators only) */
 
@@ -460,11 +546,12 @@ add_filter( 'bulk_actions-edit-' . BP_NPREG_POST_TYPE, 'bp_npreg_bulk_actions' )
 
 /**
  * Anything that would send a registration to the bin deletes it for good instead, but only
- * for someone allowed to delete (an administrator). Anyone else is refused.
+ * for a signed-in administrator (someone allowed to delete). Anyone else, and anything
+ * running with nobody signed in, is refused, so no automatic task can remove one this way.
  */
 function bp_npreg_never_bin( $check, $post ) {
     if ( null === $check && $post && BP_NPREG_POST_TYPE === $post->post_type ) {
-        if ( is_user_logged_in() && ! current_user_can( 'delete_post', $post->ID ) ) {
+        if ( ! is_user_logged_in() || ! current_user_can( 'delete_post', $post->ID ) ) {
             return false;
         }
         return (bool) wp_delete_post( $post->ID, true );
@@ -474,9 +561,31 @@ function bp_npreg_never_bin( $check, $post ) {
 add_filter( 'pre_trash_post', 'bp_npreg_never_bin', 10, 2 );
 
 /**
+ * WordPress empties its bin every day (anything binned more than 30 days ago). A registration
+ * left in the bin from before is not deleted that way: an administrator restores or deletes it.
+ */
+function bp_npreg_keep_from_bin_clearout( $check, $post ) {
+    if ( null === $check && $post && BP_NPREG_POST_TYPE === $post->post_type && function_exists( 'doing_action' ) && doing_action( 'wp_scheduled_delete' ) ) {
+        return false;
+    }
+    return $check;
+}
+add_filter( 'pre_delete_post', 'bp_npreg_keep_from_bin_clearout', 10, 2 );
+
+/** A registration restored from the bin goes back to private (WordPress would make it a draft). */
+function bp_npreg_untrash_status( $new_status, $post_id, $previous_status ) {
+    $post = get_post( $post_id );
+    if ( $post && BP_NPREG_POST_TYPE === $post->post_type ) {
+        return 'private';
+    }
+    return $new_status;
+}
+add_filter( 'wp_untrash_post_status', 'bp_npreg_untrash_status', 10, 3 );
+
+/**
  * Quick Edit and the edit screen can change a record's status (to the bin) or title without
  * going through pre_trash_post. Anyone who cannot delete a registration keeps its stored
- * status, title, text and slug, so the record stays as it arrived until the clear-out.
+ * status, title, text and slug, so the record stays as it arrived until an administrator deletes it.
  */
 function bp_npreg_lock_record( $data, $postarr ) {
     if ( empty( $data['post_type'] ) || BP_NPREG_POST_TYPE !== $data['post_type'] || empty( $postarr['ID'] ) || ! is_user_logged_in() ) {
@@ -496,6 +605,10 @@ function bp_npreg_lock_record( $data, $postarr ) {
         }
         if ( isset( $stored->$field ) ) {
             $data[ $field ] = function_exists( 'wp_slash' ) ? wp_slash( $stored->$field ) : $stored->$field;
+            if ( 'post_name' === $field ) {
+                // WordPress adds this to the stored slug before a refused bin request reaches us.
+                $data[ $field ] = preg_replace( '/__trashed$/', '', (string) $data[ $field ] );
+            }
         }
     }
     return $data;
@@ -568,14 +681,22 @@ function bp_npreg_setup_form() {
     if ( ! $screen || BP_NPREG_POST_TYPE !== $screen->post_type || 'post' !== $screen->base || ! $post || BP_NPREG_POST_TYPE !== $post->post_type ) {
         return;
     }
-    if ( bp_npreg_setup_record( $post->ID ) || ! current_user_can( 'edit_post', $post->ID ) ) {
-        return;
+    if ( ! bp_npreg_setup_record( $post->ID ) && current_user_can( 'edit_post', $post->ID ) ) {
+        echo '<form id="bp-npreg-setup-form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="display:none">'
+            . '<input type="hidden" name="action" value="' . esc_attr( BP_NPREG_SETUP_ACTION ) . '">'
+            . '<input type="hidden" name="bp_npreg_post" value="' . (int) $post->ID . '">'
+            . '<input type="hidden" name="bp_npreg_setup_nonce" value="' . esc_attr( wp_create_nonce( BP_NPREG_SETUP_ACTION . '_' . $post->ID ) ) . '">'
+            . '</form>';
     }
-    echo '<form id="bp-npreg-setup-form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="display:none">'
-        . '<input type="hidden" name="action" value="' . esc_attr( BP_NPREG_SETUP_ACTION ) . '">'
-        . '<input type="hidden" name="bp_npreg_post" value="' . (int) $post->ID . '">'
-        . '<input type="hidden" name="bp_npreg_setup_nonce" value="' . esc_attr( wp_create_nonce( BP_NPREG_SETUP_ACTION . '_' . $post->ID ) ) . '">'
-        . '</form>';
+    // The "Hold" or "Remove hold" button, administrators only.
+    if ( current_user_can( 'delete_post', $post->ID ) ) {
+        echo '<form id="bp-npreg-hold-form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="display:none">'
+            . '<input type="hidden" name="action" value="' . esc_attr( BP_NPREG_HOLD_ACTION ) . '">'
+            . '<input type="hidden" name="bp_npreg_post" value="' . (int) $post->ID . '">'
+            . '<input type="hidden" name="bp_npreg_hold" value="' . ( bp_npreg_hold_record( $post->ID ) ? 'release' : 'hold' ) . '">'
+            . '<input type="hidden" name="bp_npreg_hold_nonce" value="' . esc_attr( wp_create_nonce( BP_NPREG_HOLD_ACTION . '_' . $post->ID ) ) . '">'
+            . '</form>';
+    }
 }
 add_action( 'admin_footer', 'bp_npreg_setup_form' );
 
@@ -620,7 +741,6 @@ function bp_npreg_form_handler() {
     }
 
     bp_npreg_send_alert( $post_id );
-    bp_npreg_purge();
 
     wp_send_json_success( array(
         'message' => 'Thank you for registering with ' . bp_pharmacy_name() . '. We will be in touch within 1 working day to confirm your registration.',
@@ -638,13 +758,25 @@ function bp_npreg_meta_box() {
 }
 add_action( 'add_meta_boxes', 'bp_npreg_meta_box' );
 
-function bp_npreg_deletion_date( $post ) {
+function bp_npreg_review_date( $post ) {
     $arrived = strtotime( get_post_field( 'post_date_gmt', $post ) . ' UTC' );
-    return wp_date( 'j F Y', bp_npreg_expiry( $arrived ) );
+    return wp_date( 'j F Y', bp_npreg_review_due( $arrived ) );
+}
+
+/** "On hold (Jo Smith, 3 Mar 2029, 14:05)" */
+function bp_npreg_hold_text( array $record ) {
+    return 'On hold (' . ( '' === $record['by'] ? 'an administrator' : $record['by'] ) . ', ' . wp_date( 'j M Y, H:i', $record['at'] ) . ')';
 }
 
 function bp_npreg_meta_box_html( $post ) {
-    echo '<p>This copy is deleted automatically on ' . esc_html( bp_npreg_deletion_date( $post ) ) . '.</p>';
+    $hold = bp_npreg_hold_record( $post->ID );
+    echo '<p>Review due on ' . esc_html( bp_npreg_review_date( $post ) ) . '. An administrator then reviews this copy and deletes it.</p>';
+    if ( bp_npreg_is_due( $post ) ) {
+        echo '<p><strong>Due for deletion.</strong></p>';
+    }
+    if ( $hold ) {
+        echo '<p><strong>' . esc_html( bp_npreg_hold_text( $hold ) ) . '.</strong> It stays off the due list until an administrator removes the hold.</p>';
+    }
     echo '<table class="widefat striped"><tbody>';
     foreach ( bp_npreg_fields() as $field => $label ) {
         $value = (string) get_post_meta( $post->ID, '_bp_npreg_' . $field, true );
@@ -663,6 +795,7 @@ function bp_npreg_meta_box_html( $post ) {
     }
     if ( current_user_can( 'delete_post', $post->ID ) ) {
         echo '<p style="margin-top:1.5em">Administrators only: '
+            . '<button type="submit" form="bp-npreg-hold-form" class="button">' . ( $hold ? 'Remove hold' : 'Hold' ) . '</button> '
             . '<a class="button button-link-delete" href="' . esc_url( bp_npreg_delete_link( $post->ID ) ) . '" onclick="' . esc_attr( bp_npreg_delete_confirm() ) . '">Delete this registration now</a></p>';
     }
 }
@@ -673,7 +806,7 @@ function bp_npreg_columns( $columns ) {
         'title'           => 'NHS registration',
         'bp_npreg_status' => 'Status',
         'bp_npreg_how'    => 'Collection or delivery',
-        'bp_npreg_delete' => 'Deleted automatically on',
+        'bp_npreg_review' => 'Review due on',
         'date'            => isset( $columns['date'] ) ? $columns['date'] : 'Date',
     );
 }
@@ -683,10 +816,16 @@ function bp_npreg_column( $column, $post_id ) {
     if ( 'bp_npreg_status' === $column ) {
         $record = bp_npreg_setup_record( $post_id );
         echo esc_html( $record ? 'Set up (' . ( '' === $record['by'] ? 'a staff member' : $record['by'] ) . ', ' . wp_date( 'j M Y, H:i', $record['at'] ) . ')' : 'New' );
+        $hold = bp_npreg_hold_record( $post_id );
+        if ( $hold ) {
+            echo '<br>' . esc_html( bp_npreg_hold_text( $hold ) );
+        } elseif ( bp_npreg_is_due( $post_id ) ) {
+            echo '<br><strong>Due for deletion</strong>';
+        }
     } elseif ( 'bp_npreg_how' === $column ) {
         echo esc_html( (string) get_post_meta( $post_id, '_bp_npreg_collection', true ) );
-    } elseif ( 'bp_npreg_delete' === $column ) {
-        echo esc_html( bp_npreg_deletion_date( get_post( $post_id ) ) );
+    } elseif ( 'bp_npreg_review' === $column ) {
+        echo esc_html( bp_npreg_review_date( get_post( $post_id ) ) );
     }
 }
 add_action( 'manage_' . BP_NPREG_POST_TYPE . '_posts_custom_column', 'bp_npreg_column', 10, 2 );

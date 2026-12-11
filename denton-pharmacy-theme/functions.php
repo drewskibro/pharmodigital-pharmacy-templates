@@ -428,7 +428,7 @@ if ( file_exists( DENTON_PHARMACY_DIR . '/inc/blood-test-privacy.php' ) ) {
 
 require_once get_theme_file_path('inc/hide-user-list.php');
 
-// NHS registration form: private store, answer-free alert email, "Mark as set up", 2 year clear-out.
+// NHS registration form: private store, answer-free alert email, "Mark as set up", due for deletion at 2 years (an administrator deletes).
 require_once get_theme_file_path( 'inc/nhs-registration.php' );
 
 /**
