@@ -605,6 +605,10 @@ function dp_npreg_lock_record( $data, $postarr ) {
         }
         if ( isset( $stored->$field ) ) {
             $data[ $field ] = function_exists( 'wp_slash' ) ? wp_slash( $stored->$field ) : $stored->$field;
+            if ( 'post_name' === $field ) {
+                // WordPress adds this to the stored slug before a refused bin request reaches us.
+                $data[ $field ] = preg_replace( '/__trashed$/', '', (string) $data[ $field ] );
+            }
         }
     }
     return $data;
