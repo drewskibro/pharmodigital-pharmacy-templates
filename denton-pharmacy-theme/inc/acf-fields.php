@@ -2612,7 +2612,7 @@ function dp_register_acf_field_groups() {
                 'label'         => 'CTA Card Text',
                 'name'          => 'testimonials_cta_text',
                 'type'          => 'text',
-                'default_value' => 'No waiting lists. No hidden fees. Just expert, local healthcare you can rely on.',
+                'default_value' => 'Expert, local healthcare you can rely on.',
             ),
             // Testimonials repeater
             array(
@@ -4122,7 +4122,7 @@ function dp_register_acf_field_groups() {
         'fields'   => array(
             array( 'key' => 'field_dp_ew_pricing_badge', 'label' => 'Badge Text', 'name' => 'ew_pricing_badge', 'type' => 'text', 'default_value' => 'TRANSPARENT PRICING' ),
             array( 'key' => 'field_dp_ew_pricing_title', 'label' => 'Title', 'name' => 'ew_pricing_title', 'type' => 'text', 'default_value' => 'Simple, Transparent Pricing' ),
-            array( 'key' => 'field_dp_ew_pricing_description', 'label' => 'Description', 'name' => 'ew_pricing_description', 'type' => 'text', 'default_value' => 'No hidden fees. No surprises. Just clear, professional ear care.' ),
+            array( 'key' => 'field_dp_ew_pricing_description', 'label' => 'Description', 'name' => 'ew_pricing_description', 'type' => 'text', 'default_value' => 'Clear, professional ear care. We confirm the full price before we start.' ),
             array(
                 'key'          => 'field_dp_ew_pricing',
                 'label'        => 'Pricing Cards',
@@ -4639,7 +4639,7 @@ function dp_register_acf_field_groups() {
             array( 'key' => 'field_dp_switch_hero_cta_url', 'label' => 'CTA Button URL', 'name' => 'sp_hero_cta_url', 'type' => 'text', 'default_value' => '#comparison' ),
             array( 'key' => 'field_dp_switch_hero_trust_1', 'label' => 'Trust Pill 1', 'name' => 'sp_hero_trust_1', 'type' => 'text', 'default_value' => 'Zero gap in treatment' ),
             array( 'key' => 'field_dp_switch_hero_trust_1_icon', 'label' => 'Trust Pill 1 — Icon', 'name' => 'sp_hero_trust_1_icon', 'type' => 'text', 'default_value' => 'fas fa-bolt', 'instructions' => 'Font Awesome class, e.g. fas fa-bolt' ),
-            array( 'key' => 'field_dp_switch_hero_trust_2', 'label' => 'Trust Pill 2', 'name' => 'sp_hero_trust_2', 'type' => 'text', 'default_value' => 'Same Day Appointments' ),
+            array( 'key' => 'field_dp_switch_hero_trust_2', 'label' => 'Trust Pill 2', 'name' => 'sp_hero_trust_2', 'type' => 'text', 'default_value' => 'Book online' ),
             array( 'key' => 'field_dp_switch_hero_trust_2_icon', 'label' => 'Trust Pill 2 — Icon', 'name' => 'sp_hero_trust_2_icon', 'type' => 'text', 'default_value' => 'fas fa-calendar-check', 'instructions' => 'Font Awesome class, e.g. fas fa-calendar-check' ),
             array( 'key' => 'field_dp_switch_hero_trust_3', 'label' => 'Trust Pill 3', 'name' => 'sp_hero_trust_3', 'type' => 'text', 'default_value' => 'Face-to-Face Care' ),
             array( 'key' => 'field_dp_switch_hero_trust_3_icon', 'label' => 'Trust Pill 3 — Icon', 'name' => 'sp_hero_trust_3_icon', 'type' => 'text', 'default_value' => 'fas fa-user-doctor', 'instructions' => 'Font Awesome class, e.g. fas fa-user-doctor' ),
