@@ -1012,7 +1012,7 @@ function denton_pharmacy_add_consultation_closer( $content ) {
     $closer .= '    </div>';
     $closer .= '    <div class="article-closer-action">';
     $closer .= '      <p class="article-closer-title">Ready to take the next step?</p>';
-    $closer .= '      <p class="article-closer-description">Book your consultation with ' . esc_html( $pharmacy_name ) . ' in ' . esc_html( $pharmacy_town ) . '. Same-day and next-day appointments usually available.</p>';
+    $closer .= '      <p class="article-closer-description">Book your consultation with ' . esc_html( $pharmacy_name ) . ' in ' . esc_html( $pharmacy_town ) . '. Check online for the next available appointment, or call us on 0161 336 2548.</p>';
     $closer .= '      <div class="article-closer-buttons">';
     $closer .= '        <a href="' . esc_url( at_travel_article_route() ? at_travel_booking_url( 't1', 'article-body' ) : $booking_url ) . '" class="cta-button primary-cta article-closer-book">';
     $closer .= '          Book a Consultation';
@@ -1026,7 +1026,7 @@ function denton_pharmacy_add_consultation_closer( $content ) {
     $closer .= '    </div>';
     $closer .= '  </div>';
     $closer .= '  <div class="article-closer-trust">';
-    $closer .= '    <span class="article-closer-trust-item"><i class="fas fa-check-circle"></i> Same-Day Appointments</span>';
+    $closer .= '    <span class="article-closer-trust-item"><i class="fas fa-check-circle"></i> Book online</span>';
     $closer .= '    <span class="article-closer-trust-item"><i class="fas fa-check-circle"></i> No GP Referral Needed</span>';
     $closer .= '    <span class="article-closer-trust-item"><i class="fas fa-check-circle"></i> Face-to-Face Consultations</span>';
     $closer .= '  </div>';

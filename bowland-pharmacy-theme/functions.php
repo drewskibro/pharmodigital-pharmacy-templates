@@ -1005,14 +1005,11 @@ function bowland_pharmacy_add_consultation_closer( $content ) {
         }
     }
 
-    // Posts that make no same day promise in the closer (Ahmed's yes to the question pack,
-    // 10 Dec 2026, fix G): 888 is the yellow fever guide. Other posts keep the usual lines.
-    $no_same_day_posts   = array( 888 );
-    $no_same_day         = in_array( (int) get_the_ID(), $no_same_day_posts, true );
-    $closer_availability = $no_same_day
-        ? 'Check online for the next available appointment, or call us on 0161 998 7114.'
-        : 'Same-day and next-day appointments usually available.';
-    $closer_first_trust  = $no_same_day ? 'Book online' : 'Same-Day Appointments';
+    // The closer makes no same day promise on any post: fix G (10 Dec 2026) gave post 888,
+    // the yellow fever guide, these lines, and question pack sheet 2 rows 7a and 7b
+    // (Ahmed's yes, 11 Dec 2026) gave them to every other article. Post 888 is unchanged.
+    $closer_availability = 'Check online for the next available appointment, or call us on 0161 998 7114.';
+    $closer_first_trust  = 'Book online';
 
     // Build the HTML
     $avatar_html = '';

@@ -322,7 +322,7 @@ $vaccine_name = dp_field('vaccine_name', 'Tick-Borne Encephalitis');
       </div>
     </div>
 
-    <p class="tbe-pricing-note"><?php echo esc_html(dp_field('vaccine_price_note', 'Child: £50 per dose. Adult: £55 per dose. Standard course is 3 doses over 9–12 months; an accelerated 2-dose schedule is available before travel, with a third dose later. Not available on the NHS for travel purposes.')); ?></p>
+    <p class="tbe-pricing-note"><?php echo esc_html(dp_field('vaccine_price_note', 'Child: £50 per dose. Adult: £55 per dose. Standard course is 3 doses over 9–12 months; an accelerated 2-dose schedule is available before travel, with a third dose later. Not routinely available on the NHS for travel purposes.')); ?></p>
   </div>
 </section>
 
@@ -351,7 +351,7 @@ $vaccine_name = dp_field('vaccine_name', 'Tick-Borne Encephalitis');
         <div class="tbe-detail-card"><div class="icon"><i class="fas fa-calendar-days"></i></div><h3>Course Scheduling</h3><p>We book your remaining doses to complete the course, standard or accelerated.</p></div>
         <div class="tbe-detail-card"><div class="icon"><i class="fas fa-notes-medical"></i></div><h3>Mild Side Effects</h3><p>Usually mild — soreness at the injection site, headache, tiredness or a slight fever.</p></div>
         <div class="tbe-detail-card"><div class="icon"><i class="fas fa-child-reaching"></i></div><h3>Adult &amp; Child Options</h3><p>Choose the age-appropriate booking calendar when you're ready to book.</p></div>
-        <div class="tbe-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private Service</h3><p>Not available on the NHS for travel purposes, so we offer it privately with no referral needed.</p></div>
+        <div class="tbe-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private Service</h3><p>Not routinely available on the NHS for travel purposes, so we offer it privately with no referral needed.</p></div>
       <?php endif; ?>
     </div>
   </div>

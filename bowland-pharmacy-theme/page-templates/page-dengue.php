@@ -338,7 +338,7 @@ $vaccine_name = bp_field('vaccine_name', 'Dengue Fever');
         <div class="dengue-detail-card"><div class="icon"><i class="fas fa-calendar-days"></i></div><h3>Second Dose</h3><p>Your second dose is due 3 months after the first.</p></div>
         <div class="dengue-detail-card"><div class="icon"><i class="fas fa-notes-medical"></i></div><h3>Possible Side Effects</h3><p>The most common are pain or redness where the injection was given, headache, muscle aches, tiredness and fever. These are usually mild to moderate and last 1 to 3 days.</p></div>
         <div class="dengue-detail-card"><div class="icon"><i class="fas fa-child-reaching"></i></div><h3>Age 4 and Up</h3><p>We vaccinate children aged 4 and over and adults, if they have had dengue before and our pharmacist confirms the vaccine is suitable. Under 16s need a parent or guardian's consent. If you are over 60, our pharmacist will talk this through with you first, as there is no information yet on how the vaccine works in people over 60.</p></div>
-        <div class="dengue-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private Service</h3><p>Dengue vaccination for travel is not available on the NHS, so we offer it privately. You do not need a GP referral.</p></div>
+        <div class="dengue-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private Service</h3><p>Dengue vaccination is not on the NHS list of free travel vaccinations, so for travel we offer it privately. You do not need a GP referral.</p></div>
       <?php endif; ?>
     </div>
   </div>
