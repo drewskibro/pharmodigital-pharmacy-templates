@@ -79,7 +79,7 @@ $vaccine_name = bp_field('vaccine_name', 'Typhoid');
             <ul class="typhoid-trust-card-list">
               <li><i class="fas fa-check"></i> <span>Single injection or 3 oral capsules</span></li>
               <li><i class="fas fa-check"></i> <span>Same price, similar protection</span></li>
-              <li><i class="fas fa-check"></i> <span>Same-day appointments</span></li>
+              <li><i class="fas fa-check"></i> <span>Book online</span></li>
             </ul>
             <div class="typhoid-trust-card-footer">
               <i class="fas fa-shield-halved"></i>
@@ -180,7 +180,7 @@ $vaccine_name = bp_field('vaccine_name', 'Typhoid');
         <div class="typhoid-stat-divider"></div>
         <div class="typhoid-stat-item"><div class="icon"><i class="fas fa-clock"></i></div><div class="content"><span class="number">1–2 Weeks</span><span class="label">Before Travel</span></div></div>
         <div class="typhoid-stat-divider"></div>
-        <div class="typhoid-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Same Day</span><span class="label">Appointments</span></div></div>
+        <div class="typhoid-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Book online</span></div></div>
       <?php endif; ?>
     </div>
   </div>
@@ -473,7 +473,7 @@ $acuity_url_capsules  = bp_field( 'vaccine_acuity_url_capsules', 'https://app.ac
         <?php if (have_rows('vaccine_cta_badges')) : while (have_rows('vaccine_cta_badges')) : the_row(); ?>
           <span class="badge"><?php echo esc_html(get_sub_field('text')); ?></span>
         <?php endwhile; else : ?>
-          <span class="badge">Same Day Appointments</span>
+          <span class="badge">Book online</span>
           <span class="badge">Injection or Capsules</span>
           <span class="badge">No Referral Needed</span>
         <?php endif; ?>

@@ -155,7 +155,7 @@ $vaccine_name = dp_field('vaccine_name', 'Hepatitis B (Occupational)');
       <div class="hepb-occ-stat-divider"></div>
       <div class="hepb-occ-stat-item"><div class="icon"><i class="fas fa-virus"></i></div><div class="content"><span class="number">50–100x</span><span class="label">More Infectious Than HIV</span></div></div>
       <div class="hepb-occ-stat-divider"></div>
-      <div class="hepb-occ-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Same Day</span><span class="label">Appointments</span></div></div>
+      <div class="hepb-occ-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Book online</span></div></div>
     </div>
   </div>
 </section>
@@ -389,7 +389,7 @@ $acuity_url = dp_field( 'vaccine_acuity_url', 'https://app.acuityscheduling.com/
   <div class="section-container">
     <div class="hepb-occ-cta-content">
       <div class="hepb-occ-cta-badges">
-        <span class="badge">Same Day Appointments</span>
+        <span class="badge">Book online</span>
         <span class="badge">Records for Employers</span>
         <span class="badge">Group Sessions Available</span>
       </div>

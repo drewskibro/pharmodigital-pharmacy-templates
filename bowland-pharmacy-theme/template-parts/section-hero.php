@@ -50,7 +50,7 @@ $cta_secondary_target = ( is_array( $cta_secondary ) && ! empty( $cta_secondary[
 $trust_indicators = bp_field( 'hero_trust_indicators' );
 if ( empty( $trust_indicators ) || ! is_array( $trust_indicators ) ) {
     $trust_indicators = array(
-        array( 'icon' => 'fas fa-calendar-check', 'text' => 'Same-day Appointments' ),
+        array( 'icon' => 'fas fa-calendar-check', 'text' => 'Book online' ),
         array( 'icon' => 'fas fa-certificate',    'text' => 'UK Licensed' ),
         array( 'icon' => 'fas fa-heart',          'text' => 'NHS & Private' ),
     );

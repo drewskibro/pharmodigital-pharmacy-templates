@@ -159,7 +159,7 @@ $vaccine_name = dp_field('vaccine_name', 'MMR');
       <div class="mmr-stat-divider"></div>
       <div class="mmr-stat-item"><div class="icon"><i class="fas fa-child-reaching"></i></div><div class="content"><span class="number">12 months+</span><span class="label">Children &amp; Adults</span></div></div>
       <div class="mmr-stat-divider"></div>
-      <div class="mmr-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Same Day</span><span class="label">Appointments</span></div></div>
+      <div class="mmr-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Book online</span></div></div>
     </div>
   </div>
 </section>
@@ -310,7 +310,7 @@ $vaccine_name = dp_field('vaccine_name', 'MMR');
       <div class="mmr-detail-card"><div class="icon"><i class="fas fa-calendar-days"></i></div><h3>Second Dose</h3><p>We book the second dose at the right interval to complete the course. For adults and children aged 18 months or over, the second dose is at least 4 weeks after the first. For children under 18 months, our pharmacist plans the second dose so the course counts as complete, usually at least 3 months later.</p></div>
       <div class="mmr-detail-card"><div class="icon"><i class="fas fa-notes-medical"></i></div><h3>Mild Side Effects</h3><p>A mild fever, a faint rash or a little swelling at the injection site can occur and soon settle.</p></div>
       <div class="mmr-detail-card"><div class="icon"><i class="fas fa-child-reaching"></i></div><h3>Children &amp; Adults</h3><p>From 12 months, for anyone unvaccinated or unsure. For children born on or after 1 January 2020, we first talk through MMRV.</p></div>
-      <div class="mmr-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private Service</h3><p>Same-day appointments available.</p></div>
+      <div class="mmr-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private Service</h3><p>Book online</p></div>
     </div>
   </div>
 </section>
@@ -380,7 +380,7 @@ $acuity_url = dp_field( 'vaccine_acuity_url', 'https://app.acuityscheduling.com/
   <div class="section-container">
     <div class="mmr-cta-content">
       <div class="mmr-cta-badges">
-        <span class="badge">Same Day Appointments</span>
+        <span class="badge">Book online</span>
         <span class="badge">3-in-1 Protection</span>
         <span class="badge">Private Service</span>
       </div>

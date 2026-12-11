@@ -204,7 +204,7 @@ $contact_cta_label = dp_field( 'contact_cta_button_text', 'Book Consultation' );
     <div class="contact-cta-content">
       <div class="contact-cta-badges">
         <span class="contact-cta-badge"><?php echo esc_html( dp_field( 'contact_cta_badge_1', 'GPhC Registered' ) ); ?></span>
-        <span class="contact-cta-badge"><?php echo esc_html( dp_field( 'contact_cta_badge_2', 'Same-Day Appointments' ) ); ?></span>
+        <span class="contact-cta-badge"><?php echo esc_html( dp_field( 'contact_cta_badge_2', 'Book online' ) ); ?></span>
         <span class="contact-cta-badge"><?php echo esc_html( dp_field( 'contact_cta_badge_3', 'Free Parking' ) ); ?></span>
       </div>
 

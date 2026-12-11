@@ -287,7 +287,7 @@ endif;
                 <i class="fas fa-calendar-check"></i>
               </div>
               <h3 class="healthhub-cta-card-title"><?php echo esc_html( dp_field( 'hh_grid_cta_title', 'Ready to Book Your Consultation?' ) ); ?></h3>
-              <p class="healthhub-cta-card-text"><?php echo esc_html( dp_field( 'hh_grid_cta_text', 'Same-day appointments available · No GP referral needed' ) ); ?></p>
+              <p class="healthhub-cta-card-text"><?php echo esc_html( dp_field( 'hh_grid_cta_text', 'Book online · No GP referral needed' ) ); ?></p>
               <a href="<?php echo esc_url( dp_field( 'hh_grid_cta_url', dp_booking_url() ) ); ?>" class="healthhub-cta-card-button">
                 <?php echo esc_html( dp_field( 'hh_grid_cta_button', 'Check Availability' ) ); ?>
                 <i class="fas fa-arrow-right"></i>
@@ -358,7 +358,7 @@ endif;
       <!-- Trust badges row -->
       <div class="healthhub-cta-badges">
         <span class="healthhub-cta-badge"><i class="fas fa-shield-halved"></i> GPhC Registered</span>
-        <span class="healthhub-cta-badge"><i class="fas fa-calendar-check"></i> Same-Day Appointments</span>
+        <span class="healthhub-cta-badge"><i class="fas fa-calendar-check"></i> Book online</span>
         <span class="healthhub-cta-badge"><i class="fas fa-square-parking"></i> Free Parking</span>
       </div>
 

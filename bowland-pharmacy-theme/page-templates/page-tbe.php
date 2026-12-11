@@ -182,7 +182,7 @@ $vaccine_name = bp_field('vaccine_name', 'Tick-Borne Encephalitis');
         <div class="tbe-stat-divider"></div>
         <div class="tbe-stat-item"><div class="icon"><i class="fas fa-clock"></i></div><div class="content"><span class="number">6 Weeks</span><span class="label">Before Travel</span></div></div>
         <div class="tbe-stat-divider"></div>
-        <div class="tbe-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Same Day</span><span class="label">First Dose</span></div></div>
+        <div class="tbe-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Book online</span></div></div>
       <?php endif; ?>
     </div>
   </div>
@@ -446,7 +446,7 @@ $acuity_url_child = bp_field( 'vaccine_acuity_url_child', 'https://app.acuitysch
         <?php if (have_rows('vaccine_cta_badges')) : while (have_rows('vaccine_cta_badges')) : the_row(); ?>
           <span class="badge"><?php echo esc_html(get_sub_field('text')); ?></span>
         <?php endwhile; else : ?>
-          <span class="badge">Same Day First Dose</span>
+          <span class="badge">Book online</span>
           <span class="badge">Adult &amp; Child</span>
           <span class="badge">No Referral Needed</span>
         <?php endif; ?>

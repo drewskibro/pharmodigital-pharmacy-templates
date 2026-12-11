@@ -27,7 +27,7 @@ $phone      = dp_phone();
 $phone_link = dp_phone_link();
 
 // --- Trust checks ---
-$default_trust_checks = array( 'Same-Day Appointments', 'No GP Referral Needed', 'Face-to-Face Consultations' );
+$default_trust_checks = array( 'Book online', 'No GP Referral Needed', 'Face-to-Face Consultations' );
 $trust_checks = array();
 if ( function_exists( 'have_rows' ) && have_rows( 'pharmacist_trust_checks' ) ) {
     while ( have_rows( 'pharmacist_trust_checks' ) ) {

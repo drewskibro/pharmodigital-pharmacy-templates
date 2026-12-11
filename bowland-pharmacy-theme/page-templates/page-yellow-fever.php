@@ -56,7 +56,7 @@ $hero_image_url = $hero_image_id ? wp_get_attachment_image_url( $hero_image_id, 
         <?php endwhile; else : ?>
           <div class="yellowfever-hero-badge">Designated Yellow Fever Vaccination Centre</div>
           <div class="yellowfever-hero-badge">ICVP Certificate</div>
-          <div class="yellowfever-hero-badge">Same Day Appointments</div>
+          <div class="yellowfever-hero-badge">Book online</div>
         <?php endif; ?>
       </div>
     </div>
@@ -177,7 +177,7 @@ $hero_image_url = $hero_image_id ? wp_get_attachment_image_url( $hero_image_id, 
         <div class="yellowfever-stat-divider"></div>
         <div class="yellowfever-stat-item"><div class="icon"><i class="fas fa-passport"></i></div><div class="content"><span class="number">ICVP</span><span class="label">Certificate Issued</span></div></div>
         <div class="yellowfever-stat-divider"></div>
-        <div class="yellowfever-stat-item"><div class="icon"><i class="fas fa-clock"></i></div><div class="content"><span class="number">Same Day</span><span class="label">Appointments</span></div></div>
+        <div class="yellowfever-stat-item"><div class="icon"><i class="fas fa-clock"></i></div><div class="content"><span class="number">Book online</span></div></div>
       <?php endif; ?>
     </div>
   </div>
@@ -524,7 +524,7 @@ $hero_image_url = $hero_image_id ? wp_get_attachment_image_url( $hero_image_id, 
         <?php endwhile; else : ?>
           <span class="badge">Designated Yellow Fever Vaccination Centre</span>
           <span class="badge">ICVP Certificate</span>
-          <span class="badge">Same Day Appointments</span>
+          <span class="badge">Book online</span>
         <?php endif; ?>
       </div>
 

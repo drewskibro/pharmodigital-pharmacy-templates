@@ -81,7 +81,7 @@ $vaccine_name = bp_field('vaccine_name', 'Cholera');
             <ul class="cholera-trust-card-list">
               <li><i class="fas fa-check"></i> <span>Cholera vaccination appointment</span></li>
               <li><i class="fas fa-check"></i> <span>Advice on your travel risk</span></li>
-              <li><i class="fas fa-check"></i> <span>Same-day appointments</span></li>
+              <li><i class="fas fa-check"></i> <span>Book online</span></li>
             </ul>
             <div class="cholera-trust-card-footer">
               <i class="fas fa-shield-halved"></i>
@@ -182,7 +182,7 @@ $vaccine_name = bp_field('vaccine_name', 'Cholera');
         <div class="cholera-stat-divider"></div>
         <div class="cholera-stat-item"><div class="icon"><i class="fas fa-glass-water"></i></div><div class="content"><span class="number">Oral</span><span class="label">No Injection</span></div></div>
         <div class="cholera-stat-divider"></div>
-        <div class="cholera-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Same Day</span><span class="label">Appointments</span></div></div>
+        <div class="cholera-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Book online</span></div></div>
       <?php endif; ?>
     </div>
   </div>
@@ -438,7 +438,7 @@ $acuity_url = bp_field( 'vaccine_acuity_url', 'https://app.acuityscheduling.com/
         <?php if (have_rows('vaccine_cta_badges')) : while (have_rows('vaccine_cta_badges')) : the_row(); ?>
           <span class="badge"><?php echo esc_html(get_sub_field('text')); ?></span>
         <?php endwhile; else : ?>
-          <span class="badge">Same Day Appointments</span>
+          <span class="badge">Book online</span>
           <span class="badge">Oral Vaccine</span>
           <span class="badge">No Referral Needed</span>
         <?php endif; ?>

@@ -81,7 +81,7 @@ $vaccine_name = dp_field('vaccine_name', 'Chickenpox');
             <ul class="chickenpox-trust-card-list">
               <li><i class="fas fa-check"></i> <span>Priced per dose</span></li>
               <li><i class="fas fa-check"></i> <span>Children &amp; adults</span></li>
-              <li><i class="fas fa-check"></i> <span>Same-day appointments</span></li>
+              <li><i class="fas fa-check"></i> <span>Book online</span></li>
             </ul>
             <div class="chickenpox-trust-card-footer">
               <i class="fas fa-shield-halved"></i>
@@ -184,7 +184,7 @@ $vaccine_name = dp_field('vaccine_name', 'Chickenpox');
         <div class="chickenpox-stat-divider"></div>
         <div class="chickenpox-stat-item"><div class="icon"><i class="fas fa-child-reaching"></i></div><div class="content"><span class="number">1 to 65</span><span class="label">Suitable Age</span></div></div>
         <div class="chickenpox-stat-divider"></div>
-        <div class="chickenpox-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Same Day</span><span class="label">Appointments</span></div></div>
+        <div class="chickenpox-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Book online</span></div></div>
       <?php endif; ?>
     </div>
   </div>
@@ -442,7 +442,7 @@ $acuity_url = dp_field( 'vaccine_acuity_url', 'https://app.acuityscheduling.com/
         <?php if (have_rows('vaccine_cta_badges')) : while (have_rows('vaccine_cta_badges')) : the_row(); ?>
           <span class="badge"><?php echo esc_html(get_sub_field('text')); ?></span>
         <?php endwhile; else : ?>
-          <span class="badge">Same Day Appointments</span>
+          <span class="badge">Book online</span>
           <span class="badge">Children &amp; Adults</span>
           <span class="badge">Private Service</span>
         <?php endif; ?>

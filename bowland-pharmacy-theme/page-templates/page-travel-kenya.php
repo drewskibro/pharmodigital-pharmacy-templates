@@ -65,15 +65,15 @@ get_header();
       <?php endwhile; else : ?>
         <div class="kenya-stat-item">
           <div class="kenya-stat-icon"><i class="fas fa-syringe"></i></div>
-          <div class="kenya-stat-content"><p class="kenya-stat-number">6-8</p><p class="kenya-stat-label">Vaccines Recommended</p></div>
+          <div class="kenya-stat-content"><p class="kenya-stat-number">Itinerary</p><p class="kenya-stat-label">Review Recommended</p></div>
         </div>
         <div class="kenya-stat-item">
           <div class="kenya-stat-icon"><i class="fas fa-calendar-alt"></i></div>
-          <div class="kenya-stat-content"><p class="kenya-stat-number">6-8</p><p class="kenya-stat-label">Weeks Before Travel</p></div>
+          <div class="kenya-stat-content"><p class="kenya-stat-number">4 to 6</p><p class="kenya-stat-label">Weeks Before Travel</p></div>
         </div>
         <div class="kenya-stat-item">
           <div class="kenya-stat-icon"><i class="fas fa-shield-halved"></i></div>
-          <div class="kenya-stat-content"><p class="kenya-stat-number">Full</p><p class="kenya-stat-label">Protection Available</p></div>
+          <div class="kenya-stat-content"><p class="kenya-stat-number">Individual</p><p class="kenya-stat-label">Advice Available</p></div>
         </div>
       <?php endif; ?>
     </div>
@@ -86,7 +86,7 @@ get_header();
     <div class="kenya-vaccines-header">
       <h2 class="kenya-vaccines-title"><?php echo esc_html( bp_field( 'ke_vaccines_title', 'Protect yourself in Kenya' ) ); ?></h2>
       <div class="kenya-vaccines-divider"></div>
-      <p class="kenya-vaccines-description"><?php echo esc_html( bp_field( 'ke_vaccines_description', 'These vaccinations are recommended for most travellers to Kenya' ) ); ?></p>
+      <p class="kenya-vaccines-description"><?php echo esc_html( bp_field( 'ke_vaccines_description', 'Vaccinations to ask us about for Kenya' ) ); ?></p>
     </div>
 
     <div class="kenya-vaccines-grid">
@@ -107,7 +107,7 @@ get_header();
       <?php endwhile; else : ?>
         <?php
         $vaccines = array(
-          array( 'icon' => 'fas fa-shield-virus', 'name' => 'Yellow Fever', 'badge_color' => 'purple', 'badge' => 'Essential', 'short' => 'Mosquito-borne virus', 'desc' => 'Certificate often required for entry. We are an official Yellow Fever Centre.' ),
+          array( 'icon' => 'fas fa-shield-virus', 'name' => 'Yellow Fever', 'badge_color' => 'purple', 'badge' => 'Essential', 'short' => 'Mosquito-borne virus', 'desc' => 'Kenya asks for a certificate from travellers over 1 year of age arriving from a country with yellow fever risk. We are a designated Yellow Fever Vaccination Centre.' ),
           array( 'icon' => 'fas fa-virus', 'name' => 'Hepatitis A', 'badge_color' => 'purple', 'badge' => 'Essential', 'short' => 'Food & water safety', 'desc' => 'Spread through contaminated food and water. Recommended for all travellers.' ),
           array( 'icon' => 'fas fa-bacteria', 'name' => 'Typhoid', 'badge_color' => 'purple', 'badge' => 'Essential', 'short' => 'Food & water safety', 'desc' => 'Recommended for most travellers, especially if visiting rural areas.' ),
           array( 'icon' => 'fas fa-syringe', 'name' => 'Tetanus', 'badge_color' => 'purple', 'badge' => 'Essential', 'short' => 'Routine booster', 'desc' => 'Ensure your routine UK schedule is up to date. A booster may be needed.' ),
@@ -214,7 +214,7 @@ get_header();
         <span class="section-badge-text"><?php echo esc_html( bp_field( 'ke_health_badge', 'HEALTH ADVICE' ) ); ?></span>
       </div>
       <h2 class="kenya-health-title"><?php echo esc_html( bp_field( 'ke_health_title', 'Stay healthy in Kenya' ) ); ?></h2>
-      <p class="kenya-health-subtitle"><?php echo esc_html( bp_field( 'ke_health_subtitle', 'Essential tips for a safe safari' ) ); ?></p>
+      <p class="kenya-health-subtitle"><?php echo esc_html( bp_field( 'ke_health_subtitle', 'Tips for a safe safari' ) ); ?></p>
     </div>
 
     <div class="kenya-health-grid">

@@ -65,15 +65,15 @@ get_header();
       <?php endwhile; else : ?>
         <div class="brazil-stat-item">
           <div class="brazil-stat-icon"><i class="fas fa-syringe"></i></div>
-          <div class="brazil-stat-content"><p class="brazil-stat-number">5-7</p><p class="brazil-stat-label">Vaccines Recommended</p></div>
+          <div class="brazil-stat-content"><p class="brazil-stat-number">Itinerary</p><p class="brazil-stat-label">Review Recommended</p></div>
         </div>
         <div class="brazil-stat-item">
           <div class="brazil-stat-icon"><i class="fas fa-calendar-alt"></i></div>
-          <div class="brazil-stat-content"><p class="brazil-stat-number">6-8</p><p class="brazil-stat-label">Weeks Before Travel</p></div>
+          <div class="brazil-stat-content"><p class="brazil-stat-number">4 to 6</p><p class="brazil-stat-label">Weeks Before Travel</p></div>
         </div>
         <div class="brazil-stat-item">
           <div class="brazil-stat-icon"><i class="fas fa-shield-halved"></i></div>
-          <div class="brazil-stat-content"><p class="brazil-stat-number">Full</p><p class="brazil-stat-label">Protection Available</p></div>
+          <div class="brazil-stat-content"><p class="brazil-stat-number">Individual</p><p class="brazil-stat-label">Advice Available</p></div>
         </div>
       <?php endif; ?>
     </div>
@@ -107,7 +107,7 @@ get_header();
       <?php endwhile; else : ?>
         <?php
         $vaccines = array(
-          array( 'icon' => 'fas fa-shield-virus', 'name' => 'Yellow Fever', 'badge_color' => 'blue', 'badge' => 'Essential', 'short' => 'Mosquito-borne virus', 'desc' => 'Required for many regions. We are an official Yellow Fever Centre.' ),
+          array( 'icon' => 'fas fa-shield-virus', 'name' => 'Yellow Fever', 'badge_color' => 'blue', 'badge' => 'Essential', 'short' => 'Mosquito-borne virus', 'desc' => 'Required for many regions. We are a designated Yellow Fever Vaccination Centre.' ),
           array( 'icon' => 'fas fa-virus', 'name' => 'Hepatitis A', 'badge_color' => 'blue', 'badge' => 'Essential', 'short' => 'Food & water safety', 'desc' => 'Recommended for all travellers to Brazil.' ),
           array( 'icon' => 'fas fa-bacteria', 'name' => 'Typhoid', 'badge_color' => 'blue', 'badge' => 'Essential', 'short' => 'Food & water safety', 'desc' => 'Recommended especially for travel outside major cities.' ),
           array( 'icon' => 'fas fa-syringe', 'name' => 'Tetanus', 'badge_color' => 'blue', 'badge' => 'Essential', 'short' => 'Routine booster', 'desc' => 'Ensure your routine UK schedule is up to date.' ),
@@ -214,7 +214,7 @@ get_header();
         <span class="section-badge-text"><?php echo esc_html( dp_field( 'td_health_badge', 'HEALTH ADVICE' ) ); ?></span>
       </div>
       <h2 class="brazil-health-title"><?php echo esc_html( dp_field( 'td_health_title', 'Stay healthy in Brazil' ) ); ?></h2>
-      <p class="brazil-health-subtitle"><?php echo esc_html( dp_field( 'td_health_subtitle', 'Essential tips for a safe trip' ) ); ?></p>
+      <p class="brazil-health-subtitle"><?php echo esc_html( dp_field( 'td_health_subtitle', 'Tips for a safe trip' ) ); ?></p>
     </div>
 
     <div class="brazil-health-grid">

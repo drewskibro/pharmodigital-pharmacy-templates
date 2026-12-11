@@ -80,7 +80,7 @@ $vaccine_name = bp_field('vaccine_name', 'Hepatitis B');
             <ul class="hepatitisb-trust-card-list">
               <li><i class="fas fa-check"></i> <span>Adult &amp; child booking available</span></li>
               <li><i class="fas fa-check"></i> <span>Long-lasting protection for most people</span></li>
-              <li><i class="fas fa-check"></i> <span>Same-day appointments</span></li>
+              <li><i class="fas fa-check"></i> <span>Book online</span></li>
             </ul>
             <div class="hepatitisb-trust-card-footer">
               <i class="fas fa-shield-halved"></i>
@@ -143,7 +143,7 @@ $vaccine_name = bp_field('vaccine_name', 'Hepatitis B');
             </li>
             <li class="hepatitisb-protect-feature">
               <div class="icon"><i class="fas fa-clock"></i></div>
-              <div class="text"><strong>Sooner Is Better</strong><p>We can start you the same day, but booking early gives more room to finish before you fly.</p></div>
+              <div class="text"><strong>Sooner Is Better</strong><p>Booking early gives more room to finish before you fly.</p></div>
             </li>
             <li class="hepatitisb-protect-feature">
               <div class="icon"><i class="fas fa-child-reaching"></i></div>
@@ -181,7 +181,7 @@ $vaccine_name = bp_field('vaccine_name', 'Hepatitis B');
         <div class="hepatitisb-stat-divider"></div>
         <div class="hepatitisb-stat-item"><div class="icon"><i class="fas fa-child-reaching"></i></div><div class="content"><span class="number">Adult &amp; Child</span><span class="label">Appointments</span></div></div>
         <div class="hepatitisb-stat-divider"></div>
-        <div class="hepatitisb-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Same Day</span><span class="label">First Dose</span></div></div>
+        <div class="hepatitisb-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Book online</span></div></div>
       <?php endif; ?>
     </div>
   </div>
@@ -474,14 +474,14 @@ $acuity_url_child = bp_field( 'vaccine_acuity_url_child', 'https://app.acuitysch
         <?php if (have_rows('vaccine_cta_badges')) : while (have_rows('vaccine_cta_badges')) : the_row(); ?>
           <span class="badge"><?php echo esc_html(get_sub_field('text')); ?></span>
         <?php endwhile; else : ?>
-          <span class="badge">Same Day First Dose</span>
+          <span class="badge">Book online</span>
           <span class="badge">Adult &amp; Child</span>
           <span class="badge">No Referral Needed</span>
         <?php endif; ?>
       </div>
 
       <h2 class="hepatitisb-cta-title"><?php echo esc_html(bp_field('vaccine_cta_title', 'Start Your Course Today')); ?></h2>
-      <p class="hepatitisb-cta-desc"><?php echo esc_html(bp_field('vaccine_cta_desc', "Book your Hepatitis B vaccine with our Wythenshawe team — same-day first dose available.")); ?></p>
+      <p class="hepatitisb-cta-desc"><?php echo esc_html(bp_field('vaccine_cta_desc', "Book your Hepatitis B vaccine with our Wythenshawe team.")); ?></p>
 
       <div class="hepatitisb-cta-actions">
         <a href="<?php echo esc_url( at_travel_booking_url( 'v5', 'service-footer' ) ); ?>" class="cta-button primary-cta white-btn">See adult and child hepatitis B appointments</a>

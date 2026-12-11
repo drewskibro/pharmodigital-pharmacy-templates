@@ -193,7 +193,7 @@ $vaccine_name = bp_field('vaccine_name', 'Rabies');
         <div class="rabies-stat-divider"></div>
         <div class="rabies-stat-item"><div class="icon"><i class="fas fa-clock"></i></div><div class="content"><span class="number">1 Week</span><span class="label">First 3 accelerated doses</span></div></div>
         <div class="rabies-stat-divider"></div>
-        <div class="rabies-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Same Day</span><span class="label">First Dose</span></div></div>
+        <div class="rabies-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Book online</span></div></div>
       <?php endif; ?>
     </div>
   </div>
@@ -509,7 +509,7 @@ $acuity_url = at_travel_calendar_url( 'v2' );
         <?php if (have_rows('vaccine_cta_badges')) : while (have_rows('vaccine_cta_badges')) : the_row(); ?>
           <span class="badge"><?php echo esc_html(get_sub_field('text')); ?></span>
         <?php endwhile; else : ?>
-          <span class="badge">Same Day First Dose</span>
+          <span class="badge">Book online</span>
           <span class="badge">Suitable for Children</span>
           <span class="badge">No Referral Needed</span>
         <?php endif; ?>

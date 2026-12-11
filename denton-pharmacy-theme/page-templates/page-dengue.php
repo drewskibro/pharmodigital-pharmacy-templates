@@ -72,7 +72,7 @@ $vaccine_name = dp_field('vaccine_name', 'Dengue Fever');
             <ul class="dengue-trust-card-list">
               <li><i class="fas fa-check"></i> <span>From age 4, if you have had dengue before</span></li>
               <li><i class="fas fa-check"></i> <span>Our pharmacist checks suitability first</span></li>
-              <li><i class="fas fa-check"></i> <span>Same-day appointments</span></li>
+              <li><i class="fas fa-check"></i> <span>Book online</span></li>
             </ul>
             <div class="dengue-trust-card-footer">
               <i class="fas fa-shield-halved"></i>
@@ -166,7 +166,7 @@ $vaccine_name = dp_field('vaccine_name', 'Dengue Fever');
         <div class="dengue-stat-divider"></div>
         <div class="dengue-stat-item"><div class="icon"><i class="fas fa-child-reaching"></i></div><div class="content"><span class="number">Age 4+</span><span class="label">With Previous Dengue</span></div></div>
         <div class="dengue-stat-divider"></div>
-        <div class="dengue-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Same Day</span><span class="label">Appointments</span></div></div>
+        <div class="dengue-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Book online</span></div></div>
       <?php endif; ?>
     </div>
   </div>
@@ -426,7 +426,7 @@ $acuity_url = dp_field( 'vaccine_acuity_url', 'https://app.acuityscheduling.com/
         <?php if (have_rows('vaccine_cta_badges')) : while (have_rows('vaccine_cta_badges')) : the_row(); ?>
           <span class="badge"><?php echo esc_html(get_sub_field('text')); ?></span>
         <?php endwhile; else : ?>
-          <span class="badge">Same Day Appointments</span>
+          <span class="badge">Book online</span>
           <span class="badge">No Referral Needed</span>
         <?php endif; ?>
       </div>

@@ -382,7 +382,7 @@ $phone_link       = dp_phone_link();
     <div class="prices-tab-panel" role="tabpanel" id="prices-panel-private" aria-labelledby="prices-tab-private" data-panel="private" hidden>
       <div class="prices-panel-header">
         <h2 class="prices-panel-title">Other Private Services</h2>
-        <p class="prices-panel-subtitle">Self-funded healthcare services with no waiting list. Prescription-only medicines are supplied only after a consultation. The pharmacist or prescriber decides with you what is suitable; a preferred option will not be supplied if it is not right for you.</p>
+        <p class="prices-panel-subtitle">Self-funded healthcare services. Prescription-only medicines are supplied only after a consultation. The pharmacist or prescriber decides with you what is suitable; a preferred option will not be supplied if it is not right for you.</p>
       </div>
 
       <?php
