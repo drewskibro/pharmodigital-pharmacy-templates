@@ -5,8 +5,12 @@
  * The form itself is page-templates/page-nhs-prescriptions-register.php, posting to
  * admin-ajax.php (action dp_npreg_form) through assets/js/nhs-prescriptions-register.js.
  *
- * - Each registration is kept as a private dp_nhs_registration post. Only a WordPress
- *   administrator can open it (wp-admin > NHS registrations).
+ * - Each registration is kept as a private dp_nhs_registration post (wp-admin > NHS
+ *   registrations). Two kinds of login can open it: a WordPress administrator, and the
+ *   branch's own login with the "Branch: NHS registrations only" role, which can read and
+ *   delete registrations and nothing else on the site. Both work through one capability,
+ *   DP_NPREG_CAP.
+ * - Deleting a registration removes it for good at once; it never sits in the bin.
  * - The email to the pharmacy inbox says only that a new form is waiting. None of the
  *   answers are in it, because email is not a safe place for a date of birth, an NHS
  *   number or an exemption category (which can reveal a health condition).
@@ -33,6 +37,8 @@ if ( ! defined( 'DP_NPREG_KEEP_DAYS' ) ) {
 define( 'DP_NPREG_POST_TYPE', 'dp_nhs_registration' );
 define( 'DP_NPREG_PURGE_HOOK', 'dp_npreg_purge' );
 define( 'DP_NPREG_MAX_PER_HOUR', 5 );
+define( 'DP_NPREG_CAP', 'dp_nhs_registrations' );
+define( 'DP_NPREG_ROLE', 'dp_branch_registrations' );
 
 /* ------------------------------------------------------------------ the answers */
 
@@ -189,24 +195,86 @@ function dp_npreg_register_post_type() {
         'supports'            => array( 'title' ),
         'map_meta_cap'        => false,
         'capabilities'        => array(
-            'edit_post'              => 'manage_options',
-            'read_post'              => 'manage_options',
-            'delete_post'            => 'manage_options',
-            'edit_posts'             => 'manage_options',
-            'edit_others_posts'      => 'manage_options',
-            'delete_posts'           => 'manage_options',
-            'delete_others_posts'    => 'manage_options',
-            'publish_posts'          => 'manage_options',
-            'read_private_posts'     => 'manage_options',
-            'edit_published_posts'   => 'manage_options',
-            'delete_published_posts' => 'manage_options',
-            'delete_private_posts'   => 'manage_options',
-            'edit_private_posts'     => 'manage_options',
+            'edit_post'              => DP_NPREG_CAP,
+            'read_post'              => DP_NPREG_CAP,
+            'delete_post'            => DP_NPREG_CAP,
+            'edit_posts'             => DP_NPREG_CAP,
+            'edit_others_posts'      => DP_NPREG_CAP,
+            'delete_posts'           => DP_NPREG_CAP,
+            'delete_others_posts'    => DP_NPREG_CAP,
+            'publish_posts'          => DP_NPREG_CAP,
+            'read_private_posts'     => DP_NPREG_CAP,
+            'edit_published_posts'   => DP_NPREG_CAP,
+            'delete_published_posts' => DP_NPREG_CAP,
+            'delete_private_posts'   => DP_NPREG_CAP,
+            'edit_private_posts'     => DP_NPREG_CAP,
             'create_posts'           => 'do_not_allow',
         ),
     ) );
 }
 add_action( 'init', 'dp_npreg_register_post_type' );
+
+/* ------------------------------------------------------------------ who can open them */
+
+/** Every administrator keeps access: anyone who can manage the site can open registrations. */
+function dp_npreg_grant_admins( $allcaps ) {
+    if ( ! empty( $allcaps['manage_options'] ) ) {
+        $allcaps[ DP_NPREG_CAP ] = true;
+    }
+    return $allcaps;
+}
+add_filter( 'user_has_cap', 'dp_npreg_grant_admins' );
+
+/**
+ * The branch login's role: it can sign in (read) and open and delete NHS registrations.
+ * Nothing else: no pages, posts, media, plugins, settings or other users.
+ */
+function dp_npreg_add_role() {
+    if ( ! get_role( DP_NPREG_ROLE ) ) {
+        add_role( DP_NPREG_ROLE, 'Branch: NHS registrations only', array(
+            'read'       => true,
+            DP_NPREG_CAP => true,
+        ) );
+    }
+}
+add_action( 'init', 'dp_npreg_add_role' );
+
+/** True for the branch login: it can open registrations but cannot edit the site's content. */
+function dp_npreg_is_branch_user() {
+    return is_user_logged_in() && current_user_can( DP_NPREG_CAP ) && ! current_user_can( 'edit_posts' );
+}
+
+/** The branch login lands on NHS registrations, not on the dashboard. */
+function dp_npreg_branch_landing() {
+    global $pagenow;
+    if ( 'index.php' === $pagenow && dp_npreg_is_branch_user() ) {
+        wp_safe_redirect( admin_url( 'edit.php?post_type=' . DP_NPREG_POST_TYPE ) );
+        exit;
+    }
+}
+add_action( 'admin_init', 'dp_npreg_branch_landing' );
+
+/**
+ * A short help page under NHS registrations. It also keeps the list reachable for the
+ * branch login: with "Add New" switched off the menu would hold one item, WordPress then
+ * drops that submenu, and a login that cannot edit ordinary posts is refused the list page.
+ */
+function dp_npreg_help_menu() {
+    add_submenu_page( 'edit.php?post_type=' . DP_NPREG_POST_TYPE, 'How NHS registrations work', 'How this works', DP_NPREG_CAP, 'dp-npreg-help', 'dp_npreg_help_page' );
+}
+add_action( 'admin_menu', 'dp_npreg_help_menu' );
+
+function dp_npreg_help_page() {
+    echo '<div class="wrap"><h1>How NHS registrations work</h1>';
+    echo '<p>When someone fills in the NHS registration form on the website, it appears under All NHS registrations and an email tells the pharmacy inbox that one is waiting. The email never contains their answers.</p>';
+    echo '<ol>';
+    echo '<li>Open the registration to read their answers.</li>';
+    echo '<li>Set them up on the pharmacy system, as you would for anyone registering in person.</li>';
+    echo '<li>Press "Delete this registration now". It is deleted straight away and cannot be brought back.</li>';
+    echo '</ol>';
+    echo '<p>Anything not deleted is removed automatically ' . (int) DP_NPREG_KEEP_DAYS . ' days after it arrives, so please set people up before then.</p>';
+    echo '</div>';
+}
 
 /** Keeps one registration as a private post. Returns its ID, or 0 if it could not be saved. */
 function dp_npreg_store( array $values ) {
@@ -273,7 +341,7 @@ function dp_npreg_purge() {
     for ( $batch = 0; $batch < 20; $batch++ ) {
         $old = get_posts( array(
             'post_type'        => DP_NPREG_POST_TYPE,
-            'post_status'      => 'any',
+            'post_status'      => array( 'any', 'trash' ),
             'date_query'       => array( array( 'before' => $cutoff, 'column' => 'post_date_gmt', 'inclusive' => true ) ),
             'fields'           => 'ids',
             'posts_per_page'   => 100,
@@ -313,6 +381,47 @@ function dp_npreg_unschedule_purge() {
     wp_clear_scheduled_hook( DP_NPREG_PURGE_HOOK );
 }
 add_action( 'switch_theme', 'dp_npreg_unschedule_purge' );
+
+/* ------------------------------------------------------------------ deleting one */
+
+/** The link that deletes one registration for good (WordPress asks for no bin step). */
+function dp_npreg_delete_link( $post_id ) {
+    return get_delete_post_link( $post_id, '', true );
+}
+
+function dp_npreg_delete_confirm() {
+    return "return confirm('Delete this registration now? This cannot be undone.');";
+}
+
+/** In the list: no Quick Edit, no bin; one "Delete now" link instead. */
+function dp_npreg_row_actions( $actions, $post ) {
+    if ( ! $post || DP_NPREG_POST_TYPE !== $post->post_type ) {
+        return $actions;
+    }
+    unset( $actions['trash'], $actions['inline hide-if-no-js'], $actions['view'] );
+    if ( current_user_can( 'delete_post', $post->ID ) ) {
+        $actions['delete'] = '<a href="' . esc_url( dp_npreg_delete_link( $post->ID ) ) . '" class="submitdelete" onclick="' . esc_attr( dp_npreg_delete_confirm() ) . '">Delete now</a>';
+    }
+    return $actions;
+}
+add_filter( 'post_row_actions', 'dp_npreg_row_actions', 10, 2 );
+
+/** Bulk actions: delete for good, never "Move to Trash" or bulk edit. */
+function dp_npreg_bulk_actions( $actions ) {
+    unset( $actions['trash'], $actions['edit'] );
+    $actions['delete'] = 'Delete now';
+    return $actions;
+}
+add_filter( 'bulk_actions-edit-' . DP_NPREG_POST_TYPE, 'dp_npreg_bulk_actions' );
+
+/** Anything that would send a registration to the bin deletes it for good instead. */
+function dp_npreg_never_bin( $check, $post ) {
+    if ( null === $check && $post && DP_NPREG_POST_TYPE === $post->post_type ) {
+        return (bool) wp_delete_post( $post->ID, true );
+    }
+    return $check;
+}
+add_filter( 'pre_trash_post', 'dp_npreg_never_bin', 10, 2 );
 
 /* ------------------------------------------------------------------ the form handler */
 
@@ -368,6 +477,8 @@ add_action( 'wp_ajax_nopriv_dp_npreg_form', 'dp_npreg_form_handler' );
 
 function dp_npreg_meta_box() {
     add_meta_box( 'dp-npreg-answers', 'What they told us', 'dp_npreg_meta_box_html', DP_NPREG_POST_TYPE, 'normal', 'high' );
+    // Nothing on a registration is meant to be changed, so no Publish or Update box (and no "Move to Trash").
+    remove_meta_box( 'submitdiv', DP_NPREG_POST_TYPE, 'side' );
 }
 add_action( 'add_meta_boxes', 'dp_npreg_meta_box' );
 
@@ -387,6 +498,10 @@ function dp_npreg_meta_box_html( $post ) {
         echo '<tr><th scope="row" style="width:38%">' . esc_html( $label ) . '</th><td>' . nl2br( esc_html( $value ) ) . '</td></tr>';
     }
     echo '</tbody></table>';
+    if ( current_user_can( 'delete_post', $post->ID ) ) {
+        echo '<p style="margin-top:1.5em">Once you have set them up on the pharmacy system, you can delete this copy now. '
+            . '<a class="button button-link-delete" href="' . esc_url( dp_npreg_delete_link( $post->ID ) ) . '" onclick="' . esc_attr( dp_npreg_delete_confirm() ) . '">Delete this registration now</a></p>';
+    }
 }
 
 function dp_npreg_columns( $columns ) {
