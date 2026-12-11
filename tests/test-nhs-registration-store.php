@@ -409,10 +409,11 @@ function run_theme_cases( $slug, $P ) {
         // Quick Edit or the edit screen cannot bin or rename a record for the branch login.
         $id2  = t_call( 'npreg_store', $values );
         $GLOBALS['T']['user_caps'] = t_branch_caps();
-        $want = array( 'post_type' => $P . '_nhs_registration', 'post_status' => 'trash', 'post_title' => 'Renamed', 'post_content' => '', 'post_name' => 'x' );
+        $want = array( 'post_type' => $P . '_nhs_registration', 'post_status' => 'trash', 'post_title' => 'Renamed', 'post_content' => '', 'post_name' => 'x', 'post_date' => '2020-01-01 00:00:00', 'post_date_gmt' => '2020-01-01 00:00:00' );
         $got  = t_call( 'npreg_lock_record', $want, array( 'ID' => $id2 ) );
         $was  = get_post( $id2 );
         t_assert( $got['post_status'] === $was->post_status && $got['post_title'] === $was->post_title, 'the branch login cannot bin or rename a record by saving it' );
+        t_assert( ( $was->post_date ?? null ) === ( $got['post_date'] ?? null ) || ! isset( $was->post_date ), 'the branch login cannot change the date a record arrived' );
         $GLOBALS['T']['user_caps'] = t_admin_caps();
         t_assert( 'trash' === t_call( 'npreg_lock_record', $want, array( 'ID' => $id2 ) )['post_status'], 'an administrator save is left alone' );
         $new = t_call( 'npreg_lock_record', $want, array() );

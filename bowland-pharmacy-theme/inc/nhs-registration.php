@@ -489,7 +489,11 @@ function bp_npreg_lock_record( $data, $postarr ) {
     if ( ! $stored ) {
         return $data;
     }
-    foreach ( array( 'post_status', 'post_title', 'post_content', 'post_name' ) as $field ) {
+    // Every stored field stays as it was (status, title, text, slug, dates, author and the rest).
+    foreach ( array_keys( $data ) as $field ) {
+        if ( 'post_modified' === $field || 'post_modified_gmt' === $field ) {
+            continue;
+        }
         if ( isset( $stored->$field ) ) {
             $data[ $field ] = $stored->$field;
         }
