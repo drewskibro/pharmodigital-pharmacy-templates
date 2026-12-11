@@ -350,7 +350,7 @@ $vaccine_name = dp_field('vaccine_name', 'Japanese Encephalitis');
         <div class="japaneseencephalitis-detail-card"><div class="icon"><i class="fas fa-calendar-days"></i></div><h3>Second Dose</h3><p>Our pharmacist will advise when to have your second dose.</p></div>
         <div class="japaneseencephalitis-detail-card"><div class="icon"><i class="fas fa-notes-medical"></i></div><h3>Mild Side Effects</h3><p>Usually mild — soreness at the injection site, headache, muscle aches or a slight fever.</p></div>
         <div class="japaneseencephalitis-detail-card"><div class="icon"><i class="fas fa-spray-can-sparkles"></i></div><h3>Mosquito Precautions Still Matter</h3><p>We'll also advise on repellent and bite avoidance, since no vaccine is 100% protective.</p></div>
-        <div class="japaneseencephalitis-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private Service</h3><p>Not available on the NHS for travel purposes, so we offer it privately with no referral needed.</p></div>
+        <div class="japaneseencephalitis-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private Service</h3><p>Not routinely available on the NHS for travel purposes, so we offer it privately with no referral needed.</p></div>
       <?php endif; ?>
     </div>
   </div>

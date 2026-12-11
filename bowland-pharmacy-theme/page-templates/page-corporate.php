@@ -201,7 +201,7 @@ $vaccine_name = bp_field('vaccine_name', 'Corporate Vaccinations');
     <div class="corporate-about-callout">
       <div class="badge"><?php echo esc_html(bp_field('vaccine_callout_badge', 'THE BUSINESS CASE')); ?></div>
       <h3><?php echo esc_html(bp_field('vaccine_callout_title', 'Fewer Sick Days, Healthier Teams')); ?></h3>
-      <p><?php echo esc_html(bp_field('vaccine_callout_text', 'Preventive vaccination reduces absenteeism and keeps your business running smoothly. We offer transparent, upfront pricing with no hidden charges, plus full vaccination records for HR and compliance.')); ?></p>
+      <p><?php echo esc_html(bp_field('vaccine_callout_text', 'Preventive vaccination reduces absenteeism and keeps your business running smoothly. We offer transparent pricing and written group quotes, plus full vaccination records for HR and compliance.')); ?></p>
     </div>
   </div>
 </section>
@@ -269,7 +269,7 @@ $vaccine_name = bp_field('vaccine_name', 'Corporate Vaccinations');
         <span class="section-badge-text"><?php echo esc_html(bp_field('vaccine_pricing_badge', 'PRICING')); ?></span>
       </div>
       <h2 class="corporate-pricing-title"><?php echo esc_html(bp_field('vaccine_pricing_title', 'Bespoke Pricing for Your Business')); ?></h2>
-      <p class="corporate-pricing-desc"><?php echo esc_html(bp_field('vaccine_pricing_desc', 'Transparent, upfront quotes — no hidden charges')); ?></p>
+      <p class="corporate-pricing-desc"><?php echo esc_html(bp_field('vaccine_pricing_desc', 'Transparent pricing and written group quotes')); ?></p>
     </div>
 
     <div class="corporate-pricing-grid">

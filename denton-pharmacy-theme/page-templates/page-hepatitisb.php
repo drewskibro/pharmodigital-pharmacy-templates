@@ -352,7 +352,7 @@ $vaccine_name = dp_field('vaccine_name', 'Hepatitis B');
         <div class="hepatitisb-detail-card"><div class="icon"><i class="fas fa-calendar-days"></i></div><h3>Course Scheduling</h3><p>We book your remaining doses to complete the full course on time before you travel.</p></div>
         <div class="hepatitisb-detail-card"><div class="icon"><i class="fas fa-notes-medical"></i></div><h3>Mild Side Effects</h3><p>Usually mild — soreness at the injection site, headache, tiredness or a slight fever.</p></div>
         <div class="hepatitisb-detail-card"><div class="icon"><i class="fas fa-child-reaching"></i></div><h3>Adult &amp; Child Options</h3><p>Choose the age-appropriate booking calendar when you're ready to book.</p></div>
-        <div class="hepatitisb-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private Service</h3><p>Not available on the NHS for travel purposes, so we offer it privately with no referral needed.</p></div>
+        <div class="hepatitisb-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private Service</h3><p>Not routinely available on the NHS for travel purposes, so we offer it privately with no referral needed.</p></div>
       <?php endif; ?>
     </div>
   </div>

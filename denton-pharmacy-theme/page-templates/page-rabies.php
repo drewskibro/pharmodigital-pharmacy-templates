@@ -365,7 +365,7 @@ $vaccine_name = dp_field('vaccine_name', 'Rabies');
       <a href="<?php echo esc_url( at_travel_booking_url( 'v2', 'service-price' ) ); ?>" class="cta-button primary-cta">See pre-travel rabies appointments</a>
     </div>
 
-    <p class="rabies-pricing-note"><?php echo esc_html(dp_field('vaccine_price_note', 'Prices shown are per dose. Both courses are 3 doses. The accelerated course also needs a 4th dose at one year if you keep travelling to high-risk areas. Rabies vaccination is not available on the NHS for travel purposes. Our pharmacist will confirm which schedule is right for you at your first appointment.')); ?></p>
+    <p class="rabies-pricing-note"><?php echo esc_html(dp_field('vaccine_price_note', 'Prices shown are per dose. Both courses are 3 doses. The accelerated course also needs a 4th dose at one year if you keep travelling to high-risk areas. Rabies vaccination is not routinely available on the NHS for travel purposes. Our pharmacist will confirm which schedule is right for you at your first appointment.')); ?></p>
     <p class="rabies-pricing-note">If the vaccine is not suitable for you, we will not give it.</p>
   </div>
 </section>
@@ -395,7 +395,7 @@ $vaccine_name = dp_field('vaccine_name', 'Rabies');
         <div class="rabies-detail-card"><div class="icon"><i class="fas fa-calendar-days"></i></div><h3>Course Scheduling</h3><p>We book your remaining doses to suit your schedule: days 7 and 28 on the standard course (or day 21 if time is short), or days 3 and 7 on the accelerated course. A fourth dose at one year completes the accelerated course if you will keep travelling to high-risk areas, and is extra.</p></div>
         <div class="rabies-detail-card"><div class="icon"><i class="fas fa-notes-medical"></i></div><h3>Mild Side Effects</h3><p>Usually mild — soreness at the injection site, headache, nausea, muscle aches or a slight fever.</p></div>
         <div class="rabies-detail-card"><div class="icon"><i class="fas fa-child-reaching"></i></div><h3>Suitable for Children</h3><p>Children can have the standard course, which is worth considering given their higher bite risk.</p></div>
-        <div class="rabies-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private Service</h3><p>Not available on the NHS for travel purposes, so we offer it privately with no referral needed.</p></div>
+        <div class="rabies-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private Service</h3><p>Not routinely available on the NHS for travel purposes, so we offer it privately with no referral needed.</p></div>
       <?php endif; ?>
     </div>
   </div>
