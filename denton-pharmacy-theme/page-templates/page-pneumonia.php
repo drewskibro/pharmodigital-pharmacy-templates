@@ -55,7 +55,7 @@ $vaccine_name = dp_field('vaccine_name', 'Pneumonia');
 
         <div class="pneumonia-hero-trust">
           <div class="pneumonia-hero-trust-item"><i class="fas fa-syringe"></i><span>Single Dose</span></div>
-          <div class="pneumonia-hero-trust-item"><i class="fas fa-calendar-check"></i><span>Same-Day Appointments</span></div>
+          <div class="pneumonia-hero-trust-item"><i class="fas fa-calendar-check"></i><span>Book online</span></div>
           <div class="pneumonia-hero-trust-item"><i class="fas fa-user-doctor"></i><span>No GP Referral Needed</span></div>
         </div>
       </div>
@@ -81,7 +81,7 @@ $vaccine_name = dp_field('vaccine_name', 'Pneumonia');
             <ul class="pneumonia-trust-card-list">
               <li><i class="fas fa-check"></i> <span>Just one injection for most adults</span></li>
               <li><i class="fas fa-check"></i> <span>Protection can last many years</span></li>
-              <li><i class="fas fa-check"></i> <span>Same-day appointments</span></li>
+              <li><i class="fas fa-check"></i> <span>Book online</span></li>
             </ul>
             <div class="pneumonia-trust-card-footer">
               <i class="fas fa-shield-halved"></i>
@@ -182,7 +182,7 @@ $vaccine_name = dp_field('vaccine_name', 'Pneumonia');
         <div class="pneumonia-stat-divider"></div>
         <div class="pneumonia-stat-item"><div class="icon"><i class="fas fa-user-clock"></i></div><div class="content"><span class="number">65+</span><span class="label">Key Age Group</span></div></div>
         <div class="pneumonia-stat-divider"></div>
-        <div class="pneumonia-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Same Day</span><span class="label">Appointments</span></div></div>
+        <div class="pneumonia-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Book online</span></div></div>
       <?php endif; ?>
     </div>
   </div>
@@ -439,7 +439,7 @@ $acuity_url = dp_field( 'vaccine_acuity_url', 'https://app.acuityscheduling.com/
         <?php if (have_rows('vaccine_cta_badges')) : while (have_rows('vaccine_cta_badges')) : the_row(); ?>
           <span class="badge"><?php echo esc_html(get_sub_field('text')); ?></span>
         <?php endwhile; else : ?>
-          <span class="badge">Same Day Appointments</span>
+          <span class="badge">Book online</span>
           <span class="badge">Single Dose</span>
           <span class="badge">No Referral Needed</span>
         <?php endif; ?>

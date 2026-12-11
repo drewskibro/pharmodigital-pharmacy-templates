@@ -23,7 +23,7 @@ get_header();
       <div class="earwax-hero-content">
         <div class="section-badge">
           <svg class="section-badge-icon" width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
-          <span class="section-badge-text"><?php echo esc_html( dp_field( 'ew_hero_badge', 'SAME-DAY MICROSUCTION AVAILABLE' ) ); ?></span>
+          <span class="section-badge-text"><?php echo esc_html( dp_field( 'ew_hero_badge', 'BOOK ONLINE' ) ); ?></span>
         </div>
 
         <h1 class="earwax-hero-title">
@@ -36,7 +36,7 @@ get_header();
         </h2>
 
         <p class="earwax-hero-description">
-          <?php echo esc_html( dp_field( 'ew_hero_description', 'Ear wax removal by microsuction, for adults aged 18 and over. We look in your ear first, then remove the wax if it needs to come out. Same-day appointments available.' ) ); ?>
+          <?php echo esc_html( dp_field( 'ew_hero_description', 'Ear wax removal by microsuction, for adults aged 18 and over. We look in your ear first, then remove the wax if it needs to come out.' ) ); ?>
         </p>
 
         <div class="earwax-hero-actions">
@@ -57,7 +57,7 @@ get_header();
           </div>
           <div class="earwax-hero-trust-item">
             <i class="<?php echo esc_attr( dp_fa_class( dp_field( 'ew_trust_2_icon', 'fas fa-clock' ) ) ); ?>"></i>
-            <span><?php echo esc_html( dp_field( 'ew_trust_2', 'Same-day available' ) ); ?></span>
+            <span><?php echo esc_html( dp_field( 'ew_trust_2', 'Book online' ) ); ?></span>
           </div>
           <div class="earwax-hero-trust-item">
             <i class="<?php echo esc_attr( dp_fa_class( dp_field( 'ew_trust_3_icon', 'fas fa-tag' ) ) ); ?>"></i>
@@ -100,7 +100,7 @@ get_header();
         array( 'icon' => 'ew_stat_1_icon', 'number' => 'ew_stat_1_number', 'label' => 'ew_stat_1_label', 'def_icon' => 'fas fa-tag', 'def_number' => '£60', 'def_label' => 'Both Ears' ),
         array( 'icon' => 'ew_stat_2_icon', 'number' => 'ew_stat_2_number', 'label' => 'ew_stat_2_label', 'def_icon' => 'fas fa-clock', 'def_number' => '30 mins', 'def_label' => 'Treatment Time' ),
         array( 'icon' => 'ew_stat_3_icon', 'number' => 'ew_stat_3_number', 'label' => 'ew_stat_3_label', 'def_icon' => 'fas fa-check-circle', 'def_number' => '£20', 'def_label' => 'Ear consultation' ),
-        array( 'icon' => 'ew_stat_4_icon', 'number' => 'ew_stat_4_number', 'label' => 'ew_stat_4_label', 'def_icon' => 'fas fa-calendar-check', 'def_number' => 'Same Day', 'def_label' => 'Appointments' ),
+        array( 'icon' => 'ew_stat_4_icon', 'number' => 'ew_stat_4_number', 'label' => 'ew_stat_4_label', 'def_icon' => 'fas fa-calendar-check', 'def_number' => 'Book online', 'def_label' => '' ),
       );
       foreach ( $stats as $si => $stat ) :
       ?>
@@ -616,7 +616,7 @@ get_header();
           <span><?php echo esc_html( dp_field( 'ew_cta_badge_1', '£60 both ears' ) ); ?></span>
         </div>
         <div class="earwax-cta-badge">
-          <span><?php echo esc_html( dp_field( 'ew_cta_badge_2', 'Same-day available' ) ); ?></span>
+          <span><?php echo esc_html( dp_field( 'ew_cta_badge_2', 'Book online' ) ); ?></span>
         </div>
         <div class="earwax-cta-badge">
           <span><?php echo esc_html( dp_field( 'ew_cta_badge_3', 'GPhC Registered' ) ); ?></span>
@@ -639,7 +639,7 @@ get_header();
       <div class="earwax-cta-trust-checks">
         <span class="earwax-cta-check"><i class="fas fa-check"></i> <?php echo esc_html( dp_field( 'ew_cta_check_1', 'No referral needed' ) ); ?></span>
         <span class="earwax-cta-check"><i class="fas fa-check"></i> <?php echo esc_html( dp_field( 'ew_cta_check_2', 'Microsuction by our trained team' ) ); ?></span>
-        <span class="earwax-cta-check"><i class="fas fa-check"></i> <?php echo esc_html( dp_field( 'ew_cta_check_3', 'Same-day appointments' ) ); ?></span>
+        <span class="earwax-cta-check"><i class="fas fa-check"></i> <?php echo esc_html( dp_field( 'ew_cta_check_3', 'Book online' ) ); ?></span>
       </div>
     </div>
   </div>

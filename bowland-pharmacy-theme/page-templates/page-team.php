@@ -229,7 +229,7 @@ get_header();
 
       <div class="team-cta-trust-row">
         <div class="team-cta-trust-item"><i class="fas fa-check-circle"></i><span><?php echo esc_html( bp_field( 'team_cta_trust_1', 'Expert team' ) ); ?></span></div>
-        <div class="team-cta-trust-item"><i class="fas fa-check-circle"></i><span><?php echo esc_html( bp_field( 'team_cta_trust_2', 'Same-day appointments' ) ); ?></span></div>
+        <div class="team-cta-trust-item"><i class="fas fa-check-circle"></i><span><?php echo esc_html( bp_field( 'team_cta_trust_2', 'Book online' ) ); ?></span></div>
         <div class="team-cta-trust-item"><i class="fas fa-check-circle"></i><span><?php echo esc_html( bp_field( 'team_cta_trust_3', '15+ years serving Wythenshawe' ) ); ?></span></div>
       </div>
     </div>

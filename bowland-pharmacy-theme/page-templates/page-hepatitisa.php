@@ -80,7 +80,7 @@ $vaccine_name = bp_field('vaccine_name', 'Hepatitis A');
             <ul class="hepatitisa-trust-card-list">
               <li><i class="fas fa-check"></i> <span>Adult &amp; child booking available</span></li>
               <li><i class="fas fa-check"></i> <span>Up to 25 years' protection</span></li>
-              <li><i class="fas fa-check"></i> <span>Same-day appointments</span></li>
+              <li><i class="fas fa-check"></i> <span>Book online</span></li>
             </ul>
             <div class="hepatitisa-trust-card-footer">
               <i class="fas fa-shield-halved"></i>
@@ -181,7 +181,7 @@ $vaccine_name = bp_field('vaccine_name', 'Hepatitis A');
         <div class="hepatitisa-stat-divider"></div>
         <div class="hepatitisa-stat-item"><div class="icon"><i class="fas fa-child-reaching"></i></div><div class="content"><span class="number">Adult &amp; Child</span><span class="label">Appointments</span></div></div>
         <div class="hepatitisa-stat-divider"></div>
-        <div class="hepatitisa-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Same Day</span><span class="label">Appointments</span></div></div>
+        <div class="hepatitisa-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Book online</span></div></div>
       <?php endif; ?>
     </div>
   </div>
@@ -445,7 +445,7 @@ $acuity_url_child = bp_field( 'vaccine_acuity_url_child', 'https://app.acuitysch
         <?php if (have_rows('vaccine_cta_badges')) : while (have_rows('vaccine_cta_badges')) : the_row(); ?>
           <span class="badge"><?php echo esc_html(get_sub_field('text')); ?></span>
         <?php endwhile; else : ?>
-          <span class="badge">Same Day Appointments</span>
+          <span class="badge">Book online</span>
           <span class="badge">Adult &amp; Child</span>
           <span class="badge">No Referral Needed</span>
         <?php endif; ?>

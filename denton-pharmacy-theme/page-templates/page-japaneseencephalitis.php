@@ -79,7 +79,7 @@ $vaccine_name = dp_field('vaccine_name', 'Japanese Encephalitis');
             <ul class="japaneseencephalitis-trust-card-list">
               <li><i class="fas fa-check"></i> <span>Standard course: two doses</span></li>
               <li><i class="fas fa-check"></i> <span>Plan vaccination before travel</span></li>
-              <li><i class="fas fa-check"></i> <span>Same-day first dose available</span></li>
+              <li><i class="fas fa-check"></i> <span>Book online</span></li>
             </ul>
             <div class="japaneseencephalitis-trust-card-footer">
               <i class="fas fa-shield-halved"></i>
@@ -180,7 +180,7 @@ $vaccine_name = dp_field('vaccine_name', 'Japanese Encephalitis');
         <div class="japaneseencephalitis-stat-divider"></div>
         <div class="japaneseencephalitis-stat-item"><div class="icon"><i class="fas fa-clock"></i></div><div class="content"><span class="number">Plan ahead</span><span class="label">Course timing</span></div></div>
         <div class="japaneseencephalitis-stat-divider"></div>
-        <div class="japaneseencephalitis-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Same Day</span><span class="label">First Dose</span></div></div>
+        <div class="japaneseencephalitis-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Book online</span></div></div>
       <?php endif; ?>
     </div>
   </div>
@@ -465,7 +465,7 @@ $acuity_url = dp_field( 'vaccine_acuity_url', 'https://app.acuityscheduling.com/
         <?php if (have_rows('vaccine_cta_badges')) : while (have_rows('vaccine_cta_badges')) : the_row(); ?>
           <span class="badge"><?php echo esc_html(get_sub_field('text')); ?></span>
         <?php endwhile; else : ?>
-          <span class="badge">Same Day First Dose</span>
+          <span class="badge">Book online</span>
           <span class="badge">2-Dose Course</span>
           <span class="badge">No Referral Needed</span>
         <?php endif; ?>

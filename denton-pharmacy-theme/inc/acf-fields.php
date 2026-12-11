@@ -3866,11 +3866,11 @@ function dp_register_acf_field_groups() {
         'key'      => 'group_dp_ew_hero',
         'title'    => 'Ear Wax — Hero Section',
         'fields'   => array(
-            array( 'key' => 'field_dp_ew_hero_badge', 'label' => 'Badge Text', 'name' => 'ew_hero_badge', 'type' => 'text', 'default_value' => 'SAME-DAY MICROSUCTION AVAILABLE' ),
+            array( 'key' => 'field_dp_ew_hero_badge', 'label' => 'Badge Text', 'name' => 'ew_hero_badge', 'type' => 'text', 'default_value' => 'BOOK ONLINE' ),
             array( 'key' => 'field_dp_ew_hero_title_highlight', 'label' => 'Title — Highlighted Line', 'name' => 'ew_hero_title_highlight', 'type' => 'text', 'default_value' => 'Professional Ear Wax Removal', 'instructions' => 'Displayed in gradient text.' ),
             array( 'key' => 'field_dp_ew_hero_title_rest', 'label' => 'Title — Second Line', 'name' => 'ew_hero_title_rest', 'type' => 'text', 'default_value' => 'in Denton' ),
             array( 'key' => 'field_dp_ew_hero_subtitle', 'label' => 'Subtitle', 'name' => 'ew_hero_subtitle', 'type' => 'text', 'default_value' => 'Expert microsuction by Ahmed and our specialist team at Denton Pharmacy' ),
-            array( 'key' => 'field_dp_ew_hero_description', 'label' => 'Description', 'name' => 'ew_hero_description', 'type' => 'textarea', 'rows' => 3, 'default_value' => 'Safe, effective ear wax removal using advanced microsuction technology. Same-day appointments available. Guaranteed results with complimentary follow-up within 7 days if needed.' ),
+            array( 'key' => 'field_dp_ew_hero_description', 'label' => 'Description', 'name' => 'ew_hero_description', 'type' => 'textarea', 'rows' => 3, 'default_value' => 'Safe, effective ear wax removal using advanced microsuction technology. Guaranteed results with complimentary follow-up within 7 days if needed.' ),
             array( 'key' => 'field_dp_ew_hero_cta_text', 'label' => 'CTA Button Text', 'name' => 'ew_hero_cta_text', 'type' => 'text', 'default_value' => 'Book Your Appointment' ),
             array( 'key' => 'field_dp_ew_hero_cta_url', 'label' => 'CTA Button URL', 'name' => 'ew_hero_cta_url', 'type' => 'url', 'instructions' => 'Leave blank to use the default booking page.' ),
             array(
@@ -3889,7 +3889,7 @@ function dp_register_acf_field_groups() {
             array( 'key' => 'field_dp_ew_price_sub', 'label' => 'Price Badge — Subtext', 'name' => 'ew_price_sub', 'type' => 'text', 'default_value' => 'per ear' ),
             array( 'key' => 'field_dp_ew_trust_1', 'label' => 'Trust Item 1', 'name' => 'ew_trust_1', 'type' => 'text', 'default_value' => 'GPhC Registered' ),
             array( 'key' => 'field_dp_ew_trust_1_icon', 'label' => 'Trust Item 1 — Icon', 'name' => 'ew_trust_1_icon', 'type' => 'text', 'default_value' => 'fas fa-check-circle', 'instructions' => 'Font Awesome class, e.g. fas fa-check-circle' ),
-            array( 'key' => 'field_dp_ew_trust_2', 'label' => 'Trust Item 2', 'name' => 'ew_trust_2', 'type' => 'text', 'default_value' => 'Same-day available' ),
+            array( 'key' => 'field_dp_ew_trust_2', 'label' => 'Trust Item 2', 'name' => 'ew_trust_2', 'type' => 'text', 'default_value' => 'Book online' ),
             array( 'key' => 'field_dp_ew_trust_2_icon', 'label' => 'Trust Item 2 — Icon', 'name' => 'ew_trust_2_icon', 'type' => 'text', 'default_value' => 'fas fa-clock', 'instructions' => 'Font Awesome class, e.g. fas fa-clock' ),
             array( 'key' => 'field_dp_ew_trust_3', 'label' => 'Trust Item 3', 'name' => 'ew_trust_3', 'type' => 'text', 'default_value' => 'From £40 per ear' ),
             array( 'key' => 'field_dp_ew_trust_3_icon', 'label' => 'Trust Item 3 — Icon', 'name' => 'ew_trust_3_icon', 'type' => 'text', 'default_value' => 'fas fa-tag', 'instructions' => 'Font Awesome class, e.g. fas fa-tag' ),
@@ -3921,8 +3921,8 @@ function dp_register_acf_field_groups() {
             array( 'key' => 'field_dp_ew_stat_3_number', 'label' => 'Stat 3 — Number', 'name' => 'ew_stat_3_number', 'type' => 'text', 'default_value' => '95%+' ),
             array( 'key' => 'field_dp_ew_stat_3_label', 'label' => 'Stat 3 — Label', 'name' => 'ew_stat_3_label', 'type' => 'text', 'default_value' => 'Success Rate' ),
             array( 'key' => 'field_dp_ew_stat_4_icon', 'label' => 'Stat 4 — Icon', 'name' => 'ew_stat_4_icon', 'type' => 'text', 'default_value' => 'fas fa-calendar-check' ),
-            array( 'key' => 'field_dp_ew_stat_4_number', 'label' => 'Stat 4 — Number', 'name' => 'ew_stat_4_number', 'type' => 'text', 'default_value' => 'Same Day' ),
-            array( 'key' => 'field_dp_ew_stat_4_label', 'label' => 'Stat 4 — Label', 'name' => 'ew_stat_4_label', 'type' => 'text', 'default_value' => 'Appointments' ),
+            array( 'key' => 'field_dp_ew_stat_4_number', 'label' => 'Stat 4 — Number', 'name' => 'ew_stat_4_number', 'type' => 'text', 'default_value' => 'Book online' ),
+            array( 'key' => 'field_dp_ew_stat_4_label', 'label' => 'Stat 4 — Label', 'name' => 'ew_stat_4_label', 'type' => 'text', 'default_value' => '' ),
         ),
         'location'              => $ew_location,
         'menu_order'            => 601,
@@ -4224,7 +4224,7 @@ function dp_register_acf_field_groups() {
         'title'    => 'Ear Wax — Final CTA Section',
         'fields'   => array(
             array( 'key' => 'field_dp_ew_cta_badge_1', 'label' => 'Badge 1', 'name' => 'ew_cta_badge_1', 'type' => 'text', 'default_value' => 'From £40 per ear' ),
-            array( 'key' => 'field_dp_ew_cta_badge_2', 'label' => 'Badge 2', 'name' => 'ew_cta_badge_2', 'type' => 'text', 'default_value' => 'Same-day available' ),
+            array( 'key' => 'field_dp_ew_cta_badge_2', 'label' => 'Badge 2', 'name' => 'ew_cta_badge_2', 'type' => 'text', 'default_value' => 'Book online' ),
             array( 'key' => 'field_dp_ew_cta_badge_3', 'label' => 'Badge 3', 'name' => 'ew_cta_badge_3', 'type' => 'text', 'default_value' => 'Free 7-day follow-up' ),
             array( 'key' => 'field_dp_ew_cta_title', 'label' => 'Title', 'name' => 'ew_cta_title', 'type' => 'text', 'default_value' => 'Ready to hear clearly again?' ),
             array( 'key' => 'field_dp_ew_cta_description', 'label' => 'Description', 'name' => 'ew_cta_description', 'type' => 'textarea', 'rows' => 2, 'default_value' => 'Book your ear wax removal appointment at our Denton clinic today. Expert microsuction treatment with guaranteed results.' ),
@@ -4232,7 +4232,7 @@ function dp_register_acf_field_groups() {
             array( 'key' => 'field_dp_ew_cta_button_text', 'label' => 'Button Text', 'name' => 'ew_cta_button_text', 'type' => 'text', 'default_value' => 'Book Appointment Online' ),
             array( 'key' => 'field_dp_ew_cta_check_1', 'label' => 'Trust Check 1', 'name' => 'ew_cta_check_1', 'type' => 'text', 'default_value' => 'No referral needed' ),
             array( 'key' => 'field_dp_ew_cta_check_2', 'label' => 'Trust Check 2', 'name' => 'ew_cta_check_2', 'type' => 'text', 'default_value' => 'Expert microsuction' ),
-            array( 'key' => 'field_dp_ew_cta_check_3', 'label' => 'Trust Check 3', 'name' => 'ew_cta_check_3', 'type' => 'text', 'default_value' => 'Same-day appointments' ),
+            array( 'key' => 'field_dp_ew_cta_check_3', 'label' => 'Trust Check 3', 'name' => 'ew_cta_check_3', 'type' => 'text', 'default_value' => 'Book online' ),
         ),
         'location'              => $ew_location,
         'menu_order'            => 609,
@@ -6479,7 +6479,7 @@ function dp_register_acf_field_groups() {
         'title'      => 'Kenya — Recommended Vaccinations',
         'fields'     => array(
             array( 'key' => 'field_dp_ke_vaccines_title', 'label' => 'Title', 'name' => 'ke_vaccines_title', 'type' => 'text', 'default_value' => 'Protect yourself in Kenya' ),
-            array( 'key' => 'field_dp_ke_vaccines_desc', 'label' => 'Description', 'name' => 'ke_vaccines_description', 'type' => 'text', 'default_value' => 'These vaccinations are recommended for most travellers to Kenya' ),
+            array( 'key' => 'field_dp_ke_vaccines_desc', 'label' => 'Description', 'name' => 'ke_vaccines_description', 'type' => 'text', 'default_value' => 'Vaccinations to ask us about for Kenya' ),
             array(
                 'key'          => 'field_dp_ke_vaccinations',
                 'label'        => 'Vaccinations',
@@ -6543,7 +6543,7 @@ function dp_register_acf_field_groups() {
         'fields'     => array(
             array( 'key' => 'field_dp_ke_health_badge', 'label' => 'Badge Text', 'name' => 'ke_health_badge', 'type' => 'text', 'default_value' => 'HEALTH ADVICE' ),
             array( 'key' => 'field_dp_ke_health_title', 'label' => 'Title', 'name' => 'ke_health_title', 'type' => 'text', 'default_value' => 'Stay healthy in Kenya' ),
-            array( 'key' => 'field_dp_ke_health_subtitle', 'label' => 'Subtitle', 'name' => 'ke_health_subtitle', 'type' => 'text', 'default_value' => 'Essential tips for a safe safari' ),
+            array( 'key' => 'field_dp_ke_health_subtitle', 'label' => 'Subtitle', 'name' => 'ke_health_subtitle', 'type' => 'text', 'default_value' => 'Tips for a safe safari' ),
             array(
                 'key'          => 'field_dp_ke_health_tips',
                 'label'        => 'Health Tips',
@@ -8222,7 +8222,7 @@ function dp_register_acf_field_groups() {
                 'label'         => 'Section Description',
                 'name'          => 'ke_vaccines_description',
                 'type'          => 'text',
-                'default_value' => 'These vaccinations are recommended for most travellers to Kenya',
+                'default_value' => 'Vaccinations to ask us about for Kenya',
                 'wrapper'       => array( 'width' => '50' ),
             ),
             array(
@@ -8431,7 +8431,7 @@ function dp_register_acf_field_groups() {
                 'label'         => 'Subtitle',
                 'name'          => 'ke_health_subtitle',
                 'type'          => 'text',
-                'default_value' => 'Essential tips for a safe safari',
+                'default_value' => 'Tips for a safe safari',
                 'wrapper'       => array( 'width' => '33' ),
             ),
             array(
@@ -8946,7 +8946,7 @@ function dp_register_acf_field_groups() {
                 'label'         => 'Subtitle',
                 'name'          => 'td_health_subtitle',
                 'type'          => 'text',
-                'default_value' => 'Essential tips for a safe trip',
+                'default_value' => 'Tips for a safe trip',
                 'wrapper'       => array( 'width' => '33' ),
             ),
             array(
@@ -10435,7 +10435,7 @@ function dp_register_acf_field_groups() {
         'title'  => 'Contact — Final CTA',
         'fields' => array(
             array( 'key' => 'field_dp_contact_cta_badge_1', 'label' => 'Badge 1', 'name' => 'contact_cta_badge_1', 'type' => 'text', 'default_value' => 'GPhC Registered' ),
-            array( 'key' => 'field_dp_contact_cta_badge_2', 'label' => 'Badge 2', 'name' => 'contact_cta_badge_2', 'type' => 'text', 'default_value' => 'Same-Day Appointments' ),
+            array( 'key' => 'field_dp_contact_cta_badge_2', 'label' => 'Badge 2', 'name' => 'contact_cta_badge_2', 'type' => 'text', 'default_value' => 'Book online' ),
             array( 'key' => 'field_dp_contact_cta_badge_3', 'label' => 'Badge 3', 'name' => 'contact_cta_badge_3', 'type' => 'text', 'default_value' => 'Free Parking' ),
             array( 'key' => 'field_dp_contact_cta_title', 'label' => 'Title', 'name' => 'contact_cta_title', 'type' => 'text', 'default_value' => '' ),
             array( 'key' => 'field_dp_contact_cta_desc', 'label' => 'Description', 'name' => 'contact_cta_description', 'type' => 'textarea', 'rows' => 2 ),

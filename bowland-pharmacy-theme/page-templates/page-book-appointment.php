@@ -39,7 +39,7 @@ get_header();
         </h1>
 
         <p class="book-hero-description">
-          <?php echo esc_html(bp_field('book_hero_description', 'Choose your service below and find a time that suits you with our expert Bowland team. Same-day appointments often available.')); ?>
+          <?php echo esc_html(bp_field('book_hero_description', 'Choose your service below and find a time that suits you with our expert Bowland team.')); ?>
         </p>
 
         <div class="book-hero-actions">
@@ -375,7 +375,7 @@ get_header();
         </div>
         <div class="book-faq-item">
           <button class="book-faq-btn" onclick="toggleFAQ(this)"><div class="book-faq-left"><span class="book-faq-number">02</span><span class="book-faq-question">How quickly can I start the weight loss programme?</span></div><div class="book-faq-icon"><i class="fas fa-plus"></i></div></button>
-          <div class="book-faq-answer"><p>No waiting weeks to be seen. Face-to-face appointments are often available the same day, and our prescriber will tell you whether treatment is suitable.</p></div>
+          <div class="book-faq-answer"><p>Check online for the next available appointment, or call us on 0161 998 7114. Our prescriber will tell you whether treatment is suitable.</p></div>
         </div>
         <div class="book-faq-item">
           <button class="book-faq-btn" onclick="toggleFAQ(this)"><div class="book-faq-left"><span class="book-faq-number">03</span><span class="book-faq-question">Who will I be seeing for my consultation?</span></div><div class="book-faq-icon"><i class="fas fa-plus"></i></div></button>

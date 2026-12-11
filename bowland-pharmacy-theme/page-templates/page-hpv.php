@@ -151,7 +151,7 @@ $vaccine_name = bp_field('vaccine_name', 'HPV');
       <div class="hpv-stat-divider"></div>
       <div class="hpv-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">12+ Years</span><span class="label">Protection</span></div></div>
       <div class="hpv-stat-divider"></div>
-      <div class="hpv-stat-item"><div class="icon"><i class="fas fa-clock"></i></div><div class="content"><span class="number">Same Day</span><span class="label">Appointments</span></div></div>
+      <div class="hpv-stat-item"><div class="icon"><i class="fas fa-clock"></i></div><div class="content"><span class="number">Book online</span></div></div>
     </div>
   </div>
 </section>
@@ -369,7 +369,7 @@ $acuity_url = bp_field( 'vaccine_acuity_url', 'https://app.acuityscheduling.com/
   <div class="section-container">
     <div class="hpv-cta-content">
       <div class="hpv-cta-badges">
-        <span class="badge">Same Day Appointments</span>
+        <span class="badge">Book online</span>
         <span class="badge">Girls &amp; Boys</span>
         <span class="badge">No Referral Needed</span>
       </div>
