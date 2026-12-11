@@ -495,7 +495,7 @@ function dp_npreg_lock_record( $data, $postarr ) {
             continue;
         }
         if ( isset( $stored->$field ) ) {
-            $data[ $field ] = $stored->$field;
+            $data[ $field ] = function_exists( 'wp_slash' ) ? wp_slash( $stored->$field ) : $stored->$field;
         }
     }
     return $data;
