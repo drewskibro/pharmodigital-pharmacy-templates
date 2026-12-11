@@ -16,7 +16,7 @@ $addr_line_1   = dp_option( 'pharmacy_address_line_1', '14 Ashton Road' );
 $addr_line_2   = dp_option( 'pharmacy_address_line_2', 'Denton, Manchester' );
 $addr_line_3   = dp_option( 'pharmacy_address_line_3', 'M34 3EX' );
 $full_address  = trim( $addr_line_1 . ', ' . $addr_line_2 . ' ' . $addr_line_3 );
-$last_updated  = 'November 2026';
+$last_updated  = 'December 2026';
 ?>
 
 <!-- ============================================

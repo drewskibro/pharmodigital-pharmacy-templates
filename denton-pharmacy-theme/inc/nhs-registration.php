@@ -473,6 +473,31 @@ function dp_npreg_never_bin( $check, $post ) {
 }
 add_filter( 'pre_trash_post', 'dp_npreg_never_bin', 10, 2 );
 
+/**
+ * Quick Edit and the edit screen can change a record's status (to the bin) or title without
+ * going through pre_trash_post. Anyone who cannot delete a registration keeps its stored
+ * status, title, text and slug, so the record stays as it arrived until the clear-out.
+ */
+function dp_npreg_lock_record( $data, $postarr ) {
+    if ( empty( $data['post_type'] ) || DP_NPREG_POST_TYPE !== $data['post_type'] || empty( $postarr['ID'] ) || ! is_user_logged_in() ) {
+        return $data;
+    }
+    if ( current_user_can( 'delete_post', (int) $postarr['ID'] ) ) {
+        return $data;
+    }
+    $stored = get_post( (int) $postarr['ID'] );
+    if ( ! $stored ) {
+        return $data;
+    }
+    foreach ( array( 'post_status', 'post_title', 'post_content', 'post_name' ) as $field ) {
+        if ( isset( $stored->$field ) ) {
+            $data[ $field ] = $stored->$field;
+        }
+    }
+    return $data;
+}
+add_filter( 'wp_insert_post_data', 'dp_npreg_lock_record', 10, 2 );
+
 /* ------------------------------------------------------------------ marking one as set up */
 
 /** Who set a registration up and when: array( 'by' => name, 'user' => ID, 'at' => timestamp ), or null if not yet. */

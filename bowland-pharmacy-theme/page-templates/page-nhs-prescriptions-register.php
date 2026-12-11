@@ -247,7 +247,7 @@ $referral_options = array(
         </fieldset>
 
         <div class="npreg-privacy">
-          <p><strong>How we use these details.</strong> We use them only to register you with <?php echo esc_html( bp_pharmacy_name() ); ?>, set us as your nominated pharmacy on the NHS system so prescriptions from your GP practice come to us, and contact you about your prescriptions. Only people we authorise can see them. The website copy is deleted automatically <?php echo (int) BP_NPREG_KEEP_DAYS; ?> days after you send it. Once you are registered, your details become part of your pharmacy record, kept as long as NHS rules require.</p>
+          <p><strong>How we use these details.</strong> We use them only to register you with <?php echo esc_html( bp_pharmacy_name() ); ?>, set us as your nominated pharmacy on the NHS system so prescriptions from your GP practice come to us, and contact you about your prescriptions. Only people we authorise can see them. The website copy is deleted automatically <?php echo esc_html( bp_npreg_keep_label() ); ?> after you send it. Once you are registered, your details become part of your pharmacy record, kept as long as NHS rules require.</p>
           <p><?php echo esc_html( bp_pharmacy_name() ); ?> is run by AT Health Ltd. Read our <a href="<?php echo esc_url( home_url( '/privacy-policy/#nhs-registration-form' ) ); ?>">privacy policy</a> for your rights, including how to complain to us or to the Information Commission (the ICO).</p>
         </div>
 

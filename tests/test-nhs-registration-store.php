@@ -406,6 +406,18 @@ function run_theme_cases( $slug, $P ) {
         $page = (object) array( 'ID' => 5, 'post_type' => 'page' );
         t_assert( null === t_call( 'npreg_never_bin', null, $page ), 'other content still uses the bin as normal' );
 
+        // Quick Edit or the edit screen cannot bin or rename a record for the branch login.
+        $id2  = t_call( 'npreg_store', $values );
+        $GLOBALS['T']['user_caps'] = t_branch_caps();
+        $want = array( 'post_type' => $P . '_nhs_registration', 'post_status' => 'trash', 'post_title' => 'Renamed', 'post_content' => '', 'post_name' => 'x' );
+        $got  = t_call( 'npreg_lock_record', $want, array( 'ID' => $id2 ) );
+        $was  = get_post( $id2 );
+        t_assert( $got['post_status'] === $was->post_status && $got['post_title'] === $was->post_title, 'the branch login cannot bin or rename a record by saving it' );
+        $GLOBALS['T']['user_caps'] = t_admin_caps();
+        t_assert( 'trash' === t_call( 'npreg_lock_record', $want, array( 'ID' => $id2 ) )['post_status'], 'an administrator save is left alone' );
+        $new = t_call( 'npreg_lock_record', $want, array() );
+        t_assert( 'Renamed' === $new['post_title'], 'a brand new record (the public form) is not touched' );
+
         $id  = t_call( 'npreg_store', $values );
         $reg = get_post( $id );
         $reg->ID = $id;
