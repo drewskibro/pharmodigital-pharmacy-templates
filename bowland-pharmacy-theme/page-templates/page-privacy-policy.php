@@ -48,7 +48,7 @@ $last_updated  = 'November 2026';
 
     <h2 id="nhs-registration-form">Registering for NHS prescriptions</h2>
     <p>Our NHS registration form asks for your name, date of birth, phone number, email address, home address, NHS number (optional), GP practice, whether you pay for prescriptions, how you want to collect them, and whether you agree to us looking at your Summary Care Record. You can also tell us how you heard about us and anything else you want us to know. We use these details to register you with us, set us as your nominated pharmacy on the NHS system so prescriptions from your GP practice come to us, and contact you about your prescriptions, including a text when a prescription is ready.</p>
-    <p>Your answers are kept in a private record on our website that only people we authorise can see. We do not email them: our pharmacy team receives only a note that a registration is waiting. The website copy is deleted automatically 14 days after you send it. Once you are registered, your details become part of your pharmacy record, kept as long as NHS rules require.</p>
+    <p>Your answers are kept in a private record on our website that only people we authorise can see. We do not email them: our pharmacy team receives only a note that a registration is waiting. The website copy is deleted automatically 2 years after you send it. Once you are registered, your details become part of your pharmacy record, kept as long as NHS rules require.</p>
 
     <h2>Contact form</h2>
     <p>If you use our contact form, we use your name, contact details and message only to reply to you. Your message is sent to our pharmacy team's email inbox; we do not keep a copy on the website. We keep messages for 12 months, then delete them.</p>
@@ -91,7 +91,7 @@ $last_updated  = 'November 2026';
     </ul>
 
     <h2>How long we keep information</h2>
-    <p>Pharmacy records: as long as NHS rules require. Bookings: reviewed every 12 months. NHS registration forms: the website copy is deleted automatically after 14 days, and the email telling us a form is waiting is deleted once we have dealt with it, within 30 days. Contact messages: 12 months. Website statistics: Google Analytics keeps them for up to 14 months. Clarity keeps recordings for 30 days, and a small sample for up to 9 months.</p>
+    <p>Pharmacy records: as long as NHS rules require. Bookings: reviewed every 12 months. NHS registration forms: the website copy is deleted automatically after 2 years, and the email telling us a form is waiting is deleted once we have dealt with it, within 30 days. Contact messages: 12 months. Website statistics: Google Analytics keeps them for up to 14 months. Clarity keeps recordings for 30 days, and a small sample for up to 9 months.</p>
     <p>For the previous AI assistant, questions and replies are not stored by AT Health Ltd. Limited operational statistics are deleted after 30 days and secret-keyed network abuse-prevention identifiers after two days. If a visitor gives separate explicit consent, the already-redacted question and reply are retained for no more than 30 days unless the visitor uses the private deletion reference or withdraws consent sooner. Anthropic's standard API retention is described above.</p>
 
     <h2>Your rights</h2>

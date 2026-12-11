@@ -418,7 +418,7 @@ if ( file_exists( BOWLAND_PHARMACY_DIR . '/inc/blood-test-privacy.php' ) ) {
 
 require_once get_theme_file_path('inc/hide-user-list.php');
 
-// NHS registration form: private store, answer-free alert email, 14-day clear-out.
+// NHS registration form: private store, answer-free alert email, "Mark as set up", 2 year clear-out.
 require_once get_theme_file_path( 'inc/nhs-registration.php' );
 
 /**

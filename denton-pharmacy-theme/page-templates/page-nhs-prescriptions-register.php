@@ -6,7 +6,7 @@
  * Standalone NHS prescription registration form. Submits via AJAX to
  * dp_npreg_form_handler() in inc/nhs-registration.php, which keeps the answers
  * in a private record in wp-admin (NHS registrations), emails the pharmacy_email
- * inbox only to say a new form is waiting, and deletes the record after 14 days.
+ * inbox only to say a new form is waiting, and deletes the record after 2 years.
  */
 
 get_header();
