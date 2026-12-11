@@ -582,7 +582,7 @@ $wl_hero_section_class = 'wl-hero-section' . ( $wl_hero_mobile_bg_url ? ' wl-her
 
       <div class="wl-final-cta-checks">
         <?php
-        $wl_default_checks = array( 'Expert guidance', 'No obligation', 'Same-day appointments' );
+        $wl_default_checks = array( 'Expert guidance', 'No obligation', 'Book online' );
         $wl_cta_checks = array();
         if ( function_exists( 'have_rows' ) && have_rows( 'wl_final_cta_checks' ) ) {
             while ( have_rows( 'wl_final_cta_checks' ) ) {

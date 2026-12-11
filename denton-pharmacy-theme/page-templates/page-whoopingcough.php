@@ -55,7 +55,6 @@ $vaccine_name = dp_field('vaccine_name', 'Whooping Cough');
 
         <div class="whoopingcough-hero-trust">
           <div class="whoopingcough-hero-trust-item"><i class="fas fa-syringe"></i><span>Single Dose</span></div>
-          <div class="whoopingcough-hero-trust-item"><i class="fas fa-person-pregnant"></i><span>Safe in Pregnancy</span></div>
           <div class="whoopingcough-hero-trust-item"><i class="fas fa-user-doctor"></i><span>No GP Referral Needed</span></div>
         </div>
       </div>
@@ -80,7 +79,7 @@ $vaccine_name = dp_field('vaccine_name', 'Whooping Cough');
             <div class="whoopingcough-trust-card-divider"></div>
             <ul class="whoopingcough-trust-card-list">
               <li><i class="fas fa-check"></i> <span>Just one injection</span></li>
-              <li><i class="fas fa-check"></i> <span>Safe during every pregnancy</span></li>
+              <li><i class="fas fa-check"></i> <span>Pregnant? It is free on the NHS: ask your midwife or GP.</span></li>
               <li><i class="fas fa-check"></i> <span>Same-day appointments</span></li>
             </ul>
             <div class="whoopingcough-trust-card-footer">
@@ -178,8 +177,6 @@ $vaccine_name = dp_field('vaccine_name', 'Whooping Cough');
       <?php endwhile; else : ?>
         <div class="whoopingcough-stat-item"><div class="icon"><i class="fas fa-syringe"></i></div><div class="content"><span class="number">1 Dose</span><span class="label">Single Injection</span></div></div>
         <div class="whoopingcough-stat-divider"></div>
-        <div class="whoopingcough-stat-item"><div class="icon"><i class="fas fa-person-pregnant"></i></div><div class="content"><span class="number">16–32 Wks</span><span class="label">Ideal Pregnancy Window</span></div></div>
-        <div class="whoopingcough-stat-divider"></div>
         <div class="whoopingcough-stat-item"><div class="icon"><i class="fas fa-shield-halved"></i></div><div class="content"><span class="number">Ask us</span><span class="label">Vaccine advice</span></div></div>
         <div class="whoopingcough-stat-divider"></div>
         <div class="whoopingcough-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Same Day</span><span class="label">Appointments</span></div></div>
@@ -230,8 +227,8 @@ $vaccine_name = dp_field('vaccine_name', 'Whooping Cough');
 
     <div class="whoopingcough-about-callout">
       <div class="badge"><?php echo esc_html(dp_field('vaccine_callout_badge', 'GOOD TO KNOW')); ?></div>
-      <h3><?php echo esc_html(dp_field('vaccine_callout_title', 'Safe During Every Pregnancy')); ?></h3>
-      <p><?php echo esc_html(dp_field('vaccine_callout_text', "The whooping cough vaccine is safe to have during every pregnancy, not just your first. Having it again each time ensures your baby gets protective antibodies passed on before they're born.")); ?></p>
+      <h3><?php echo esc_html(dp_field('vaccine_callout_title', 'Recommended in Every Pregnancy')); ?></h3>
+      <p><?php echo esc_html(dp_field('vaccine_callout_text', "The whooping cough vaccine is recommended during every pregnancy, not just your first. Having it again each time ensures your baby gets protective antibodies passed on before they're born.")); ?></p>
     </div>
   </div>
 </section>
@@ -262,10 +259,10 @@ $vaccine_name = dp_field('vaccine_name', 'Whooping Cough');
           <p class="nhs-card-desc">Ideally given between 16 and 32 weeks of pregnancy, to protect your baby before they're old enough for their own jab.</p>
           <ul class="nhs-card-list">
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>16 to 32 weeks pregnant</span></li>
-            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Safe in every pregnancy</span></li>
+            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Recommended in every pregnancy</span></li>
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Passes protection to your baby</span></li>
           </ul>
-          <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="nhs-card-btn">Book Now</a>
+          <p class="nhs-card-desc">It is free on the NHS: ask your midwife or GP.</p>
         </div>
       </div>
 
@@ -301,7 +298,7 @@ $vaccine_name = dp_field('vaccine_name', 'Whooping Cough');
         <span class="section-badge-text"><?php echo esc_html(dp_field('vaccine_pricing_badge', 'TRANSPARENT PRICING')); ?></span>
       </div>
       <h2 class="whoopingcough-pricing-title"><?php echo esc_html(dp_field('vaccine_pricing_title', 'Whooping Cough Vaccination Pricing')); ?></h2>
-      <p class="whoopingcough-pricing-desc"><?php echo esc_html(dp_field('vaccine_pricing_desc', 'One simple price for the full dose — no hidden extras')); ?></p>
+      <p class="whoopingcough-pricing-desc"><?php echo esc_html(dp_field('vaccine_pricing_desc', 'One simple price for the full dose. We confirm the full price before we start.')); ?></p>
     </div>
 
     <div class="whoopingcough-pricing-grid">
@@ -316,13 +313,12 @@ $vaccine_name = dp_field('vaccine_name', 'Whooping Cough');
           <li><i class="fas fa-check"></i> One injection</li>
           <li><i class="fas fa-check"></i> Administration by our pharmacist</li>
           <li><i class="fas fa-check"></i> Suitability check &amp; advice</li>
-          <li><i class="fas fa-check"></i> Safe during pregnancy</li>
         </ul>
         <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="cta-button primary-cta">Book Now</a>
       </div>
     </div>
 
-    <p class="whoopingcough-pricing-note"><?php echo esc_html(dp_field('vaccine_price_note', 'This vaccine is also available free on the NHS for pregnant women and as part of the routine childhood schedule — ask your GP or midwife about that route if it applies to you.')); ?></p>
+    <p class="whoopingcough-pricing-note"><?php echo esc_html(dp_field('vaccine_price_note', 'This vaccine is also available free on the NHS for pregnant women and as part of the routine childhood schedule. If you are pregnant, we cannot give this vaccine through our private service, so speak to your GP or midwife.')); ?></p>
   </div>
 </section>
 
@@ -346,10 +342,10 @@ $vaccine_name = dp_field('vaccine_name', 'Whooping Cough');
           <p><?php echo esc_html(get_sub_field('description')); ?></p>
         </div>
       <?php endwhile; else : ?>
-        <div class="whoopingcough-detail-card"><div class="icon"><i class="fas fa-clipboard-check"></i></div><h3>Quick Check</h3><p>We confirm the vaccine is suitable for you, including your stage of pregnancy if relevant.</p></div>
+        <div class="whoopingcough-detail-card"><div class="icon"><i class="fas fa-clipboard-check"></i></div><h3>Quick Check</h3><p>We confirm the vaccine is suitable for you.</p></div>
         <div class="whoopingcough-detail-card"><div class="icon"><i class="fas fa-syringe"></i></div><h3>Single Injection</h3><p>Given in the upper arm — most people feel only a brief scratch.</p></div>
         <div class="whoopingcough-detail-card"><div class="icon"><i class="fas fa-notes-medical"></i></div><h3>Mild Side Effects</h3><p>Usually mild — soreness at the injection site, a slight fever or tiredness for a day or two.</p></div>
-        <div class="whoopingcough-detail-card"><div class="icon"><i class="fas fa-person-pregnant"></i></div><h3>Safe in Pregnancy</h3><p>Recommended in every pregnancy, ideally between 16 and 32 weeks.</p></div>
+        <div class="whoopingcough-detail-card"><div class="icon"><i class="fas fa-person-pregnant"></i></div><h3>Pregnant?</h3><p>It is free on the NHS: ask your midwife or GP.</p></div>
         <div class="whoopingcough-detail-card"><div class="icon"><i class="fas fa-repeat"></i></div><h3>Questions about boosters</h3><p>Ask your pharmacist whether you need another dose.</p></div>
         <div class="whoopingcough-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>NHS or Private</h3><p>Free on the NHS for pregnant women and as part of the childhood schedule; otherwise we offer it privately with no referral needed.</p></div>
       <?php endif; ?>
@@ -382,9 +378,9 @@ $vaccine_name = dp_field('vaccine_name', 'Whooping Cough');
         </div>
       <?php endwhile; else : ?>
         <div class="whoopingcough-faq-item"><button class="whoopingcough-faq-btn" onclick="toggleFAQ(this)"><span class="num">01</span><span class="text">Why is this vaccine recommended in pregnancy?</span><i class="fas fa-plus icon"></i></button><div class="whoopingcough-faq-content"><p>Whooping cough can be very serious for young babies, who aren't vaccinated themselves until 8 weeks old. Having the vaccine while pregnant passes protective antibodies to your baby, giving them cover in those first vulnerable weeks.</p></div></div>
-        <div class="whoopingcough-faq-item"><button class="whoopingcough-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">Is it safe if I've had it in a previous pregnancy?</span><i class="fas fa-plus icon"></i></button><div class="whoopingcough-faq-content"><p>Yes — it's safe and recommended to have the vaccine in every pregnancy, not just your first, so each baby gets the benefit of passed-on antibodies.</p></div></div>
+        <div class="whoopingcough-faq-item"><button class="whoopingcough-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">Do I need it again if I had it in a previous pregnancy?</span><i class="fas fa-plus icon"></i></button><div class="whoopingcough-faq-content"><p>Yes. It is recommended in every pregnancy, not just your first, so each baby gets the benefit of passed-on antibodies.</p></div></div>
         <div class="whoopingcough-faq-item"><button class="whoopingcough-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">How do I know if I need a booster?</span><i class="fas fa-plus icon"></i></button><div class="whoopingcough-faq-content"><p>In the UK, a whooping cough vaccine is recommended in every pregnancy, free on the NHS. Most other adults do not need routine boosters, but some healthcare workers are offered one through work. Ask a pharmacist if you are unsure.</p></div></div>
-        <div class="whoopingcough-faq-item"><button class="whoopingcough-faq-btn" onclick="toggleFAQ(this)"><span class="num">04</span><span class="text">Can I get this free on the NHS?</span><i class="fas fa-plus icon"></i></button><div class="whoopingcough-faq-content"><p>It's available free on the NHS for pregnant women and as part of the routine childhood schedule. Speak to your GP or midwife about that route — we offer it privately here if you'd rather not wait or it doesn't apply to you.</p></div></div>
+        <div class="whoopingcough-faq-item"><button class="whoopingcough-faq-btn" onclick="toggleFAQ(this)"><span class="num">04</span><span class="text">Can I get this free on the NHS?</span><i class="fas fa-plus icon"></i></button><div class="whoopingcough-faq-content"><p>It's available free on the NHS for pregnant women and as part of the routine childhood schedule. If you are pregnant, we cannot give this vaccine through our private service, so speak to your GP or midwife.</p></div></div>
         <div class="whoopingcough-faq-item"><button class="whoopingcough-faq-btn" onclick="toggleFAQ(this)"><span class="num">05</span><span class="text">Are there any side effects?</span><i class="fas fa-plus icon"></i></button><div class="whoopingcough-faq-content"><p>Most people just get some soreness, redness or swelling at the injection site, and occasionally a mild fever, tiredness or headache for a day or two. Serious reactions are extremely rare.</p></div></div>
       <?php endif; ?>
     </div>
@@ -440,7 +436,6 @@ $acuity_url = dp_field( 'vaccine_acuity_url', 'https://app.acuityscheduling.com/
           <span class="badge"><?php echo esc_html(get_sub_field('text')); ?></span>
         <?php endwhile; else : ?>
           <span class="badge">Same Day Appointments</span>
-          <span class="badge">Safe in Pregnancy</span>
           <span class="badge">No Referral Needed</span>
         <?php endif; ?>
       </div>

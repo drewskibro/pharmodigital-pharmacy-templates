@@ -75,7 +75,7 @@ $sp_testi_result = bp_field( 'sp_hero_testimonial_result', 'Results vary from pe
         <div class="switch-hero-trust-row">
           <div class="switch-hero-trust-pill">
             <i class="<?php echo esc_attr( bp_fa_class( bp_field( 'sp_hero_trust_2_icon', 'fas fa-calendar-check' ) ) ); ?>"></i>
-            <span><?php echo esc_html( bp_field( 'sp_hero_trust_2', 'Same Day Appointments' ) ); ?></span>
+            <span><?php echo esc_html( bp_field( 'sp_hero_trust_2', 'Book online' ) ); ?></span>
           </div>
           <div class="switch-hero-trust-pill">
             <i class="<?php echo esc_attr( bp_fa_class( bp_field( 'sp_hero_trust_3_icon', 'fas fa-user-doctor' ) ) ); ?>"></i>
@@ -153,7 +153,7 @@ $sp_testi_result = bp_field( 'sp_hero_testimonial_result', 'Results vary from pe
     $default_steps = array(
         array( 'title' => 'Book Consultation', 'description' => 'Visit us in ' . bp_option( 'pharmacy_town', 'Wythenshawe' ) . ' or <a href="' . esc_url( bp_booking_url() ) . '">book a consultation online</a>. Tell us about your current treatment and goals.', 'image' => '' ),
         array( 'title' => 'We Handle Everything', 'description' => 'Our team manages the switch for you.', 'image' => '' ),
-        array( 'title' => 'Planning Your Switch', 'description' => 'Same-day appointments can help you avoid a gap, if switching is suitable for you.', 'image' => '' ),
+        array( 'title' => 'Planning Your Switch', 'description' => 'Check online for the next available appointment to help you avoid a gap, if switching is suitable for you.', 'image' => '' ),
         array( 'title' => 'Face-to-Face Support', 'description' => 'Ongoing monthly check-ins at our ' . bp_option( 'pharmacy_town', 'Wythenshawe' ) . ' pharmacy with expert guidance and personalised care.', 'image' => '' ),
     );
 
@@ -290,7 +290,7 @@ $sp_testi_result = bp_field( 'sp_hero_testimonial_result', 'Results vary from pe
               </li>
               <li class="comparison-card-feature">
                 <div class="comparison-card-feature-icon comparison-card-feature-icon-purple"><i class="fas fa-check"></i></div>
-                <span class="comparison-card-feature-text comparison-card-feature-text-bold">Same-day appointments available</span>
+                <span class="comparison-card-feature-text comparison-card-feature-text-bold">Book online</span>
               </li>
             <?php endif; ?>
           </ul>
@@ -398,8 +398,8 @@ $sp_testi_result = bp_field( 'sp_hero_testimonial_result', 'Results vary from pe
         </div>
         <div class="switch-benefit-card">
           <div class="switch-benefit-icon"><i class="fas fa-clock"></i></div>
-          <h3 class="switch-benefit-title">No Waiting Lists</h3>
-          <p class="switch-benefit-description">Same-day and next-day appointments available.</p>
+          <h3 class="switch-benefit-title">Book online</h3>
+          <p class="switch-benefit-description">Check online for the next available appointment, or call us on 0161 998 7114.</p>
         </div>
         <div class="switch-benefit-card">
           <div class="switch-benefit-icon"><i class="fas fa-map-marker-alt"></i></div>
@@ -450,7 +450,7 @@ $sp_testi_result = bp_field( 'sp_hero_testimonial_result', 'Results vary from pe
         <?php // Fixed text, not the sp_cta_check_2 field: an old saved value there may still say "Same-day approval". ?>
         <div class="switch-cta-check">
           <i class="fas fa-check"></i>
-          <span>Same-day appointments</span>
+          <span>Book online</span>
         </div>
         <div class="switch-cta-check">
           <i class="fas fa-check"></i>

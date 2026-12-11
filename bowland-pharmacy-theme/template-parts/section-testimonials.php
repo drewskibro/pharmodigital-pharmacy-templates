@@ -25,7 +25,7 @@ $transparency_label = bp_field( 'testimonials_transparency_label', 'Transparency
 
 // --- CTA card fields ---
 $cta_title  = bp_field( 'testimonials_cta_title', 'Trusted by 1,000+ Bowland Patients' );
-$cta_text   = bp_field( 'testimonials_cta_text', 'No waiting lists. No hidden fees. Just expert, local healthcare you can rely on.' );
+$cta_text   = bp_field( 'testimonials_cta_text', 'Expert, local healthcare you can rely on.' );
 $rating     = bp_option( 'google_rating', '' );
 
 // --- Allowed HTML for default testimonial highlight spans ---

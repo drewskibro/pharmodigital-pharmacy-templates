@@ -278,10 +278,9 @@ $vaccine_name = dp_field('vaccine_name', 'Malaria Prevention');
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
           </div>
           <span class="nhs-card-badge">Extra Care Needed</span>
-          <h3 class="nhs-card-title">Pregnant Travellers, Children &amp; Those With Health Conditions</h3>
-          <p class="nhs-card-desc">Not every tablet is suitable for everyone — we'll talk through the safest option for your situation.</p>
+          <h3 class="nhs-card-title">Children &amp; Those With Health Conditions</h3>
+          <p class="nhs-card-desc">Not every tablet is suitable for everyone, so we'll talk through the safest option for your situation. If you are pregnant or breastfeeding, we cannot supply malaria tablets through our private service, so speak to your GP or midwife.</p>
           <ul class="nhs-card-list">
-            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Pregnant or breastfeeding travellers</span></li>
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Children &amp; older travellers</span></li>
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Immunocompromised individuals</span></li>
           </ul>
@@ -349,7 +348,7 @@ $vaccine_name = dp_field('vaccine_name', 'Malaria Prevention');
       <?php endwhile; else : ?>
         <div class="malaria-detail-card"><div class="icon"><i class="fas fa-comments"></i></div><h3>Consultation</h3><p>We discuss your destination, trip length, accommodation and medical history.</p></div>
         <div class="malaria-detail-card"><div class="icon"><i class="fas fa-pills"></i></div><h3>Tablet Recommendation</h3><p>Your pharmacist recommends the option that best suits your trip and health.</p></div>
-        <div class="malaria-detail-card"><div class="icon"><i class="fas fa-file-prescription"></i></div><h3>Same-Day Prescription, If Suitable</h3><p>No need to wait for a GP appointment. If antimalarials are right for you, your pharmacist can prescribe them at your appointment.</p></div>
+        <div class="malaria-detail-card"><div class="icon"><i class="fas fa-file-prescription"></i></div><h3>Tablets at Your Appointment, If Suitable</h3><p>No need to wait for a GP appointment. The pharmacist checks whether malaria prevention tablets are right for your trip, explains the options and the price, and supplies them only if they are suitable for you.</p></div>
         <div class="malaria-detail-card"><div class="icon"><i class="fas fa-notes-medical"></i></div><h3>Side Effect Advice</h3><p>We'll explain what to expect from your specific tablets, including any precautions like sun sensitivity.</p></div>
         <div class="malaria-detail-card"><div class="icon"><i class="fas fa-shield-halved"></i></div><h3>Bite Prevention Advice</h3><p>We'll also cover the ABCD approach — awareness, bite prevention, tablets and diagnosis.</p></div>
         <div class="malaria-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private Service</h3><p>Antimalarials aren't usually available on the NHS for travel, so we offer this privately with no referral needed.</p></div>

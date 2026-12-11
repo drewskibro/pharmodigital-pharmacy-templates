@@ -485,7 +485,7 @@ get_header();
         <span class="section-badge-text"><?php echo esc_html( bp_field( 'ew_pricing_badge', 'TRANSPARENT PRICING' ) ); ?></span>
       </div>
       <h2 class="earwax-pricing-title"><?php echo esc_html( bp_field( 'ew_pricing_title', 'Simple, Transparent Pricing' ) ); ?></h2>
-      <p class="earwax-pricing-description"><?php echo esc_html( bp_field( 'ew_pricing_description', 'No hidden fees. No surprises. Just clear, professional ear care.' ) ); ?></p>
+      <p class="earwax-pricing-description"><?php echo esc_html( bp_field( 'ew_pricing_description', 'Clear, professional ear care. We confirm the full price before we start.' ) ); ?></p>
     </div>
 
     <div class="earwax-pricing-grid">

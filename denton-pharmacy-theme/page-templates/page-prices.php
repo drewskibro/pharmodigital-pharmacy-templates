@@ -9,7 +9,7 @@ get_header();
 $hero_badge       = dp_field( 'prices_hero_badge', 'OUR PRICING' );
 $hero_title       = dp_field( 'prices_hero_title', 'Transparent Pricing' );
 $hero_title_rest  = dp_field( 'prices_hero_title_rest', 'at Denton Pharmacy' );
-$hero_description = dp_field( 'prices_hero_description', 'Clear, upfront pricing across our weight loss treatments, travel vaccinations, private services and NHS care. No hidden fees, no surprises.' );
+$hero_description = dp_field( 'prices_hero_description', 'Clear, upfront pricing across our weight loss treatments, travel vaccinations, private services and NHS care. We confirm the full price before we start.' );
 
 $disclaimer       = dp_field( 'prices_disclaimer', 'All prices shown are correct at time of publication and may be subject to change. Treatment is only available following a clinical consultation and where deemed appropriate by our pharmacist.' );
 
