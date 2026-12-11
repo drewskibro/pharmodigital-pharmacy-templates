@@ -7,19 +7,21 @@
  *
  * - Each registration is kept as a private dp_nhs_registration post (wp-admin > NHS
  *   registrations). Two kinds of login can open it: a WordPress administrator, and the
- *   branch's own login with the "Branch: NHS registrations only" role, which can read and
- *   delete registrations and nothing else on the site. Both work through one capability,
- *   DP_NPREG_CAP.
+ *   branch's own login with the "Branch: NHS registrations only" role, which can read
+ *   registrations and mark them as set up, and nothing else on the site. Both work through
+ *   one capability, DP_NPREG_CAP.
+ * - Once staff have set the person up on the PMR they press "Mark as set up", which records
+ *   who did it and when. The list shows each form as New or Set up.
+ * - Only administrators can delete a registration (capability DP_NPREG_DELETE_CAP, which
+ *   the branch role never has). Deleting removes it for good at once; it never sits in the bin.
  * - The branch login lands on NHS registrations after signing in.
- * - Deleting a registration removes it for good at once; it never sits in the bin.
  * - The email to the pharmacy inbox says only that a new form is waiting. None of the
  *   answers are in it, because email is not a safe place for a date of birth, an NHS
  *   number or an exemption category (which can reveal a health condition).
- * - A stored registration is deleted DP_NPREG_KEEP_DAYS days after it arrives, by a daily
- *   WordPress scheduled task. The same clear-out also runs when a new form arrives and
- *   when the NHS registrations screen is opened, so a quiet site cannot hold one longer.
- *   By then the pharmacy has set the person up in its NHS system, which is the record that
- *   counts.
+ * - A stored registration is kept for DP_NPREG_KEEP_YEARS years (2) after it arrives and is
+ *   then deleted by a daily WordPress scheduled task. The same clear-out also runs when a
+ *   new form arrives and when the NHS registrations screen is opened, so a quiet site cannot
+ *   hold one longer. The pharmacy's own NHS system remains the record that counts.
  *
  * Same approach as the Wilmslow Pharmacy registration form. The form no longer asks what
  * medication someone needs, the NHS number is optional (checked when given), and the
@@ -32,14 +34,27 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-if ( ! defined( 'DP_NPREG_KEEP_DAYS' ) ) {
-    define( 'DP_NPREG_KEEP_DAYS', 14 );
+if ( ! defined( 'DP_NPREG_KEEP_YEARS' ) ) {
+    define( 'DP_NPREG_KEEP_YEARS', 2 );
 }
 define( 'DP_NPREG_POST_TYPE', 'dp_nhs_registration' );
 define( 'DP_NPREG_PURGE_HOOK', 'dp_npreg_purge' );
 define( 'DP_NPREG_MAX_PER_HOUR', 5 );
 define( 'DP_NPREG_CAP', 'dp_nhs_registrations' );
 define( 'DP_NPREG_ROLE', 'dp_branch_registrations' );
+define( 'DP_NPREG_DELETE_CAP', 'dp_nhs_registrations_delete' );
+define( 'DP_NPREG_SETUP_ACTION', 'dp_npreg_mark_setup' );
+
+/** How long a registration is kept, in words: "2 years". */
+function dp_npreg_keep_label() {
+    $years = (int) DP_NPREG_KEEP_YEARS;
+    return $years . ( 1 === $years ? ' year' : ' years' );
+}
+
+/** The moment a registration that arrived at $arrived (a timestamp) is deleted. */
+function dp_npreg_expiry( $arrived ) {
+    return strtotime( '+' . (int) DP_NPREG_KEEP_YEARS . ' years', (int) $arrived );
+}
 
 /* ------------------------------------------------------------------ the answers */
 
@@ -198,16 +213,16 @@ function dp_npreg_register_post_type() {
         'capabilities'        => array(
             'edit_post'              => DP_NPREG_CAP,
             'read_post'              => DP_NPREG_CAP,
-            'delete_post'            => DP_NPREG_CAP,
+            'delete_post'            => DP_NPREG_DELETE_CAP,
             'edit_posts'             => DP_NPREG_CAP,
             'edit_others_posts'      => DP_NPREG_CAP,
-            'delete_posts'           => DP_NPREG_CAP,
-            'delete_others_posts'    => DP_NPREG_CAP,
+            'delete_posts'           => DP_NPREG_DELETE_CAP,
+            'delete_others_posts'    => DP_NPREG_DELETE_CAP,
             'publish_posts'          => DP_NPREG_CAP,
             'read_private_posts'     => DP_NPREG_CAP,
             'edit_published_posts'   => DP_NPREG_CAP,
-            'delete_published_posts' => DP_NPREG_CAP,
-            'delete_private_posts'   => DP_NPREG_CAP,
+            'delete_published_posts' => DP_NPREG_DELETE_CAP,
+            'delete_private_posts'   => DP_NPREG_DELETE_CAP,
             'edit_private_posts'     => DP_NPREG_CAP,
             'create_posts'           => 'do_not_allow',
         ),
@@ -217,18 +232,25 @@ add_action( 'init', 'dp_npreg_register_post_type' );
 
 /* ------------------------------------------------------------------ who can open them */
 
-/** Every administrator keeps access: anyone who can manage the site can open registrations. */
+/**
+ * Every administrator keeps access: anyone who can manage the site can open registrations,
+ * and only they can delete one. The branch role is never given the delete capability.
+ */
 function dp_npreg_grant_admins( $allcaps ) {
     if ( ! empty( $allcaps['manage_options'] ) ) {
-        $allcaps[ DP_NPREG_CAP ] = true;
+        $allcaps[ DP_NPREG_CAP ]        = true;
+        $allcaps[ DP_NPREG_DELETE_CAP ] = true;
+    } else {
+        unset( $allcaps[ DP_NPREG_DELETE_CAP ] );
     }
     return $allcaps;
 }
 add_filter( 'user_has_cap', 'dp_npreg_grant_admins' );
 
 /**
- * The branch login's role: it can sign in (read) and open and delete NHS registrations.
- * Nothing else: no pages, posts, media, plugins, settings or other users.
+ * The branch login's role: it can sign in (read), open NHS registrations and mark them as
+ * set up. It cannot delete them. Nothing else: no pages, posts, media, plugins, settings or
+ * other users.
  */
 function dp_npreg_add_role() {
     if ( ! get_role( DP_NPREG_ROLE ) ) {
@@ -286,10 +308,10 @@ function dp_npreg_help_page() {
     echo '<p>When someone fills in the NHS registration form on the website, it appears under All NHS registrations and an email tells the pharmacy inbox that one is waiting. The email never contains their answers.</p>';
     echo '<ol>';
     echo '<li>Open the registration to read their answers.</li>';
-    echo '<li>Set them up on the pharmacy system, as you would for anyone registering in person.</li>';
-    echo '<li>Press "Delete this registration now". It is deleted straight away and cannot be brought back.</li>';
+    echo '<li>Set them up on the PMR, as you would for anyone registering in person.</li>';
+    echo '<li>Press "Mark as set up". The list then shows who set them up and when.</li>';
     echo '</ol>';
-    echo '<p>Anything not deleted is removed automatically ' . (int) DP_NPREG_KEEP_DAYS . ' days after it arrives, so please set people up before then.</p>';
+    echo '<p>Registrations are kept for ' . esc_html( dp_npreg_keep_label() ) . ' and then deleted automatically. Only administrators can delete a registration.</p>';
     echo '</div>';
 }
 
@@ -325,7 +347,7 @@ function dp_npreg_alert_body( $post_id ) {
         'For privacy, the answers are not in this email. Log in to WordPress and open NHS registrations to read it:',
         admin_url( 'post.php?post=' . (int) $post_id . '&action=edit' ),
         '',
-        'The website copy is deleted automatically ' . (int) DP_NPREG_KEEP_DAYS . ' days after it arrives, so please set the registration up before then.',
+        'Once you have set them up on the PMR, open the registration and press "Mark as set up". The website copy is kept for ' . dp_npreg_keep_label() . ' and then deleted automatically.',
         '',
         'Received ' . wp_date( 'j F Y, H:i' ) . '.',
     );
@@ -347,13 +369,16 @@ function dp_npreg_send_alert( $post_id ) {
 
 /* ------------------------------------------------------------------ the clear-out */
 
-/** Deletes stored registrations older than DP_NPREG_KEEP_DAYS. Returns how many went. */
+/**
+ * Deletes stored registrations older than DP_NPREG_KEEP_YEARS years. Returns how many went.
+ * Runs whoever is signed in (or nobody): the retention period applies to every form.
+ */
 function dp_npreg_purge() {
-    $days = (int) DP_NPREG_KEEP_DAYS;
-    if ( $days <= 0 ) {
+    $years = (int) DP_NPREG_KEEP_YEARS;
+    if ( $years <= 0 ) {
         return 0;
     }
-    $cutoff  = gmdate( 'Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS );
+    $cutoff  = gmdate( 'Y-m-d H:i:s', strtotime( '-' . $years . ' years', time() ) );
     $deleted = 0;
     for ( $batch = 0; $batch < 20; $batch++ ) {
         $old = get_posts( array(
@@ -399,7 +424,7 @@ function dp_npreg_unschedule_purge() {
 }
 add_action( 'switch_theme', 'dp_npreg_unschedule_purge' );
 
-/* ------------------------------------------------------------------ deleting one */
+/* ------------------------------------------------------------------ deleting one (administrators only) */
 
 /** The link that deletes one registration for good (WordPress asks for no bin step). */
 function dp_npreg_delete_link( $post_id ) {
@@ -410,12 +435,12 @@ function dp_npreg_delete_confirm() {
     return "return confirm('Delete this registration now? This cannot be undone.');";
 }
 
-/** In the list: no Quick Edit, no bin; one "Delete now" link instead. */
+/** In the list: no Quick Edit, no bin; one "Delete now" link, for administrators only. */
 function dp_npreg_row_actions( $actions, $post ) {
     if ( ! $post || DP_NPREG_POST_TYPE !== $post->post_type ) {
         return $actions;
     }
-    unset( $actions['trash'], $actions['inline hide-if-no-js'], $actions['view'] );
+    unset( $actions['trash'], $actions['inline hide-if-no-js'], $actions['view'], $actions['delete'] );
     if ( current_user_can( 'delete_post', $post->ID ) ) {
         $actions['delete'] = '<a href="' . esc_url( dp_npreg_delete_link( $post->ID ) ) . '" class="submitdelete" onclick="' . esc_attr( dp_npreg_delete_confirm() ) . '">Delete now</a>';
     }
@@ -423,22 +448,136 @@ function dp_npreg_row_actions( $actions, $post ) {
 }
 add_filter( 'post_row_actions', 'dp_npreg_row_actions', 10, 2 );
 
-/** Bulk actions: delete for good, never "Move to Trash" or bulk edit. */
+/** Bulk actions: never "Move to Trash" or bulk edit; "Delete now" for administrators only. */
 function dp_npreg_bulk_actions( $actions ) {
-    unset( $actions['trash'], $actions['edit'] );
-    $actions['delete'] = 'Delete now';
+    unset( $actions['trash'], $actions['edit'], $actions['delete'] );
+    if ( current_user_can( DP_NPREG_DELETE_CAP ) ) {
+        $actions['delete'] = 'Delete now';
+    }
     return $actions;
 }
 add_filter( 'bulk_actions-edit-' . DP_NPREG_POST_TYPE, 'dp_npreg_bulk_actions' );
 
-/** Anything that would send a registration to the bin deletes it for good instead. */
+/**
+ * Anything that would send a registration to the bin deletes it for good instead, but only
+ * for someone allowed to delete (an administrator). Anyone else is refused.
+ */
 function dp_npreg_never_bin( $check, $post ) {
     if ( null === $check && $post && DP_NPREG_POST_TYPE === $post->post_type ) {
+        if ( is_user_logged_in() && ! current_user_can( 'delete_post', $post->ID ) ) {
+            return false;
+        }
         return (bool) wp_delete_post( $post->ID, true );
     }
     return $check;
 }
 add_filter( 'pre_trash_post', 'dp_npreg_never_bin', 10, 2 );
+
+/**
+ * Quick Edit and the edit screen can change a record's status (to the bin) or title without
+ * going through pre_trash_post. Anyone who cannot delete a registration keeps its stored
+ * status, title, text and slug, so the record stays as it arrived until the clear-out.
+ */
+function dp_npreg_lock_record( $data, $postarr ) {
+    if ( empty( $data['post_type'] ) || DP_NPREG_POST_TYPE !== $data['post_type'] || empty( $postarr['ID'] ) || ! is_user_logged_in() ) {
+        return $data;
+    }
+    if ( current_user_can( 'delete_post', (int) $postarr['ID'] ) ) {
+        return $data;
+    }
+    $stored = get_post( (int) $postarr['ID'] );
+    if ( ! $stored ) {
+        return $data;
+    }
+    // Every stored field stays as it was (status, title, text, slug, dates, author and the rest).
+    foreach ( array_keys( $data ) as $field ) {
+        if ( 'post_modified' === $field || 'post_modified_gmt' === $field ) {
+            continue;
+        }
+        if ( isset( $stored->$field ) ) {
+            $data[ $field ] = function_exists( 'wp_slash' ) ? wp_slash( $stored->$field ) : $stored->$field;
+        }
+    }
+    return $data;
+}
+add_filter( 'wp_insert_post_data', 'dp_npreg_lock_record', 10, 2 );
+
+/* ------------------------------------------------------------------ marking one as set up */
+
+/** Who set a registration up and when: array( 'by' => name, 'user' => ID, 'at' => timestamp ), or null if not yet. */
+function dp_npreg_setup_record( $post_id ) {
+    $at = (int) get_post_meta( $post_id, '_dp_npreg_setup__at', true );
+    if ( ! $at ) {
+        return null;
+    }
+    return array(
+        'by'   => (string) get_post_meta( $post_id, '_dp_npreg_setup__by_name', true ),
+        'user' => (int) get_post_meta( $post_id, '_dp_npreg_setup__by_user', true ),
+        'at'   => $at,
+    );
+}
+
+/** "Set up by Jo Smith on 3 March 2027, 14:05" */
+function dp_npreg_setup_text( array $record ) {
+    return 'Set up by ' . ( '' === $record['by'] ? 'a staff member' : $record['by'] ) . ' on ' . wp_date( 'j F Y, H:i', $record['at'] );
+}
+
+/**
+ * Records that a registration has been set up. Checks the nonce and that the signed-in user
+ * can open registrations, and that the ID really is a registration. The first record stands.
+ * Returns true if the registration is (now) marked as set up.
+ */
+function dp_npreg_mark_setup( $post_id, $nonce ) {
+    $post_id = (int) $post_id;
+    if ( ! $post_id || ! wp_verify_nonce( (string) $nonce, DP_NPREG_SETUP_ACTION . '_' . $post_id ) ) {
+        return false;
+    }
+    $post = get_post( $post_id );
+    if ( ! $post || DP_NPREG_POST_TYPE !== $post->post_type || ! current_user_can( 'edit_post', $post_id ) ) {
+        return false;
+    }
+    if ( dp_npreg_setup_record( $post_id ) ) {
+        return true;
+    }
+    $user = wp_get_current_user();
+    update_post_meta( $post_id, '_dp_npreg_setup__by_user', (int) $user->ID );
+    update_post_meta( $post_id, '_dp_npreg_setup__by_name', (string) $user->display_name );
+    update_post_meta( $post_id, '_dp_npreg_setup__at', time() );
+    return true;
+}
+
+/** admin-post.php handler for the "Mark as set up" button. */
+function dp_npreg_mark_setup_handler() {
+    $post_id = isset( $_POST['dp_npreg_post'] ) ? (int) $_POST['dp_npreg_post'] : 0;
+    $nonce   = isset( $_POST['dp_npreg_setup_nonce'] ) ? (string) $_POST['dp_npreg_setup_nonce'] : '';
+    if ( ! dp_npreg_mark_setup( $post_id, $nonce ) ) {
+        wp_die( 'Sorry, this registration could not be marked as set up. Please go back, refresh the page and try again.', 'Not marked as set up', array( 'response' => 403, 'back_link' => true ) );
+    }
+    wp_safe_redirect( admin_url( 'post.php?post=' . $post_id . '&action=edit' ) );
+    exit;
+}
+add_action( 'admin_post_' . DP_NPREG_SETUP_ACTION, 'dp_npreg_mark_setup_handler' );
+
+/**
+ * The form the "Mark as set up" button submits. It is printed at the foot of the page because
+ * the meta box sits inside WordPress's own edit form, and a form inside a form is ignored.
+ */
+function dp_npreg_setup_form() {
+    $screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+    $post   = isset( $GLOBALS['post'] ) ? $GLOBALS['post'] : null;
+    if ( ! $screen || DP_NPREG_POST_TYPE !== $screen->post_type || 'post' !== $screen->base || ! $post || DP_NPREG_POST_TYPE !== $post->post_type ) {
+        return;
+    }
+    if ( dp_npreg_setup_record( $post->ID ) || ! current_user_can( 'edit_post', $post->ID ) ) {
+        return;
+    }
+    echo '<form id="dp-npreg-setup-form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="display:none">'
+        . '<input type="hidden" name="action" value="' . esc_attr( DP_NPREG_SETUP_ACTION ) . '">'
+        . '<input type="hidden" name="dp_npreg_post" value="' . (int) $post->ID . '">'
+        . '<input type="hidden" name="dp_npreg_setup_nonce" value="' . esc_attr( wp_create_nonce( DP_NPREG_SETUP_ACTION . '_' . $post->ID ) ) . '">'
+        . '</form>';
+}
+add_action( 'admin_footer', 'dp_npreg_setup_form' );
 
 /* ------------------------------------------------------------------ the form handler */
 
@@ -501,7 +640,7 @@ add_action( 'add_meta_boxes', 'dp_npreg_meta_box' );
 
 function dp_npreg_deletion_date( $post ) {
     $arrived = strtotime( get_post_field( 'post_date_gmt', $post ) . ' UTC' );
-    return wp_date( 'j F Y', $arrived + (int) DP_NPREG_KEEP_DAYS * DAY_IN_SECONDS );
+    return wp_date( 'j F Y', dp_npreg_expiry( $arrived ) );
 }
 
 function dp_npreg_meta_box_html( $post ) {
@@ -515,8 +654,15 @@ function dp_npreg_meta_box_html( $post ) {
         echo '<tr><th scope="row" style="width:38%">' . esc_html( $label ) . '</th><td>' . nl2br( esc_html( $value ) ) . '</td></tr>';
     }
     echo '</tbody></table>';
+    $record = dp_npreg_setup_record( $post->ID );
+    if ( $record ) {
+        echo '<p style="margin-top:1.5em"><strong>' . esc_html( dp_npreg_setup_text( $record ) ) . '.</strong></p>';
+    } elseif ( current_user_can( 'edit_post', $post->ID ) ) {
+        echo '<p style="margin-top:1.5em">Once you have set them up on the PMR, press the button. '
+            . '<button type="submit" form="dp-npreg-setup-form" class="button button-primary">Mark as set up</button></p>';
+    }
     if ( current_user_can( 'delete_post', $post->ID ) ) {
-        echo '<p style="margin-top:1.5em">Once you have set them up on the pharmacy system, you can delete this copy now. '
+        echo '<p style="margin-top:1.5em">Administrators only: '
             . '<a class="button button-link-delete" href="' . esc_url( dp_npreg_delete_link( $post->ID ) ) . '" onclick="' . esc_attr( dp_npreg_delete_confirm() ) . '">Delete this registration now</a></p>';
     }
 }
@@ -525,6 +671,7 @@ function dp_npreg_columns( $columns ) {
     return array(
         'cb'              => isset( $columns['cb'] ) ? $columns['cb'] : '',
         'title'           => 'NHS registration',
+        'dp_npreg_status' => 'Status',
         'dp_npreg_how'    => 'Collection or delivery',
         'dp_npreg_delete' => 'Deleted automatically on',
         'date'            => isset( $columns['date'] ) ? $columns['date'] : 'Date',
@@ -533,7 +680,10 @@ function dp_npreg_columns( $columns ) {
 add_filter( 'manage_' . DP_NPREG_POST_TYPE . '_posts_columns', 'dp_npreg_columns' );
 
 function dp_npreg_column( $column, $post_id ) {
-    if ( 'dp_npreg_how' === $column ) {
+    if ( 'dp_npreg_status' === $column ) {
+        $record = dp_npreg_setup_record( $post_id );
+        echo esc_html( $record ? 'Set up (' . ( '' === $record['by'] ? 'a staff member' : $record['by'] ) . ', ' . wp_date( 'j M Y, H:i', $record['at'] ) . ')' : 'New' );
+    } elseif ( 'dp_npreg_how' === $column ) {
         echo esc_html( (string) get_post_meta( $post_id, '_dp_npreg_collection', true ) );
     } elseif ( 'dp_npreg_delete' === $column ) {
         echo esc_html( dp_npreg_deletion_date( get_post( $post_id ) ) );
