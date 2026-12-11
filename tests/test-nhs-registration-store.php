@@ -8,6 +8,8 @@
  * has gone. WordPress is replaced by small in-memory fakes; each theme runs in its
  * own PHP process. The last part reads the changed templates as text and renders
  * the three legal pages, so no draft marker or third-party font address ships.
+ * The access cases check that administrators and the branch login (its own role) can
+ * open and delete registrations, that nobody else can, and that a delete never uses the bin.
  */
 
 $themes = array( 'denton' => 'dp', 'bowland' => 'bp' );
@@ -65,6 +67,12 @@ function t_reset() {
         'insert_ok'  => true,
         'email_opt'  => null,
         'screen'     => null,
+        'roles'      => array(),
+        'add_role_n' => 0,
+        'user_caps'  => null,
+        'boxes_out'  => array(),
+        'pagenow'    => '',
+        'submenus'   => array(),
     );
     $_POST   = array();
     $_SERVER = array( 'REMOTE_ADDR' => '203.0.113.7' );
@@ -78,6 +86,43 @@ function do_action( $hook ) {
     }
 }
 function register_post_type( $type, $args ) { $GLOBALS['T']['post_types'][ $type ] = $args; }
+function apply_filters( $hook, $value, ...$args ) {
+    foreach ( isset( $GLOBALS['T']['actions'][ $hook ] ) ? $GLOBALS['T']['actions'][ $hook ] : array() as $cb ) {
+        $value = call_user_func( $cb, $value, ...$args );
+    }
+    return $value;
+}
+function get_role( $role ) { return isset( $GLOBALS['T']['roles'][ $role ] ) ? (object) $GLOBALS['T']['roles'][ $role ] : null; }
+function add_role( $role, $name, $caps ) {
+    $GLOBALS['T']['add_role_n']++;
+    $GLOBALS['T']['roles'][ $role ] = array( 'name' => $name, 'capabilities' => $caps );
+}
+/** The signed-in user's primitive capabilities (null = nobody signed in), passed through user_has_cap like WordPress. */
+function t_user_caps() {
+    return null === $GLOBALS['T']['user_caps'] ? array() : apply_filters( 'user_has_cap', $GLOBALS['T']['user_caps'], array(), array(), null );
+}
+function is_user_logged_in() { return null !== $GLOBALS['T']['user_caps']; }
+function current_user_can( $cap, ...$args ) {
+    // Meta capabilities on a registration map to the post type's own capability, as WordPress does with map_meta_cap off.
+    if ( in_array( $cap, array( 'edit_post', 'read_post', 'delete_post' ), true ) ) {
+        $type = $GLOBALS['T']['post_types'][ constant( strtoupper( $GLOBALS['T_PREFIX'] ) . '_NPREG_POST_TYPE' ) ];
+        $cap  = $type['capabilities'][ $cap ];
+    }
+    $caps = t_user_caps();
+    return ! empty( $caps[ $cap ] );
+}
+function get_delete_post_link( $id, $deprecated = '', $force = false ) {
+    return 'https://example.test/wp-admin/post.php?post=' . $id . '&action=' . ( $force ? 'delete' : 'trash' ) . '&_wpnonce=n';
+}
+function add_submenu_page( $parent, $title, $menu, $cap, $slug, $cb ) { $GLOBALS['T']['submenus'][] = compact( 'parent', 'title', 'menu', 'cap', 'slug', 'cb' ); }
+function remove_meta_box( $id, $screen, $context ) { $GLOBALS['T']['boxes_out'][] = array( $id, $screen, $context ); }
+class WP_User {
+    public $caps;
+    public function __construct( $caps ) { $this->caps = $caps; }
+    public function has_cap( $cap ) { return ! empty( $this->caps[ $cap ] ) || ( ! empty( $this->caps['manage_options'] ) && $GLOBALS['T_PREFIX'] . '_nhs_registrations' === $cap ); }
+}
+class T_Redirect extends Exception {}
+function wp_safe_redirect( $url ) { throw new T_Redirect( $url ); }
 function wp_unslash( $value ) { return is_array( $value ) ? array_map( 'wp_unslash', $value ) : stripslashes( (string) $value ); }
 function sanitize_text_field( $s ) { return trim( preg_replace( '/\s+/', ' ', strip_tags( (string) $s ) ) ); }
 function sanitize_textarea_field( $s ) { return trim( strip_tags( (string) $s ) ); }
@@ -96,6 +141,9 @@ function wp_insert_post( $args, $wp_error = false ) {
 function update_post_meta( $id, $key, $value ) { $GLOBALS['T']['meta'][ $id ][ $key ] = $value; }
 function get_post_meta( $id, $key, $single = false ) { return isset( $GLOBALS['T']['meta'][ $id ][ $key ] ) ? $GLOBALS['T']['meta'][ $id ][ $key ] : ''; }
 function get_posts( $q ) {
+    if ( ! in_array( 'trash', (array) $q['post_status'], true ) || ! in_array( 'any', (array) $q['post_status'], true ) ) {
+        throw new Exception( 'purge must look at every status, the bin included' );
+    }
     $before = $q['date_query'][0]['before'];
     if ( 'post_date_gmt' !== $q['date_query'][0]['column'] || true !== $q['date_query'][0]['inclusive'] ) {
         throw new Exception( 'purge must compare post_date_gmt inclusively' );
@@ -121,7 +169,7 @@ function wp_delete_post( $id, $force = false ) {
 function get_post_field( $field, $post ) { return $GLOBALS['T']['posts'][ is_object( $post ) ? $post->ID : $post ][ $field ]; }
 function get_post( $id ) { return (object) $GLOBALS['T']['posts'][ $id ]; }
 function wp_mail( $to, $subject, $body, $headers ) { $GLOBALS['T']['mail'][] = compact( 'to', 'subject', 'body', 'headers' ); return true; }
-function admin_url( $path ) { return 'https://example.test/wp-admin/' . $path; }
+function admin_url( $path = '' ) { return 'https://example.test/wp-admin/' . $path; }
 function home_url( $path = '' ) { return 'https://example.test' . $path; }
 function wp_parse_url( $url, $component ) { return parse_url( $url, $component ); }
 function wp_next_scheduled( $hook ) { return isset( $GLOBALS['T']['events'][ $hook ] ) ? $GLOBALS['T']['events'][ $hook ]['ts'] : false; }
@@ -225,16 +273,123 @@ function run_theme_cases( $slug, $P ) {
 
     $cases = array();
 
-    $cases['keeps answers for 14 days, in a private admin-only type'] = function () use ( $P, $C ) {
+    $cases['keeps answers for 14 days, in a private type only its own capability opens'] = function () use ( $P, $C ) {
         t_assert( 14 === constant( $C . '_NPREG_KEEP_DAYS' ), 'keep days must be 14' );
         do_action( 'init' );
         $type = $GLOBALS['T']['post_types'][ constant( $C . '_NPREG_POST_TYPE' ) ];
         t_assert( false === $type['public'] && false === $type['publicly_queryable'], 'type must not be public' );
         t_assert( false === $type['show_in_rest'], 'type must stay out of the REST API' );
         t_assert( 'do_not_allow' === $type['capabilities']['create_posts'], 'nobody may create one by hand' );
+        t_assert( $P . '_nhs_registrations' === constant( $C . '_NPREG_CAP' ), 'one capability for registrations' );
         foreach ( $type['capabilities'] as $cap => $needs ) {
-            t_assert( in_array( $needs, array( 'manage_options', 'do_not_allow' ), true ), "capability $cap is not admin-only" );
+            t_assert( in_array( $needs, array( constant( $C . '_NPREG_CAP' ), 'do_not_allow' ), true ), "capability $cap is not the registrations capability" );
         }
+    };
+
+    $cases['administrators and the branch login open registrations, nobody else'] = function () use ( $P, $C ) {
+        do_action( 'init' );
+        do_action( 'init' );
+        $role = get_role( constant( $C . '_NPREG_ROLE' ) );
+        t_assert( null !== $role && 1 === $GLOBALS['T']['add_role_n'], 'branch role is added once' );
+        t_assert( array( 'read' => true, constant( $C . '_NPREG_CAP' ) => true ) === $role->capabilities, 'branch role can sign in and open registrations, nothing more' );
+        t_assert( 'Branch: NHS registrations only' === $role->name, 'branch role name' );
+
+        $who = array(
+            'administrator'  => array( array( 'read' => true, 'manage_options' => true, 'edit_posts' => true ), true ),
+            'branch login'   => array( $role->capabilities, true ),
+            'editor'         => array( array( 'read' => true, 'edit_posts' => true, 'edit_others_posts' => true ), false ),
+            'subscriber'     => array( array( 'read' => true ), false ),
+            'signed out'     => array( null, false ),
+        );
+        foreach ( $who as $label => list( $caps, $allowed ) ) {
+            $GLOBALS['T']['user_caps'] = $caps;
+            foreach ( array( 'edit_post', 'read_post', 'delete_post' ) as $meta ) {
+                t_assert( $allowed === current_user_can( $meta, 101 ), "$label: $meta should be " . ( $allowed ? 'allowed' : 'refused' ) );
+            }
+        }
+        t_assert( false === current_user_can( 'manage_options' ), 'the branch role is never an administrator' );
+    };
+
+    $cases['the branch login lands on NHS registrations, administrators keep the dashboard'] = function () use ( $P, $C ) {
+        do_action( 'init' );
+        $GLOBALS['pagenow'] = 'index.php';
+        $GLOBALS['T']['user_caps'] = get_role( constant( $C . '_NPREG_ROLE' ) )->capabilities;
+        t_assert( t_call( 'npreg_is_branch_user' ), 'branch login is recognised' );
+        $sent = '';
+        try {
+            do_action( 'admin_init' );
+        } catch ( T_Redirect $r ) {
+            $sent = $r->getMessage();
+        }
+        t_assert( 'https://example.test/wp-admin/edit.php?post_type=' . constant( $C . '_NPREG_POST_TYPE' ) === $sent, 'branch login is sent to NHS registrations' );
+
+        $list   = 'https://example.test/wp-admin/edit.php?post_type=' . constant( $C . '_NPREG_POST_TYPE' );
+        $branch = new WP_User( get_role( constant( $C . '_NPREG_ROLE' ) )->capabilities );
+        $admin  = new WP_User( array( 'read' => true, 'manage_options' => true, 'edit_posts' => true ) );
+        $record = 'https://example.test/wp-admin/post.php?post=1064&action=edit';
+        t_assert( $list === apply_filters( 'login_redirect', 'https://example.test/wp-admin/', '', $branch ), 'branch login goes to the list after signing in' );
+        t_assert( $list === apply_filters( 'login_redirect', 'https://example.test/wp-admin/', 'https://example.test/wp-admin/', $branch ), 'also when the sign-in page asked for the dashboard' );
+        t_assert( $record === apply_filters( 'login_redirect', $record, $record, $branch ), 'a link to one registration is kept' );
+        t_assert( 'https://example.test/wp-admin/' === apply_filters( 'login_redirect', 'https://example.test/wp-admin/', '', $admin ), 'administrators are not moved' );
+        t_assert( 'x' === apply_filters( 'login_redirect', 'x', '', null ), 'a failed sign-in is left alone' );
+
+        $GLOBALS['pagenow'] = 'admin-ajax.php';
+        do_action( 'admin_init' );
+
+        $GLOBALS['pagenow']        = 'index.php';
+        $GLOBALS['T']['user_caps'] = array( 'read' => true, 'manage_options' => true, 'edit_posts' => true );
+        t_assert( ! t_call( 'npreg_is_branch_user' ), 'an administrator is not the branch login' );
+        do_action( 'admin_init' );
+        $GLOBALS['T']['user_caps'] = array( 'read' => true );
+        do_action( 'admin_init' );
+    };
+
+    $cases['the menu keeps a second page, so the branch login can reach the list'] = function () use ( $P, $C ) {
+        do_action( 'admin_menu' );
+        t_assert( 1 === count( $GLOBALS['T']['submenus'] ), 'one help page added' );
+        $sub = $GLOBALS['T']['submenus'][0];
+        t_assert( 'edit.php?post_type=' . constant( $C . '_NPREG_POST_TYPE' ) === $sub['parent'] && constant( $C . '_NPREG_CAP' ) === $sub['cap'], 'help page sits under NHS registrations with the same capability' );
+        ob_start();
+        call_user_func( $sub['cb'] );
+        $html = ob_get_clean();
+        t_assert( false !== strpos( $html, 'Delete this registration now' ) && false !== strpos( $html, '14 days' ), 'help page explains delete and the 14 days' );
+    };
+
+    $cases['deleting removes a registration for good, never to the bin'] = function () use ( $P, $C ) {
+        do_action( 'init' );
+        $values = t_call( 'npreg_validate', t_good_post() )['values'];
+        $id     = t_call( 'npreg_store', $values );
+        $reg    = get_post( $id );
+        $reg->ID = $id;
+        t_assert( true === t_call( 'npreg_never_bin', null, $reg ), 'a bin request is answered by deleting' );
+        t_assert( ! isset( $GLOBALS['T']['posts'][ $id ] ) && ! isset( $GLOBALS['T']['meta'][ $id ] ), 'the registration and its answers are gone' );
+        $page = (object) array( 'ID' => 5, 'post_type' => 'page' );
+        t_assert( null === t_call( 'npreg_never_bin', null, $page ), 'other content still uses the bin as normal' );
+
+        $id  = t_call( 'npreg_store', $values );
+        $reg = get_post( $id );
+        $reg->ID = $id;
+        $GLOBALS['T']['user_caps'] = get_role( constant( $C . '_NPREG_ROLE' ) )->capabilities;
+        $actions = t_call( 'npreg_row_actions', array( 'edit' => 'Edit', 'inline hide-if-no-js' => 'Quick Edit', 'trash' => 'Trash' ), $reg );
+        t_assert( ! isset( $actions['trash'] ) && ! isset( $actions['inline hide-if-no-js'] ), 'no bin or Quick Edit link' );
+        t_assert( isset( $actions['edit'] ) && false !== strpos( $actions['delete'], 'post=' . $id . '&amp;action=delete' ) && false !== strpos( $actions['delete'], 'confirm(' ), 'a confirmed Delete now link that deletes for good' );
+        $page_actions = t_call( 'npreg_row_actions', array( 'trash' => 'Trash' ), $page );
+        t_assert( array( 'trash' => 'Trash' ) === $page_actions, 'other content keeps its links' );
+        $GLOBALS['T']['user_caps'] = array( 'read' => true );
+        $actions = t_call( 'npreg_row_actions', array( 'edit' => 'Edit', 'trash' => 'Trash' ), $reg );
+        t_assert( ! isset( $actions['delete'] ), 'no delete link for someone who cannot delete' );
+
+        $bulk = apply_filters( 'bulk_actions-edit-' . constant( $C . '_NPREG_POST_TYPE' ), array( 'edit' => 'Edit', 'trash' => 'Move to Trash' ) );
+        t_assert( array( 'delete' => 'Delete now' ) === $bulk, 'bulk action deletes for good, no bulk edit' );
+
+        do_action( 'add_meta_boxes' );
+        t_assert( in_array( array( 'submitdiv', constant( $C . '_NPREG_POST_TYPE' ), 'side' ), $GLOBALS['T']['boxes_out'], true ), 'no Publish box, so no Move to Trash on the record' );
+        $GLOBALS['T']['user_caps'] = get_role( constant( $C . '_NPREG_ROLE' ) )->capabilities;
+        ob_start();
+        t_call( 'npreg_meta_box_html', $reg );
+        $html = ob_get_clean();
+        t_assert( false !== strpos( $html, 'Delete this registration now' ) && false !== strpos( $html, 'action=delete' ), 'the record has a delete button' );
+        t_assert( false !== strpos( $html, '1970-02-03' ), 'the record shows the answers' );
     };
 
     $cases['medication is not asked or stored, NHS number optional'] = function () use ( $P ) {
