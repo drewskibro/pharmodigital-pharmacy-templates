@@ -10,6 +10,7 @@
  *   branch's own login with the "Branch: NHS registrations only" role, which can read and
  *   delete registrations and nothing else on the site. Both work through one capability,
  *   DP_NPREG_CAP.
+ * - The branch login lands on NHS registrations after signing in.
  * - Deleting a registration removes it for good at once; it never sits in the bin.
  * - The email to the pharmacy inbox says only that a new form is waiting. None of the
  *   answers are in it, because email is not a safe place for a date of birth, an NHS
@@ -253,6 +254,22 @@ function dp_npreg_branch_landing() {
     }
 }
 add_action( 'admin_init', 'dp_npreg_branch_landing' );
+
+/**
+ * After signing in, the branch login goes to NHS registrations. Without this, WordPress
+ * sends a login that cannot edit posts to its Profile page. A link to a particular
+ * registration (as in the alert email) is kept as it is.
+ */
+function dp_npreg_login_redirect( $redirect_to, $requested, $user ) {
+    if ( ! ( $user instanceof WP_User ) || ! $user->has_cap( DP_NPREG_CAP ) || $user->has_cap( 'edit_posts' ) ) {
+        return $redirect_to;
+    }
+    if ( '' === (string) $requested || in_array( $redirect_to, array( 'wp-admin/', admin_url(), admin_url( 'profile.php' ) ), true ) ) {
+        return admin_url( 'edit.php?post_type=' . DP_NPREG_POST_TYPE );
+    }
+    return $redirect_to;
+}
+add_filter( 'login_redirect', 'dp_npreg_login_redirect', 10, 3 );
 
 /**
  * A short help page under NHS registrations. It also keeps the list reachable for the

@@ -116,6 +116,11 @@ function get_delete_post_link( $id, $deprecated = '', $force = false ) {
 }
 function add_submenu_page( $parent, $title, $menu, $cap, $slug, $cb ) { $GLOBALS['T']['submenus'][] = compact( 'parent', 'title', 'menu', 'cap', 'slug', 'cb' ); }
 function remove_meta_box( $id, $screen, $context ) { $GLOBALS['T']['boxes_out'][] = array( $id, $screen, $context ); }
+class WP_User {
+    public $caps;
+    public function __construct( $caps ) { $this->caps = $caps; }
+    public function has_cap( $cap ) { return ! empty( $this->caps[ $cap ] ) || ( ! empty( $this->caps['manage_options'] ) && $GLOBALS['T_PREFIX'] . '_nhs_registrations' === $cap ); }
+}
 class T_Redirect extends Exception {}
 function wp_safe_redirect( $url ) { throw new T_Redirect( $url ); }
 function wp_unslash( $value ) { return is_array( $value ) ? array_map( 'wp_unslash', $value ) : stripslashes( (string) $value ); }
@@ -164,7 +169,7 @@ function wp_delete_post( $id, $force = false ) {
 function get_post_field( $field, $post ) { return $GLOBALS['T']['posts'][ is_object( $post ) ? $post->ID : $post ][ $field ]; }
 function get_post( $id ) { return (object) $GLOBALS['T']['posts'][ $id ]; }
 function wp_mail( $to, $subject, $body, $headers ) { $GLOBALS['T']['mail'][] = compact( 'to', 'subject', 'body', 'headers' ); return true; }
-function admin_url( $path ) { return 'https://example.test/wp-admin/' . $path; }
+function admin_url( $path = '' ) { return 'https://example.test/wp-admin/' . $path; }
 function home_url( $path = '' ) { return 'https://example.test' . $path; }
 function wp_parse_url( $url, $component ) { return parse_url( $url, $component ); }
 function wp_next_scheduled( $hook ) { return isset( $GLOBALS['T']['events'][ $hook ] ) ? $GLOBALS['T']['events'][ $hook ]['ts'] : false; }
@@ -317,6 +322,16 @@ function run_theme_cases( $slug, $P ) {
             $sent = $r->getMessage();
         }
         t_assert( 'https://example.test/wp-admin/edit.php?post_type=' . constant( $C . '_NPREG_POST_TYPE' ) === $sent, 'branch login is sent to NHS registrations' );
+
+        $list   = 'https://example.test/wp-admin/edit.php?post_type=' . constant( $C . '_NPREG_POST_TYPE' );
+        $branch = new WP_User( get_role( constant( $C . '_NPREG_ROLE' ) )->capabilities );
+        $admin  = new WP_User( array( 'read' => true, 'manage_options' => true, 'edit_posts' => true ) );
+        $record = 'https://example.test/wp-admin/post.php?post=1064&action=edit';
+        t_assert( $list === apply_filters( 'login_redirect', 'https://example.test/wp-admin/', '', $branch ), 'branch login goes to the list after signing in' );
+        t_assert( $list === apply_filters( 'login_redirect', 'https://example.test/wp-admin/', 'https://example.test/wp-admin/', $branch ), 'also when the sign-in page asked for the dashboard' );
+        t_assert( $record === apply_filters( 'login_redirect', $record, $record, $branch ), 'a link to one registration is kept' );
+        t_assert( 'https://example.test/wp-admin/' === apply_filters( 'login_redirect', 'https://example.test/wp-admin/', '', $admin ), 'administrators are not moved' );
+        t_assert( 'x' === apply_filters( 'login_redirect', 'x', '', null ), 'a failed sign-in is left alone' );
 
         $GLOBALS['pagenow'] = 'admin-ajax.php';
         do_action( 'admin_init' );
