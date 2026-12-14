@@ -40,7 +40,7 @@ $vaccine_name = bp_field('vaccine_name', 'Malaria Prevention');
         </h1>
 
         <p class="malaria-hero-description">
-          <?php echo esc_html(bp_field('vaccine_hero_description', "Heading somewhere with a malaria risk? A short pharmacist consultation and, if antimalarial tablets are right for you, your tablets at your appointment. No GP referral needed.")); ?>
+          <?php echo esc_html(bp_field('vaccine_hero_description', "Heading somewhere with a malaria risk? A short pharmacist consultation and, if antimalarial tablets are right for you, your tablets the same day, at your appointment. No GP referral needed.")); ?>
         </p>
 
         <div class="malaria-hero-actions">
@@ -82,7 +82,7 @@ $vaccine_name = bp_field('vaccine_name', 'Malaria Prevention');
             <ul class="malaria-trust-card-list">
               <li><i class="fas fa-check"></i> <span>Pharmacist review of your itinerary</span></li>
               <li><i class="fas fa-check"></i> <span>Right tablets matched to you</span></li>
-              <li><i class="fas fa-check"></i> <span>Tablets at your appointment, if suitable</span></li>
+              <li><i class="fas fa-check"></i> <span>Same-day tablets at your appointment, if suitable</span></li>
             </ul>
             <div class="malaria-trust-card-footer">
               <i class="fas fa-shield-halved"></i>
@@ -315,7 +315,7 @@ $vaccine_name = bp_field('vaccine_name', 'Malaria Prevention');
         <ul class="malaria-pricing-includes">
           <li><i class="fas fa-check"></i> 15-minute consultation with our pharmacist</li>
           <li><i class="fas fa-check"></i> Destination and medical history review</li>
-          <li><i class="fas fa-check"></i> Tablets at your appointment, if suitable</li>
+          <li><i class="fas fa-check"></i> Same-day tablets at your appointment, if suitable</li>
           <li><i class="fas fa-check"></i> Tablets dispensed on-site</li>
         </ul>
         <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="cta-button primary-cta">Book Now</a>
@@ -348,7 +348,7 @@ $vaccine_name = bp_field('vaccine_name', 'Malaria Prevention');
       <?php endwhile; else : ?>
         <div class="malaria-detail-card"><div class="icon"><i class="fas fa-comments"></i></div><h3>We Talk It Through</h3><p>Destination, trip length, accommodation, medical history — the full picture.</p></div>
         <div class="malaria-detail-card"><div class="icon"><i class="fas fa-pills"></i></div><h3>A Tailored Recommendation</h3><p>Your pharmacist suggests the tablet that fits your trip and your health.</p></div>
-        <div class="malaria-detail-card"><div class="icon"><i class="fas fa-file-prescription"></i></div><h3>Tablets at Your Appointment, If Suitable</h3><p>No need to wait for a GP appointment. The pharmacist checks whether malaria prevention tablets are right for your trip, explains the options and the price, and supplies them only if they are suitable for you.</p></div>
+        <div class="malaria-detail-card"><div class="icon"><i class="fas fa-file-prescription"></i></div><h3>Same-Day Tablets at Your Appointment, If Suitable</h3><p>No need to wait for a GP appointment. The pharmacist checks whether malaria prevention tablets are right for your trip, explains the options and the price, and supplies them only if they are suitable for you.</p></div>
         <div class="malaria-detail-card"><div class="icon"><i class="fas fa-notes-medical"></i></div><h3>What to Expect From Your Tablets</h3><p>We'll flag anything worth knowing, like sun sensitivity with certain options.</p></div>
         <div class="malaria-detail-card"><div class="icon"><i class="fas fa-shield-halved"></i></div><h3>The Full ABCD Approach</h3><p>Awareness, bite prevention, tablets and diagnosis — we cover all four.</p></div>
         <div class="malaria-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private, No Referral</h3><p>Antimalarials sit outside the NHS for travel, so book with us directly.</p></div>
