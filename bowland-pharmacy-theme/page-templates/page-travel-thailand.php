@@ -78,7 +78,7 @@ get_header();
     <div class="thailand-vaccines-header">
       <h2 class="thailand-vaccines-title"><?php echo esc_html( bp_field( 'td_vaccines_title', 'Protect yourself in Thailand' ) ); ?></h2>
       <div class="thailand-vaccines-divider"></div>
-      <p class="thailand-vaccines-description"><?php echo esc_html( bp_field( 'td_vaccines_description', 'These vaccinations are recommended for most travellers to Thailand' ) ); ?></p>
+      <p class="thailand-vaccines-description"><?php echo esc_html( bp_field( 'td_vaccines_description', 'Which vaccinations you may need depends on your vaccination record, where you will stay and what you plan to do.' ) ); ?></p>
     </div>
 
     <div class="thailand-vaccines-grid">
@@ -99,12 +99,12 @@ get_header();
       <?php endwhile; else : ?>
         <?php
         $vaccines = array(
-          array( 'icon' => 'fas fa-virus', 'name' => 'Hepatitis A', 'badge_color' => 'purple', 'badge' => 'Recommended', 'short' => 'Protection against contaminated food/water', 'desc' => 'Hepatitis A is spread through contaminated food and water. This vaccine is recommended for all travellers to Thailand.' ),
+          array( 'icon' => 'fas fa-virus', 'name' => 'Hepatitis A', 'badge_color' => 'purple', 'badge' => 'Recommended', 'short' => 'Protection against contaminated food/water', 'desc' => 'Hepatitis A is spread through contaminated food and water. Recommended for all travellers not vaccinated before.' ),
           array( 'icon' => 'fas fa-bacteria', 'name' => 'Typhoid', 'badge_color' => 'gray', 'badge' => 'Consider', 'short' => '', 'desc' => 'Could be considered for people visiting friends and relatives, and for frequent or long-stay travellers to places where food hygiene and sanitation may be poor.' ),
           array( 'icon' => 'fas fa-notes-medical', 'name' => 'Hepatitis B', 'badge_color' => 'gray', 'badge' => 'Consider', 'short' => 'For longer stays or medical procedures', 'desc' => 'Recommended for long-term travellers, those who may need medical treatment, or anyone engaging in activities with blood contact risk.' ),
           array( 'icon' => 'fas fa-mosquito', 'name' => 'Japanese Encephalitis', 'badge_color' => 'gray', 'badge' => 'Rural Areas', 'short' => 'For rural travel and extended stays', 'desc' => 'Recommended if you\'re spending time in rural areas, especially during monsoon season, or staying for more than a month.' ),
           array( 'icon' => 'fas fa-dog', 'name' => 'Rabies', 'badge_color' => 'gray', 'badge' => 'Consider', 'short' => 'For animal contact risk', 'desc' => 'Consider if you\'ll be in rural areas, working with animals, or travelling for extended periods where medical care may be limited.' ),
-          array( 'icon' => 'fas fa-syringe', 'name' => 'Tetanus/Diphtheria/Polio', 'badge_color' => 'purple', 'badge' => 'Essential', 'short' => 'Routine vaccination check', 'desc' => 'Ensure your routine UK vaccinations are up to date. A booster may be needed if it\'s been more than 10 years since your last dose.' ),
+          array( 'icon' => 'fas fa-syringe', 'name' => 'Tetanus/Diphtheria/Polio', 'badge_color' => 'purple', 'badge' => 'Recommended for most travellers', 'short' => 'Routine vaccination check', 'desc' => 'Ensure your routine UK vaccinations are up to date. A booster may be needed if it\'s been more than 10 years since your last dose.' ),
         );
         foreach ( $vaccines as $vax ) :
         ?>
@@ -220,7 +220,7 @@ get_header();
         <span class="section-badge-text"><?php echo esc_html( bp_field( 'td_health_badge', 'HEALTH ADVICE' ) ); ?></span>
       </div>
       <h2 class="thailand-health-title"><?php echo esc_html( bp_field( 'td_health_title', 'Stay healthy in Thailand' ) ); ?></h2>
-      <p class="thailand-health-subtitle"><?php echo esc_html( bp_field( 'td_health_subtitle', 'Essential tips for a safe tropical adventure' ) ); ?></p>
+      <p class="thailand-health-subtitle"><?php echo esc_html( bp_field( 'td_health_subtitle', 'Tips for a safe tropical adventure' ) ); ?></p>
     </div>
 
     <div class="thailand-health-grid">
@@ -278,7 +278,7 @@ get_header();
     <div class="thailand-cta-content">
       <h2 class="thailand-cta-title"><?php echo esc_html( bp_field( 'td_cta_title', 'Ready for your Thailand adventure?' ) ); ?></h2>
       <p class="thailand-cta-description">
-        <?php echo esc_html( bp_field( 'td_cta_description', 'Book your Thailand travel health consultation at our ' . bp_option( 'pharmacy_town', 'Wythenshawe' ) . ' clinic. Get expert advice and all recommended vaccinations in one visit.' ) ); ?>
+        <?php echo esc_html( bp_field( 'td_cta_description', 'Book your Thailand travel health consultation at our ' . bp_option( 'pharmacy_town', 'Wythenshawe' ) . ' clinic. A pharmacist can review your itinerary and discuss the timing of any vaccinations that may be suitable.' ) ); ?>
       </p>
       <div class="thailand-cta-actions">
         <a href="<?php echo esc_url( bp_field( 'td_cta_primary_url', bp_booking_url() ) ); ?>" class="cta-button primary-cta thailand-cta-button-white">
@@ -301,7 +301,7 @@ get_header();
         </div>
         <div class="thailand-cta-check">
           <i class="fas fa-shield-virus"></i>
-          <span><?php echo esc_html( bp_field( 'td_cta_check_3', 'All Vaccines Available' ) ); ?></span>
+          <span><?php echo esc_html( bp_field( 'td_cta_check_3', 'Bring your vaccination record if you have it' ) ); ?></span>
         </div>
       </div>
     </div>

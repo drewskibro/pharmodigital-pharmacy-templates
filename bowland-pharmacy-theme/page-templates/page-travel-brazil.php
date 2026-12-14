@@ -86,7 +86,7 @@ get_header();
     <div class="brazil-vaccines-header">
       <h2 class="brazil-vaccines-title"><?php echo esc_html( bp_field( 'td_vaccines_title', 'Protect yourself in Brazil' ) ); ?></h2>
       <div class="brazil-vaccines-divider"></div>
-      <p class="brazil-vaccines-description"><?php echo esc_html( bp_field( 'td_vaccines_description', 'These vaccinations are recommended for most travellers to Brazil' ) ); ?></p>
+      <p class="brazil-vaccines-description"><?php echo esc_html( bp_field( 'td_vaccines_description', 'Which vaccinations you may need depends on your vaccination record, where you will stay and what you plan to do.' ) ); ?></p>
     </div>
 
     <div class="brazil-vaccines-grid">
@@ -107,11 +107,11 @@ get_header();
       <?php endwhile; else : ?>
         <?php
         $vaccines = array(
-          array( 'icon' => 'fas fa-shield-virus', 'name' => 'Yellow Fever', 'badge_color' => 'blue', 'badge' => 'Essential', 'short' => 'Mosquito-borne virus', 'desc' => 'Recommended for travel to many parts of Brazil. We are a designated Yellow Fever Vaccination Centre.' ),
-          array( 'icon' => 'fas fa-virus', 'name' => 'Hepatitis A', 'badge_color' => 'blue', 'badge' => 'Essential', 'short' => 'Food & water safety', 'desc' => 'Recommended for all travellers to Brazil.' ),
-          array( 'icon' => 'fas fa-bacteria', 'name' => 'Typhoid', 'badge_color' => 'blue', 'badge' => 'Essential', 'short' => 'Food & water safety', 'desc' => 'Recommended especially for travel outside major cities.' ),
-          array( 'icon' => 'fas fa-syringe', 'name' => 'Tetanus', 'badge_color' => 'blue', 'badge' => 'Essential', 'short' => 'Routine booster', 'desc' => 'Ensure your routine UK schedule is up to date.' ),
-          array( 'icon' => 'fas fa-dog', 'name' => 'Rabies', 'badge_color' => 'gray', 'badge' => 'Recommended', 'short' => 'Animal contact risk', 'desc' => 'Consider for adventure travel or remote areas.' ),
+          array( 'icon' => 'fas fa-shield-virus', 'name' => 'Yellow Fever', 'badge_color' => 'blue', 'badge' => 'Some travellers', 'short' => 'Mosquito-borne virus', 'desc' => 'Recommended for travel to many parts of Brazil. We are a designated Yellow Fever Vaccination Centre.' ),
+          array( 'icon' => 'fas fa-virus', 'name' => 'Hepatitis A', 'badge_color' => 'blue', 'badge' => 'Recommended for most travellers', 'short' => 'Food & water safety', 'desc' => 'Recommended for all travellers not vaccinated before.' ),
+          array( 'icon' => 'fas fa-bacteria', 'name' => 'Typhoid', 'badge_color' => 'blue', 'badge' => 'Recommended for most travellers', 'short' => 'Food & water safety', 'desc' => 'Recommended especially for travel outside major cities.' ),
+          array( 'icon' => 'fas fa-syringe', 'name' => 'Tetanus', 'badge_color' => 'blue', 'badge' => 'Recommended for most travellers', 'short' => 'Routine booster', 'desc' => 'Ensure your routine UK schedule is up to date.' ),
+          array( 'icon' => 'fas fa-dog', 'name' => 'Rabies', 'badge_color' => 'gray', 'badge' => 'Some travellers', 'short' => 'Animal contact risk', 'desc' => 'Consider for adventure travel or remote areas.' ),
           array( 'icon' => 'fas fa-notes-medical', 'name' => 'Hepatitis B', 'badge_color' => 'gray', 'badge' => 'Consider', 'short' => 'Blood/fluid contact', 'desc' => 'Consider for longer stays or medical tourism.' ),
         );
         foreach ( $vaccines as $vax ) :
@@ -273,7 +273,7 @@ get_header();
       <h2 class="brazil-cta-title"><?php echo esc_html( bp_field( 'td_cta_title', 'Ready for your trip to Brazil?' ) ); ?></h2>
       <p class="brazil-cta-description">
         <?php
-        $braz_cta_default = 'Book your Brazil travel health consultation at our ' . bp_option( 'pharmacy_town', 'Wythenshawe' ) . ' clinic. Get expert advice and all recommended vaccinations in one visit.';
+        $braz_cta_default = 'Book your Brazil travel health consultation at our ' . bp_option( 'pharmacy_town', 'Wythenshawe' ) . ' clinic. A pharmacist can review your itinerary and discuss the timing of any vaccinations that may be suitable.';
         echo esc_html( bp_field( 'td_cta_description', $braz_cta_default ) );
         ?>
       </p>
@@ -298,7 +298,7 @@ get_header();
         </div>
         <div class="brazil-cta-check">
           <i class="fas fa-shield-virus"></i>
-          <span><?php echo esc_html( bp_field( 'td_cta_check_3', 'All Vaccines Available' ) ); ?></span>
+          <span><?php echo esc_html( bp_field( 'td_cta_check_3', 'Bring your vaccination record if you have it' ) ); ?></span>
         </div>
       </div>
     </div>

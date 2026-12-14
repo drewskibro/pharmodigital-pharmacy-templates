@@ -214,7 +214,7 @@ get_header();
         <span class="section-badge-text"><?php echo esc_html( bp_field( 'in_health_badge', 'HEALTH ADVICE' ) ); ?></span>
       </div>
       <h2 class="india-health-title"><?php echo esc_html( bp_field( 'in_health_title', 'Stay healthy in India' ) ); ?></h2>
-      <p class="india-health-subtitle"><?php echo esc_html( bp_field( 'in_health_subtitle', 'Essential tips for a safe journey' ) ); ?></p>
+      <p class="india-health-subtitle"><?php echo esc_html( bp_field( 'in_health_subtitle', 'Tips for a safe journey' ) ); ?></p>
     </div>
 
     <div class="india-health-grid">

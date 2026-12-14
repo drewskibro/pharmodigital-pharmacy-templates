@@ -568,7 +568,7 @@ $pharmacy_town     = dp_option( 'pharmacy_town', 'Denton' );
         </div>
         <div class="travel-cta-badge">
           <i class="fas fa-calendar-check"></i>
-          <span><?php echo esc_html( dp_field( 'th_cta_badge_3', 'Book online' ) ); ?></span>
+          <span><?php echo esc_html( dp_field( 'th_cta_badge_3', 'Same Day Service' ) ); ?></span>
         </div>
       </div>
       <h2 class="travel-cta-title"><?php echo esc_html( dp_field( 'th_cta_title', 'Ready to protect your travels?' ) ); ?></h2>
