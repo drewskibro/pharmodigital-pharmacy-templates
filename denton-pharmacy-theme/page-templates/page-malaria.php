@@ -40,7 +40,7 @@ $vaccine_name = dp_field('vaccine_name', 'Malaria Prevention');
         </h1>
 
         <p class="malaria-hero-description">
-          <?php echo esc_html(dp_field('vaccine_hero_description', "Get expert advice and, if you need them, antimalarial tablets before travelling with our malaria prevention service in Denton, Manchester. A short pharmacist consultation and, if antimalarial tablets are right for you, your tablets at your appointment. No GP referral needed.")); ?>
+          <?php echo esc_html(dp_field('vaccine_hero_description', "Get expert advice and, if you need them, antimalarial tablets before travelling with our malaria prevention service in Denton, Manchester. A short pharmacist consultation and, if antimalarial tablets are right for you, your tablets the same day, at your appointment. No GP referral needed.")); ?>
         </p>
 
         <div class="malaria-hero-actions">
@@ -82,7 +82,7 @@ $vaccine_name = dp_field('vaccine_name', 'Malaria Prevention');
             <ul class="malaria-trust-card-list">
               <li><i class="fas fa-check"></i> <span>Pharmacist review of your itinerary</span></li>
               <li><i class="fas fa-check"></i> <span>Right tablets matched to you</span></li>
-              <li><i class="fas fa-check"></i> <span>Tablets at your appointment, if suitable</span></li>
+              <li><i class="fas fa-check"></i> <span>Same-day tablets at your appointment, if suitable</span></li>
             </ul>
             <div class="malaria-trust-card-footer">
               <i class="fas fa-shield-halved"></i>
@@ -315,7 +315,7 @@ $vaccine_name = dp_field('vaccine_name', 'Malaria Prevention');
         <ul class="malaria-pricing-includes">
           <li><i class="fas fa-check"></i> 15-minute pharmacist consultation</li>
           <li><i class="fas fa-check"></i> Destination &amp; medical history review</li>
-          <li><i class="fas fa-check"></i> Tablets at your appointment, if suitable</li>
+          <li><i class="fas fa-check"></i> Same-day tablets at your appointment, if suitable</li>
           <li><i class="fas fa-check"></i> Tablets dispensed on-site</li>
         </ul>
         <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="cta-button primary-cta">Book Now</a>
@@ -348,7 +348,7 @@ $vaccine_name = dp_field('vaccine_name', 'Malaria Prevention');
       <?php endwhile; else : ?>
         <div class="malaria-detail-card"><div class="icon"><i class="fas fa-comments"></i></div><h3>Consultation</h3><p>We discuss your destination, trip length, accommodation and medical history.</p></div>
         <div class="malaria-detail-card"><div class="icon"><i class="fas fa-pills"></i></div><h3>Tablet Recommendation</h3><p>Your pharmacist recommends the option that best suits your trip and health.</p></div>
-        <div class="malaria-detail-card"><div class="icon"><i class="fas fa-file-prescription"></i></div><h3>Tablets at Your Appointment, If Suitable</h3><p>No need to wait for a GP appointment. The pharmacist checks whether malaria prevention tablets are right for your trip, explains the options and the price, and supplies them only if they are suitable for you.</p></div>
+        <div class="malaria-detail-card"><div class="icon"><i class="fas fa-file-prescription"></i></div><h3>Same-Day Tablets at Your Appointment, If Suitable</h3><p>No need to wait for a GP appointment. The pharmacist checks whether malaria prevention tablets are right for your trip, explains the options and the price, and supplies them only if they are suitable for you.</p></div>
         <div class="malaria-detail-card"><div class="icon"><i class="fas fa-notes-medical"></i></div><h3>Side Effect Advice</h3><p>We'll explain what to expect from your specific tablets, including any precautions like sun sensitivity.</p></div>
         <div class="malaria-detail-card"><div class="icon"><i class="fas fa-shield-halved"></i></div><h3>Bite Prevention Advice</h3><p>We'll also cover the ABCD approach — awareness, bite prevention, tablets and diagnosis.</p></div>
         <div class="malaria-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private Service</h3><p>Antimalarials aren't usually available on the NHS for travel, so we offer this privately with no referral needed.</p></div>
