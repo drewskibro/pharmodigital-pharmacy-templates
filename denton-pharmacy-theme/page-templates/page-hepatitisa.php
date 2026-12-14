@@ -39,7 +39,7 @@ $vaccine_name = dp_field('vaccine_name', 'Hepatitis A');
         </h1>
 
         <p class="hepatitisa-hero-description">
-          <?php echo esc_html(dp_field('vaccine_hero_description', "Protect your liver health before travelling with our hepatitis A vaccination service in Denton, Manchester. A two-dose course giving up to 25 years of protection, for both adults and children.")); ?>
+          <?php echo esc_html(dp_field('vaccine_hero_description', "Protect your liver health before travelling with our hepatitis A vaccination service in Denton, Manchester. A two-dose course giving up to 25 years of protection, for both adults and children aged 1 and over.")); ?>
         </p>
 
         <p class="hepatitisa-hero-description">Flying soon? Call <a href="tel:01613362548">0161 336 2548</a> to discuss the earliest suitable appointment.</p>
@@ -80,7 +80,7 @@ $vaccine_name = dp_field('vaccine_name', 'Hepatitis A');
             <ul class="hepatitisa-trust-card-list">
               <li><i class="fas fa-check"></i> <span>Adult &amp; child booking available</span></li>
               <li><i class="fas fa-check"></i> <span>Up to 25 years' protection</span></li>
-              <li><i class="fas fa-check"></i> <span>Book online</span></li>
+              <li><i class="fas fa-check"></i> <span>Same-day appointments</span></li>
             </ul>
             <div class="hepatitisa-trust-card-footer">
               <i class="fas fa-shield-halved"></i>
@@ -147,7 +147,7 @@ $vaccine_name = dp_field('vaccine_name', 'Hepatitis A');
             </li>
             <li class="hepatitisa-protect-feature">
               <div class="icon"><i class="fas fa-child-reaching"></i></div>
-              <div class="text"><strong>Adult &amp; Child Appointments</strong><p>We can book the age-appropriate vaccine for both adults and children — choose the calendar that suits you below.</p></div>
+              <div class="text"><strong>Adult &amp; Child Appointments</strong><p>We can book the age-appropriate vaccine for both adults and children aged 1 and over. Choose the calendar that suits you below.</p></div>
             </li>
           <?php endif; ?>
         </ul>
@@ -181,7 +181,7 @@ $vaccine_name = dp_field('vaccine_name', 'Hepatitis A');
         <div class="hepatitisa-stat-divider"></div>
         <div class="hepatitisa-stat-item"><div class="icon"><i class="fas fa-child-reaching"></i></div><div class="content"><span class="number">Adult &amp; Child</span><span class="label">Appointments</span></div></div>
         <div class="hepatitisa-stat-divider"></div>
-        <div class="hepatitisa-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Book online</span></div></div>
+        <div class="hepatitisa-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Same Day</span><span class="label">Appointments</span></div></div>
       <?php endif; ?>
     </div>
   </div>
@@ -244,7 +244,7 @@ $vaccine_name = dp_field('vaccine_name', 'Hepatitis A');
         <span class="section-badge-text"><?php echo esc_html(dp_field('vaccine_needs_badge', 'WHO IS IT FOR')); ?></span>
       </div>
       <h2 class="hepatitisa-needs-title"><?php echo esc_html(dp_field('vaccine_needs_title', 'Do you need this vaccine?')); ?></h2>
-      <p class="hepatitisa-needs-desc"><?php echo esc_html(dp_field('vaccine_needs_desc', 'Recommended for travellers to higher-risk regions, of any age')); ?></p>
+      <p class="hepatitisa-needs-desc"><?php echo esc_html(dp_field('vaccine_needs_desc', 'Recommended for travellers to higher-risk regions, aged 1 and over')); ?></p>
     </div>
 
     <div class="hepatitisa-needs-grid">
@@ -258,7 +258,7 @@ $vaccine_name = dp_field('vaccine_name', 'Hepatitis A');
           </div>
           <span class="nhs-card-badge">Recommended For</span>
           <h3 class="nhs-card-title">Families Travelling Together</h3>
-          <p class="nhs-card-desc">Suitable for both adults and children, making it easy to protect the whole family before a trip.</p>
+          <p class="nhs-card-desc">Suitable for both adults and children aged 1 and over, making it easy to protect the whole family before a trip. If you are pregnant, we cannot give this vaccine through our private service, so speak to your GP or midwife.</p>
           <ul class="nhs-card-list">
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Travel to South or Southeast Asia</span></li>
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Africa, Central or South America</span></li>
@@ -445,7 +445,7 @@ $acuity_url_child = dp_field( 'vaccine_acuity_url_child', 'https://app.acuitysch
         <?php if (have_rows('vaccine_cta_badges')) : while (have_rows('vaccine_cta_badges')) : the_row(); ?>
           <span class="badge"><?php echo esc_html(get_sub_field('text')); ?></span>
         <?php endwhile; else : ?>
-          <span class="badge">Book online</span>
+          <span class="badge">Same Day Appointments</span>
           <span class="badge">Adult &amp; Child</span>
           <span class="badge">No Referral Needed</span>
         <?php endif; ?>

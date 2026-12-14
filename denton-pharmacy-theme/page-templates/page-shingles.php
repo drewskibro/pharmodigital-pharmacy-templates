@@ -166,7 +166,7 @@ $vaccine_name = dp_field('vaccine_name', 'Shingles');
       <div class="shingles-stat-divider"></div>
       <div class="shingles-stat-item"><div class="icon"><i class="fas fa-user-clock"></i></div><div class="content"><span class="number">50+</span><span class="label">Most at Risk</span></div></div>
       <div class="shingles-stat-divider"></div>
-      <div class="shingles-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Book online</span></div></div>
+      <div class="shingles-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Same Day</span><span class="label">Appointments</span></div></div>
     </div>
   </div>
 </section>
@@ -267,7 +267,7 @@ $vaccine_name = dp_field('vaccine_name', 'Shingles');
 
     <div class="shingles-about-callout">
       <div class="badge">NHS Eligibility</div>
-      <p>The shingles vaccine is available free on the NHS for adults turning 65 or 70, adults aged 70–79 who have not yet been vaccinated, and all severely immunosuppressed adults aged 18 and over. Our private service is ideal for adults aged 50–64 who want protection sooner.</p>
+      <p>The shingles vaccine is available free on the NHS for adults turning 65 or 70, adults aged 70–79 who have not yet been vaccinated, and all severely immunosuppressed adults aged 18 and over. Our private service is ideal for adults aged 50–64 who want protection sooner, or anyone who prefers the convenience of a same-day appointment at our Denton clinic.</p>
     </div>
   </div>
 </section>
@@ -281,7 +281,7 @@ $vaccine_name = dp_field('vaccine_name', 'Shingles');
         <span class="section-badge-text"><?php echo esc_html(dp_field('vaccine_pricing_badge', 'TRANSPARENT PRICING')); ?></span>
       </div>
       <h2 class="shingles-pricing-title"><?php echo esc_html(dp_field('vaccine_pricing_title', 'Shingles Vaccination Pricing')); ?></h2>
-      <p class="shingles-pricing-desc"><?php echo esc_html(dp_field('vaccine_pricing_desc', 'Clear pricing per dose — no hidden extras')); ?></p>
+      <p class="shingles-pricing-desc"><?php echo esc_html(dp_field('vaccine_pricing_desc', 'Clear pricing per dose. We confirm the full price before we start.')); ?></p>
     </div>
 
     <div class="shingles-pricing-grid">
@@ -394,7 +394,7 @@ $acuity_url = dp_field( 'vaccine_acuity_url', 'https://app.acuityscheduling.com/
   <div class="section-container">
     <div class="shingles-cta-content">
       <div class="shingles-cta-badges">
-        <span class="badge">Book online</span>
+        <span class="badge">Same Day Appointments</span>
         <span class="badge">Recommended 50+</span>
         <span class="badge">No Referral Needed</span>
       </div>

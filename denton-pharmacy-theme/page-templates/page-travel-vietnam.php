@@ -65,7 +65,7 @@ get_header();
       <?php endwhile; else : ?>
         <div class="vietnam-stat-item">
           <div class="vietnam-stat-icon"><i class="fas fa-syringe"></i></div>
-          <div class="vietnam-stat-content"><p class="vietnam-stat-number">6-8</p><p class="vietnam-stat-label">Vaccines Recommended</p></div>
+          <div class="vietnam-stat-content"><p class="vietnam-stat-number">Itinerary</p><p class="vietnam-stat-label">Review Recommended</p></div>
         </div>
         <div class="vietnam-stat-item">
           <div class="vietnam-stat-icon"><i class="fas fa-calendar-alt"></i></div>
@@ -73,7 +73,7 @@ get_header();
         </div>
         <div class="vietnam-stat-item">
           <div class="vietnam-stat-icon"><i class="fas fa-shield-halved"></i></div>
-          <div class="vietnam-stat-content"><p class="vietnam-stat-number">Full</p><p class="vietnam-stat-label">Protection Available</p></div>
+          <div class="vietnam-stat-content"><p class="vietnam-stat-number">Individual</p><p class="vietnam-stat-label">Advice Available</p></div>
         </div>
       <?php endif; ?>
     </div>
@@ -86,7 +86,7 @@ get_header();
     <div class="vietnam-vaccines-header">
       <h2 class="vietnam-vaccines-title"><?php echo esc_html( dp_field( 'td_vaccines_title', 'Protect yourself in Vietnam' ) ); ?></h2>
       <div class="vietnam-vaccines-divider"></div>
-      <p class="vietnam-vaccines-description"><?php echo esc_html( dp_field( 'td_vaccines_description', 'These vaccinations are recommended for most travellers to Vietnam' ) ); ?></p>
+      <p class="vietnam-vaccines-description"><?php echo esc_html( dp_field( 'td_vaccines_description', 'Which vaccinations you may need depends on your vaccination record, where you will stay and what you plan to do.' ) ); ?></p>
     </div>
 
     <div class="vietnam-vaccines-grid">
@@ -107,11 +107,11 @@ get_header();
       <?php endwhile; else : ?>
         <?php
         $vaccines = array(
-          array( 'icon' => 'fas fa-virus', 'name' => 'Hepatitis A', 'badge_color' => 'blue', 'badge' => 'Essential', 'short' => 'Food & water safety', 'desc' => 'Recommended for all travellers to Vietnam.' ),
-          array( 'icon' => 'fas fa-bacteria', 'name' => 'Typhoid', 'badge_color' => 'blue', 'badge' => 'Essential', 'short' => 'Food & water safety', 'desc' => 'Especially important if trying local street food.' ),
-          array( 'icon' => 'fas fa-syringe', 'name' => 'Tetanus', 'badge_color' => 'blue', 'badge' => 'Essential', 'short' => 'Routine booster', 'desc' => 'Ensure your routine UK schedule is up to date.' ),
+          array( 'icon' => 'fas fa-virus', 'name' => 'Hepatitis A', 'badge_color' => 'blue', 'badge' => 'Recommended for most travellers', 'short' => 'Food & water safety', 'desc' => 'Recommended for all travellers not vaccinated before.' ),
+          array( 'icon' => 'fas fa-bacteria', 'name' => 'Typhoid', 'badge_color' => 'blue', 'badge' => 'Recommended for most travellers', 'short' => 'Food & water safety', 'desc' => 'Especially important if trying local street food.' ),
+          array( 'icon' => 'fas fa-syringe', 'name' => 'Tetanus', 'badge_color' => 'blue', 'badge' => 'Recommended for most travellers', 'short' => 'Routine booster', 'desc' => 'Ensure your routine UK schedule is up to date.' ),
           array( 'icon' => 'fas fa-brain', 'name' => 'Japanese Encephalitis', 'badge_color' => 'blue', 'badge' => 'Essential', 'short' => 'Mosquito-borne virus', 'desc' => 'Recommended for rural travel or stays longer than one month.' ),
-          array( 'icon' => 'fas fa-dog', 'name' => 'Rabies', 'badge_color' => 'gray', 'badge' => 'Recommended', 'short' => 'Animal contact risk', 'desc' => 'High risk in Vietnam. Stray dogs are common in cities and rural areas.' ),
+          array( 'icon' => 'fas fa-dog', 'name' => 'Rabies', 'badge_color' => 'gray', 'badge' => 'Some travellers', 'short' => 'Animal contact risk', 'desc' => 'Advised for people far from medical care, staying more than a month, running or cycling, or at risk through work.' ),
           array( 'icon' => 'fas fa-notes-medical', 'name' => 'Hepatitis B', 'badge_color' => 'gray', 'badge' => 'Consider', 'short' => 'Blood/fluid contact', 'desc' => 'Consider for longer stays or medical/dental treatment abroad.' ),
         );
         foreach ( $vaccines as $vax ) :
@@ -214,7 +214,7 @@ get_header();
         <span class="section-badge-text"><?php echo esc_html( dp_field( 'td_health_badge', 'HEALTH ADVICE' ) ); ?></span>
       </div>
       <h2 class="vietnam-health-title"><?php echo esc_html( dp_field( 'td_health_title', 'Stay healthy in Vietnam' ) ); ?></h2>
-      <p class="vietnam-health-subtitle"><?php echo esc_html( dp_field( 'td_health_subtitle', 'Essential tips for a safe adventure' ) ); ?></p>
+      <p class="vietnam-health-subtitle"><?php echo esc_html( dp_field( 'td_health_subtitle', 'Tips for a safe adventure' ) ); ?></p>
     </div>
 
     <div class="vietnam-health-grid">
@@ -273,7 +273,7 @@ get_header();
       <h2 class="vietnam-cta-title"><?php echo esc_html( dp_field( 'td_cta_title', 'Ready for your Vietnam adventure?' ) ); ?></h2>
       <p class="vietnam-cta-description">
         <?php
-        $viet_cta_default = 'Book your Vietnam travel health consultation at our ' . dp_option( 'pharmacy_town', 'Denton' ) . ' clinic. Get expert advice and all recommended vaccinations in one visit.';
+        $viet_cta_default = 'Book your Vietnam travel health consultation at our ' . dp_option( 'pharmacy_town', 'Denton' ) . ' clinic. A pharmacist can review your itinerary and discuss the timing of any vaccinations that may be suitable.';
         echo esc_html( dp_field( 'td_cta_description', $viet_cta_default ) );
         ?>
       </p>
@@ -298,7 +298,7 @@ get_header();
         </div>
         <div class="vietnam-cta-check">
           <i class="fas fa-shield-virus"></i>
-          <span><?php echo esc_html( dp_field( 'td_cta_check_3', 'All Vaccines Available' ) ); ?></span>
+          <span><?php echo esc_html( dp_field( 'td_cta_check_3', 'Bring your vaccination record if you have it' ) ); ?></span>
         </div>
       </div>
     </div>

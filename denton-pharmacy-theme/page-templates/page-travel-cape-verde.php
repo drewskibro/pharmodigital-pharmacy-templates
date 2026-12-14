@@ -86,7 +86,7 @@ get_header();
     <div class="capeverde-vaccines-header">
       <h2 class="capeverde-vaccines-title"><?php echo esc_html( dp_field( 'cv_vaccines_title', 'Protect yourself in Cape Verde' ) ); ?></h2>
       <div class="capeverde-vaccines-divider"></div>
-      <p class="capeverde-vaccines-description"><?php echo esc_html( dp_field( 'cv_vaccines_description', 'These vaccinations are recommended for most travellers to Cape Verde' ) ); ?></p>
+      <p class="capeverde-vaccines-description"><?php echo esc_html( dp_field( 'cv_vaccines_description', 'Which vaccinations you may need depends on your vaccination record, where you will stay and what you plan to do.' ) ); ?></p>
     </div>
 
     <div class="capeverde-vaccines-grid">
@@ -107,7 +107,7 @@ get_header();
       <?php endwhile; else : ?>
         <?php
         $vaccines = array(
-          array( 'icon' => 'fas fa-virus', 'name' => 'Hepatitis A', 'badge_color' => 'purple', 'badge' => 'Advised for most travellers', 'short' => 'Food & water safety', 'desc' => 'Spread through contaminated food and water. Recommended for all travellers.' ),
+          array( 'icon' => 'fas fa-virus', 'name' => 'Hepatitis A', 'badge_color' => 'purple', 'badge' => 'Advised for most travellers', 'short' => 'Food & water safety', 'desc' => 'Spread through contaminated food and water. Recommended for all travellers not vaccinated before.' ),
           array( 'icon' => 'fas fa-bacteria', 'name' => 'Typhoid', 'badge_color' => 'purple', 'badge' => 'Advised for most travellers', 'short' => 'Food & water safety', 'desc' => 'Recommended for most travellers, especially if visiting rural areas or staying with locals.' ),
           array( 'icon' => 'fas fa-syringe', 'name' => 'Tetanus', 'badge_color' => 'purple', 'badge' => 'Advised for most travellers', 'short' => 'Routine booster', 'desc' => 'Ensure your routine UK schedule is up to date. A booster may be needed.' ),
           array( 'icon' => 'fas fa-notes-medical', 'name' => 'Hepatitis B', 'badge_color' => 'gray', 'badge' => 'Consider', 'short' => 'Blood/fluid contact', 'desc' => 'Consider for longer stays or if you might need medical treatment.' ),
@@ -209,7 +209,7 @@ get_header();
         <span class="section-badge-text"><?php echo esc_html( dp_field( 'cv_health_badge', 'HEALTH ADVICE' ) ); ?></span>
       </div>
       <h2 class="capeverde-health-title"><?php echo esc_html( dp_field( 'cv_health_title', 'Stay healthy in Cape Verde' ) ); ?></h2>
-      <p class="capeverde-health-subtitle"><?php echo esc_html( dp_field( 'cv_health_subtitle', 'Essential tips for a safe trip' ) ); ?></p>
+      <p class="capeverde-health-subtitle"><?php echo esc_html( dp_field( 'cv_health_subtitle', 'Tips for a safe trip' ) ); ?></p>
     </div>
 
     <div class="capeverde-health-grid">
@@ -269,7 +269,7 @@ get_header();
     <div class="capeverde-cta-content">
       <h2 class="capeverde-cta-title"><?php echo esc_html( dp_field( 'cv_cta_title', 'Ready for Cape Verde?' ) ); ?></h2>
       <p class="capeverde-cta-description">
-        <?php echo esc_html( dp_field( 'cv_cta_description', 'Book your travel health consultation at our ' . dp_option( 'pharmacy_town', 'Denton' ) . ' clinic. Get expert advice and all recommended vaccinations in one visit.' ) ); ?>
+        <?php echo esc_html( dp_field( 'cv_cta_description', 'Book your travel health consultation at our ' . dp_option( 'pharmacy_town', 'Denton' ) . ' clinic. A pharmacist can review your itinerary and discuss the timing of any vaccinations that may be suitable.' ) ); ?>
       </p>
       <div class="capeverde-cta-actions">
         <a href="<?php echo esc_url( dp_field( 'cv_cta_primary_url', dp_booking_url() ) ); ?>" class="cta-button primary-cta capeverde-cta-button-white">
@@ -292,7 +292,7 @@ get_header();
         </div>
         <div class="capeverde-cta-check">
           <i class="fas fa-shield-virus"></i>
-          <span><?php echo esc_html( dp_field( 'cv_cta_check_3', 'All Vaccines' ) ); ?></span>
+          <span><?php echo esc_html( dp_field( 'cv_cta_check_3', 'Bring your vaccination record if you have it' ) ); ?></span>
         </div>
       </div>
     </div>

@@ -57,7 +57,7 @@ $vaccine_name = dp_field('vaccine_name', 'Malaria Prevention');
         <div class="malaria-hero-trust">
           <div class="malaria-hero-trust-item"><i class="fas fa-pills"></i><span>Antimalarial Tablets, Not a Vaccine</span></div>
           <div class="malaria-hero-trust-item"><i class="fas fa-user-doctor"></i><span>15-Minute Consultation</span></div>
-          <div class="malaria-hero-trust-item"><i class="fas fa-calendar-check"></i><span>Book online</span></div>
+          <div class="malaria-hero-trust-item"><i class="fas fa-calendar-check"></i><span>Same-Day Appointments</span></div>
         </div>
       </div>
 
@@ -183,7 +183,7 @@ $vaccine_name = dp_field('vaccine_name', 'Malaria Prevention');
         <div class="malaria-stat-divider"></div>
         <div class="malaria-stat-item"><div class="icon"><i class="fas fa-earth-africa"></i></div><div class="content"><span class="number">100+</span><span class="label">Countries Covered</span></div></div>
         <div class="malaria-stat-divider"></div>
-        <div class="malaria-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Book online</span></div></div>
+        <div class="malaria-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Same Day</span><span class="label">Appointments</span></div></div>
       <?php endif; ?>
     </div>
   </div>
@@ -446,7 +446,7 @@ $acuity_url_child = dp_field( 'vaccine_acuity_url_child', 'https://app.acuitysch
         <?php if (have_rows('vaccine_cta_badges')) : while (have_rows('vaccine_cta_badges')) : the_row(); ?>
           <span class="badge"><?php echo esc_html(get_sub_field('text')); ?></span>
         <?php endwhile; else : ?>
-          <span class="badge">Book online</span>
+          <span class="badge">Same-Day Appointments</span>
           <span class="badge">4 Tablet Options</span>
           <span class="badge">No Referral Needed</span>
         <?php endif; ?>

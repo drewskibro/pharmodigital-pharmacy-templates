@@ -107,11 +107,11 @@ get_header();
       <?php endwhile; else : ?>
         <?php
         $vaccines = array(
-          array( 'icon' => 'fas fa-shield-virus', 'name' => 'Yellow Fever', 'badge_color' => 'purple', 'badge' => 'Essential', 'short' => 'Mosquito-borne virus', 'desc' => 'Kenya asks for a certificate from travellers over 1 year of age arriving from a country with yellow fever risk. We are a designated Yellow Fever Vaccination Centre.' ),
-          array( 'icon' => 'fas fa-virus', 'name' => 'Hepatitis A', 'badge_color' => 'purple', 'badge' => 'Essential', 'short' => 'Food & water safety', 'desc' => 'Spread through contaminated food and water. Recommended for all travellers.' ),
-          array( 'icon' => 'fas fa-bacteria', 'name' => 'Typhoid', 'badge_color' => 'purple', 'badge' => 'Essential', 'short' => 'Food & water safety', 'desc' => 'Recommended for most travellers, especially if visiting rural areas.' ),
-          array( 'icon' => 'fas fa-syringe', 'name' => 'Tetanus', 'badge_color' => 'purple', 'badge' => 'Essential', 'short' => 'Routine booster', 'desc' => 'Ensure your routine UK schedule is up to date. A booster may be needed.' ),
-          array( 'icon' => 'fas fa-dog', 'name' => 'Rabies', 'badge_color' => 'gray', 'badge' => 'Recommended', 'short' => 'Animal contact risk', 'desc' => 'High risk in Kenya. Recommended for those working with animals or in remote areas.' ),
+          array( 'icon' => 'fas fa-shield-virus', 'name' => 'Yellow Fever', 'badge_color' => 'purple', 'badge' => 'Some travellers', 'short' => 'Mosquito-borne virus', 'desc' => 'Kenya asks for a certificate from travellers over 1 year of age arriving from a country with yellow fever risk. We are a designated Yellow Fever Vaccination Centre.' ),
+          array( 'icon' => 'fas fa-virus', 'name' => 'Hepatitis A', 'badge_color' => 'purple', 'badge' => 'Recommended for most travellers', 'short' => 'Food & water safety', 'desc' => 'Spread through contaminated food and water. Recommended for all travellers not vaccinated before.' ),
+          array( 'icon' => 'fas fa-bacteria', 'name' => 'Typhoid', 'badge_color' => 'purple', 'badge' => 'Recommended for most travellers', 'short' => 'Food & water safety', 'desc' => 'Recommended for most travellers, especially if visiting rural areas.' ),
+          array( 'icon' => 'fas fa-syringe', 'name' => 'Tetanus', 'badge_color' => 'purple', 'badge' => 'Recommended for most travellers', 'short' => 'Routine booster', 'desc' => 'Ensure your routine UK schedule is up to date. A booster may be needed.' ),
+          array( 'icon' => 'fas fa-dog', 'name' => 'Rabies', 'badge_color' => 'gray', 'badge' => 'Some travellers', 'short' => 'Animal contact risk', 'desc' => 'Advised for people far from medical care, staying more than a month, running or cycling, or at risk through work.' ),
           array( 'icon' => 'fas fa-notes-medical', 'name' => 'Hepatitis B', 'badge_color' => 'gray', 'badge' => 'Consider', 'short' => 'Blood/fluid contact', 'desc' => 'Consider for longer stays or if you might need medical treatment.' ),
         );
         foreach ( $vaccines as $vax ) :
@@ -273,7 +273,7 @@ get_header();
       <h2 class="kenya-cta-title"><?php echo esc_html( bp_field( 'ke_cta_title', 'Ready for your Kenya safari?' ) ); ?></h2>
       <p class="kenya-cta-description">
         <?php
-        $kenya_cta_default = 'Book your travel health consultation at our ' . bp_option( 'pharmacy_town', 'Wythenshawe' ) . ' clinic. Get expert advice and all recommended vaccinations in one visit.';
+        $kenya_cta_default = 'Book your travel health consultation at our ' . bp_option( 'pharmacy_town', 'Wythenshawe' ) . ' clinic. A pharmacist can review your itinerary and discuss the timing of any vaccinations that may be suitable.';
         echo esc_html( bp_field( 'ke_cta_description', $kenya_cta_default ) );
         ?>
       </p>
@@ -298,7 +298,7 @@ get_header();
         </div>
         <div class="kenya-cta-check">
           <i class="fas fa-shield-virus"></i>
-          <span><?php echo esc_html( bp_field( 'ke_cta_check_3', 'All Vaccines' ) ); ?></span>
+          <span><?php echo esc_html( bp_field( 'ke_cta_check_3', 'Bring your vaccination record if you have it' ) ); ?></span>
         </div>
       </div>
     </div>

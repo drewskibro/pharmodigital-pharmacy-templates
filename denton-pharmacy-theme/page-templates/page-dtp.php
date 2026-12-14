@@ -79,7 +79,7 @@ $vaccine_name = dp_field('vaccine_name', 'DTP');
             <ul class="dtp-trust-card-list">
               <li><i class="fas fa-check"></i> <span>Diphtheria, tetanus &amp; polio in one jab</span></li>
               <li><i class="fas fa-check"></i> <span>Pharmacist checks if you need a booster</span></li>
-              <li><i class="fas fa-check"></i> <span>Book online</span></li>
+              <li><i class="fas fa-check"></i> <span>Same-day appointments</span></li>
             </ul>
             <div class="dtp-trust-card-footer">
               <i class="fas fa-shield-halved"></i>
@@ -180,7 +180,7 @@ $vaccine_name = dp_field('vaccine_name', 'DTP');
         <div class="dtp-stat-divider"></div>
         <div class="dtp-stat-item"><div class="icon"><i class="fas fa-clock"></i></div><div class="content"><span class="number">Under 20 Min</span><span class="label">Appointment</span></div></div>
         <div class="dtp-stat-divider"></div>
-        <div class="dtp-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Book online</span></div></div>
+        <div class="dtp-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Same Day</span><span class="label">Appointments</span></div></div>
       <?php endif; ?>
     </div>
   </div>
@@ -299,7 +299,7 @@ $vaccine_name = dp_field('vaccine_name', 'DTP');
         <span class="section-badge-text"><?php echo esc_html(dp_field('vaccine_pricing_badge', 'TRANSPARENT PRICING')); ?></span>
       </div>
       <h2 class="dtp-pricing-title"><?php echo esc_html(dp_field('vaccine_pricing_title', 'DTP Vaccination Pricing')); ?></h2>
-      <p class="dtp-pricing-desc"><?php echo esc_html(dp_field('vaccine_pricing_desc', 'One simple price for the single booster — no hidden extras')); ?></p>
+      <p class="dtp-pricing-desc"><?php echo esc_html(dp_field('vaccine_pricing_desc', 'One simple price for the single booster. We confirm the full price before we start.')); ?></p>
     </div>
 
     <div class="dtp-pricing-grid">
@@ -437,7 +437,7 @@ $acuity_url = dp_field( 'vaccine_acuity_url', 'https://app.acuityscheduling.com/
         <?php if (have_rows('vaccine_cta_badges')) : while (have_rows('vaccine_cta_badges')) : the_row(); ?>
           <span class="badge"><?php echo esc_html(get_sub_field('text')); ?></span>
         <?php endwhile; else : ?>
-          <span class="badge">Book online</span>
+          <span class="badge">Same Day Appointments</span>
           <span class="badge">Single Dose</span>
           <span class="badge">No Referral Needed</span>
         <?php endif; ?>

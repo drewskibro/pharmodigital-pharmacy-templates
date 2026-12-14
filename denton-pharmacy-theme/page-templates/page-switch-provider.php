@@ -75,7 +75,7 @@ $sp_testi_result = dp_field( 'sp_hero_testimonial_result', 'Results vary from pe
         <div class="switch-hero-trust-row">
           <div class="switch-hero-trust-pill">
             <i class="<?php echo esc_attr( dp_fa_class( dp_field( 'sp_hero_trust_2_icon', 'fas fa-calendar-check' ) ) ); ?>"></i>
-            <span><?php echo esc_html( dp_field( 'sp_hero_trust_2', 'Book online' ) ); ?></span>
+            <span><?php echo esc_html( dp_field( 'sp_hero_trust_2', 'Same Day Appointments' ) ); ?></span>
           </div>
           <div class="switch-hero-trust-pill">
             <i class="<?php echo esc_attr( dp_fa_class( dp_field( 'sp_hero_trust_3_icon', 'fas fa-user-doctor' ) ) ); ?>"></i>
@@ -153,7 +153,7 @@ $sp_testi_result = dp_field( 'sp_hero_testimonial_result', 'Results vary from pe
     $default_steps = array(
         array( 'title' => 'Book Consultation', 'description' => 'Visit us in ' . dp_option( 'pharmacy_town', 'Denton' ) . ' or <a href="' . esc_url( dp_booking_url() ) . '">book a consultation online</a>. Tell us about your current treatment and goals.', 'image' => '' ),
         array( 'title' => 'We Handle Everything', 'description' => 'No prescription transfer needed. Our team manages the entire switch seamlessly for you.', 'image' => '' ),
-        array( 'title' => 'Planning Your Switch', 'description' => 'Check online for the next available appointment to help you avoid a gap, if switching is suitable for you.', 'image' => '' ),
+        array( 'title' => 'Planning Your Switch', 'description' => 'Same-day appointments can help you avoid a gap, if switching is suitable for you.', 'image' => '' ),
         array( 'title' => 'Face-to-Face Support', 'description' => 'Ongoing monthly check-ins at our ' . dp_option( 'pharmacy_town', 'Denton' ) . ' pharmacy with expert guidance and personalised care.', 'image' => '' ),
     );
 
@@ -291,7 +291,7 @@ $sp_testi_result = dp_field( 'sp_hero_testimonial_result', 'Results vary from pe
               </li>
               <li class="comparison-card-feature">
                 <div class="comparison-card-feature-icon comparison-card-feature-icon-purple"><i class="fas fa-check"></i></div>
-                <span class="comparison-card-feature-text comparison-card-feature-text-bold">Book online</span>
+                <span class="comparison-card-feature-text comparison-card-feature-text-bold">Same-day appointments available</span>
               </li>
             <?php endif; ?>
           </ul>
@@ -400,7 +400,7 @@ $sp_testi_result = dp_field( 'sp_hero_testimonial_result', 'Results vary from pe
         <div class="switch-benefit-card">
           <div class="switch-benefit-icon"><i class="fas fa-clock"></i></div>
           <h3 class="switch-benefit-title">Book online</h3>
-          <p class="switch-benefit-description">Check online for the next available appointment, or call us on 0161 336 2548. Start or continue your treatment without delay</p>
+          <p class="switch-benefit-description">Same-day and next-day appointments available. Start or continue your treatment without delay</p>
         </div>
         <div class="switch-benefit-card">
           <div class="switch-benefit-icon"><i class="fas fa-map-marker-alt"></i></div>
@@ -444,14 +444,11 @@ $sp_testi_result = dp_field( 'sp_hero_testimonial_result', 'Results vary from pe
         </a>
       </div>
       <div class="switch-cta-checks">
-        <div class="switch-cta-check">
-          <i class="fas fa-check"></i>
-          <span><?php echo esc_html( dp_field( 'sp_cta_check_1', 'No waiting list' ) ); ?></span>
-        </div>
+        <?php // The first tick (the sp_cta_check_1 field) is taken out: question pack sheet 5, row 7d (14 Dec 2026). ?>
         <?php // Fixed text, not the sp_cta_check_2 field: an old saved value there may still say "Same-day approval". ?>
         <div class="switch-cta-check">
           <i class="fas fa-check"></i>
-          <span>Book online</span>
+          <span>Same-day appointments</span>
         </div>
         <div class="switch-cta-check">
           <i class="fas fa-check"></i>

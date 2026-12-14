@@ -1005,11 +1005,11 @@ function bowland_pharmacy_add_consultation_closer( $content ) {
         }
     }
 
-    // The closer makes no same day promise on any post: fix G (10 Dec 2026) gave post 888,
-    // the yellow fever guide, these lines, and question pack sheet 2 rows 7a and 7b
-    // (Ahmed's yes, 11 Dec 2026) gave them to every other article. Post 888 is unchanged.
-    $closer_availability = 'Check online for the next available appointment, or call us on 0161 998 7114.';
-    $closer_first_trust  = 'Book online';
+    // The same day lines were put back on every post, post 888 included, on 14 December 2026
+    // (Ahmed's ruling of 26 November 2026 that every branch offers a same day first dose;
+    // fix G and question pack sheet 2 rows 7a and 7b withdrawn).
+    $closer_availability = 'Same-day and next-day appointments usually available.';
+    $closer_first_trust  = 'Same-Day Appointments';
 
     // Build the HTML
     $avatar_html = '';
