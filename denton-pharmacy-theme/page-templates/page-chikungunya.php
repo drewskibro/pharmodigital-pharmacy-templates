@@ -101,7 +101,7 @@ $vaccine_name = dp_field('vaccine_name', 'Chikungunya');
         <span class="section-badge-text"><?php echo esc_html(dp_field('vaccine_protect_badge', 'WHY VACCINATE')); ?></span>
       </div>
       <h2 class="chikungunya-protect-title"><?php echo esc_html(dp_field('vaccine_protect_title', 'The Chikungunya Vaccine')); ?></h2>
-      <p class="chikungunya-protect-desc"><?php echo esc_html(dp_field('vaccine_protect_desc', 'A single-dose vaccine for travellers heading to mosquito-borne risk areas')); ?></p>
+      <p class="chikungunya-protect-desc"><?php echo esc_html(dp_field('vaccine_protect_desc', 'A single-dose vaccine for travellers to areas where chikungunya is found')); ?></p>
     </div>
 
     <div class="chikungunya-protect-grid">
@@ -240,7 +240,7 @@ $vaccine_name = dp_field('vaccine_name', 'Chikungunya');
         <span class="section-badge-text"><?php echo esc_html(dp_field('vaccine_needs_badge', 'WHO IS IT FOR')); ?></span>
       </div>
       <h2 class="chikungunya-needs-title"><?php echo esc_html(dp_field('vaccine_needs_title', 'Do you need this vaccine?')); ?></h2>
-      <p class="chikungunya-needs-desc"><?php echo esc_html(dp_field('vaccine_needs_desc', 'Recommended for travellers heading to mosquito-borne risk areas')); ?></p>
+      <p class="chikungunya-needs-desc"><?php echo esc_html(dp_field('vaccine_needs_desc', 'May be considered for some travellers to areas with chikungunya')); ?></p>
     </div>
 
     <div class="chikungunya-needs-grid">
@@ -274,7 +274,7 @@ $vaccine_name = dp_field('vaccine_name', 'Chikungunya');
           <h3 class="nhs-card-title">Older Travellers &amp; Those With Health Conditions</h3>
           <p class="nhs-card-desc">Chikungunya can be more serious in older adults and people with long-term health conditions. The vaccine may work less well from age 65 or with a weakened immune system. Our pharmacist will talk this through with you.</p>
           <ul class="nhs-card-list">
-            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Travellers aged 60+</span></li>
+            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Older adults, assessed individually</span></li>
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Existing joint or health conditions</span></li>
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Extended stays in affected regions</span></li>
           </ul>
@@ -295,7 +295,7 @@ $vaccine_name = dp_field('vaccine_name', 'Chikungunya');
         <span class="section-badge-text"><?php echo esc_html(dp_field('vaccine_pricing_badge', 'TRANSPARENT PRICING')); ?></span>
       </div>
       <h2 class="chikungunya-pricing-title"><?php echo esc_html(dp_field('vaccine_pricing_title', 'Chikungunya Vaccination Pricing')); ?></h2>
-      <p class="chikungunya-pricing-desc"><?php echo esc_html(dp_field('vaccine_pricing_desc', 'One simple price for the full dose — no hidden extras')); ?></p>
+      <p class="chikungunya-pricing-desc"><?php echo esc_html(dp_field('vaccine_pricing_desc', 'One simple price for the full dose. We confirm the full price before we start.')); ?></p>
     </div>
 
     <div class="chikungunya-pricing-grid">
@@ -345,9 +345,9 @@ $vaccine_name = dp_field('vaccine_name', 'Chikungunya');
         <div class="chikungunya-detail-card"><div class="icon"><i class="fas fa-clipboard-check"></i></div><h3>Travel Risk Check</h3><p>We talk through your itinerary and confirm the vaccine is suitable for your trip.</p></div>
         <div class="chikungunya-detail-card"><div class="icon"><i class="fas fa-syringe"></i></div><h3>Single Injection</h3><p>Just one dose, given in the upper arm — most people feel only a brief scratch.</p></div>
         <div class="chikungunya-detail-card"><div class="icon"><i class="fas fa-clock"></i></div><h3>Book Ahead</h3><p>Ideally have it 2 to 4 weeks before you travel, to give protection time to build.</p></div>
-        <div class="chikungunya-detail-card"><div class="icon"><i class="fas fa-notes-medical"></i></div><h3>Mild Side Effects</h3><p>Usually mild — a sore arm, headache, tiredness or a slight fever for a day or two.</p></div>
+        <div class="chikungunya-detail-card"><div class="icon"><i class="fas fa-notes-medical"></i></div><h3>Possible Side Effects</h3><p>The most common are pain where the injection was given, tiredness, headache and muscle aches.</p></div>
         <div class="chikungunya-detail-card"><div class="icon"><i class="fas fa-user-check"></i></div><h3>Licensed from age 12</h3><p>Licensed for people aged 12 and over. Your pharmacist will check it is right for you.</p></div>
-        <div class="chikungunya-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private Service</h3><p>Not available on the NHS for travel purposes, so we offer it privately with no referral needed.</p></div>
+        <div class="chikungunya-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private Service</h3><p>Not on the NHS list of free travel vaccinations, so for travel we offer it privately with no referral needed.</p></div>
       <?php endif; ?>
     </div>
   </div>
@@ -381,7 +381,7 @@ $vaccine_name = dp_field('vaccine_name', 'Chikungunya');
         <div class="chikungunya-faq-item"><button class="chikungunya-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">How long before I travel should I get it?</span><i class="fas fa-plus icon"></i></button><div class="chikungunya-faq-content"><p>Ideally at least 2 to 4 weeks before departure, so your body has time to build protection. It can still be worth having closer to travel if that's not possible.</p></div></div>
         <div class="chikungunya-faq-item"><button class="chikungunya-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">Do I need this vaccine for my trip?</span><i class="fas fa-plus icon"></i></button><div class="chikungunya-faq-content"><p>It depends on your destination and itinerary. Chikungunya is found across Africa, Asia, the Indian Ocean islands, and Central and South America. Our pharmacist can advise based on where you're travelling and for how long.</p></div></div>
         <div class="chikungunya-faq-item"><button class="chikungunya-faq-btn" onclick="toggleFAQ(this)"><span class="num">04</span><span class="text">Does the vaccine protect against dengue or Zika too?</span><i class="fas fa-plus icon"></i></button><div class="chikungunya-faq-content"><p>No — the chikungunya vaccine only protects against chikungunya. Dengue, Zika and yellow fever need separate protection measures, which we can also advise on.</p></div></div>
-        <div class="chikungunya-faq-item"><button class="chikungunya-faq-btn" onclick="toggleFAQ(this)"><span class="num">05</span><span class="text">Are there any side effects?</span><i class="fas fa-plus icon"></i></button><div class="chikungunya-faq-content"><p>Most people just get a sore arm, mild headache, tiredness or a slight fever for a day or so. Serious reactions are uncommon and monitored through the UK's Yellow Card scheme.</p></div></div>
+        <div class="chikungunya-faq-item"><button class="chikungunya-faq-btn" onclick="toggleFAQ(this)"><span class="num">05</span><span class="text">Are there any side effects?</span><i class="fas fa-plus icon"></i></button><div class="chikungunya-faq-content"><p>The most common are pain where the injection was given, tiredness, headache and muscle aches. Serious reactions are uncommon and monitored through the UK's Yellow Card scheme.</p></div></div>
       <?php endif; ?>
     </div>
   </div>

@@ -126,7 +126,7 @@ $vaccine_name = dp_field('vaccine_name', 'Malaria Prevention');
           <span><?php echo esc_html(dp_field('vaccine_protect_highlight', 'Four Tablet Options, One 15-Minute Consultation')); ?></span>
         </div>
 
-        <h3 class="malaria-protect-subtitle"><?php echo esc_html(dp_field('vaccine_protect_subtitle', 'Prescription Tablets, Chosen for Your Trip')); ?></h3>
+        <h3 class="malaria-protect-subtitle"><?php echo esc_html(dp_field('vaccine_protect_subtitle', 'The Right Tablet for the Right Trip')); ?></h3>
         <p class="malaria-protect-text"><?php echo esc_html(dp_field('vaccine_protect_text', "There is no vaccine for malaria available through this service. Protection comes from avoiding mosquito bites and, if you need them, antimalarial tablets, supplied only after a consultation with our pharmacist. We review your destination, itinerary and medical history, and recommend tablets only if they are suitable for you.")); ?></p>
 
         <ul class="malaria-protect-features">
