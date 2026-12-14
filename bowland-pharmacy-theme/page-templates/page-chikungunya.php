@@ -137,7 +137,7 @@ $vaccine_name = bp_field('vaccine_name', 'Chikungunya');
           <?php endwhile; else : ?>
             <li class="chikungunya-protect-feature">
               <div class="icon"><i class="fas fa-syringe"></i></div>
-              <div class="text"><strong>One and Done</strong><p>One dose. No second appointment needed.</p></div>
+              <div class="text"><strong>Single Injection</strong><p>One dose. It is not yet known whether a booster dose will be needed in future.</p></div>
             </li>
             <li class="chikungunya-protect-feature">
               <div class="icon"><i class="fas fa-calendar-week"></i></div>
@@ -252,8 +252,8 @@ $vaccine_name = bp_field('vaccine_name', 'Chikungunya');
           <div class="nhs-card-icon">
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
           </div>
-          <span class="nhs-card-badge">Recommended For</span>
-          <h3 class="nhs-card-title">Anyone Heading to a Risk Region</h3>
+          <span class="nhs-card-badge">May Be Suitable For</span>
+          <h3 class="nhs-card-title">Travellers to Higher-Risk Regions</h3>
           <p class="nhs-card-desc">If your route takes in Africa, Asia, the Indian Ocean islands, or Central or South America, this may be worth considering. Our pharmacist will check it fits your trip.</p>
           <ul class="nhs-card-list">
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Travel to endemic countries</span></li>
@@ -272,10 +272,10 @@ $vaccine_name = bp_field('vaccine_name', 'Chikungunya');
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
           </div>
           <span class="nhs-card-badge">Especially Useful</span>
-          <h3 class="nhs-card-title">Over-60s &amp; Anyone With Existing Conditions</h3>
+          <h3 class="nhs-card-title">Older Travellers &amp; Those With Health Conditions</h3>
           <p class="nhs-card-desc">Chikungunya can be more serious in older adults and people with long-term health conditions. The vaccine may work less well from age 65 or with a weakened immune system. Our pharmacist will talk this through with you.</p>
           <ul class="nhs-card-list">
-            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Travellers aged 60 and over</span></li>
+            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Older adults, assessed individually</span></li>
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Existing joint or other health conditions</span></li>
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Longer postings in affected regions</span></li>
           </ul>
@@ -296,7 +296,7 @@ $vaccine_name = bp_field('vaccine_name', 'Chikungunya');
         <span class="section-badge-text"><?php echo esc_html(bp_field('vaccine_pricing_badge', 'TRANSPARENT PRICING')); ?></span>
       </div>
       <h2 class="chikungunya-pricing-title"><?php echo esc_html(bp_field('vaccine_pricing_title', 'Pricing')); ?></h2>
-      <p class="chikungunya-pricing-desc"><?php echo esc_html(bp_field('vaccine_pricing_desc', 'One dose, one price, nothing extra to budget for')); ?></p>
+      <p class="chikungunya-pricing-desc"><?php echo esc_html(bp_field('vaccine_pricing_desc', 'One dose, one price. We confirm the full price before we start.')); ?></p>
     </div>
 
     <div class="chikungunya-pricing-grid">
@@ -346,9 +346,9 @@ $vaccine_name = bp_field('vaccine_name', 'Chikungunya');
         <div class="chikungunya-detail-card"><div class="icon"><i class="fas fa-clipboard-check"></i></div><h3>We Check Your Trip</h3><p>A quick chat about your itinerary confirms whether the vaccine fits your travel plans.</p></div>
         <div class="chikungunya-detail-card"><div class="icon"><i class="fas fa-syringe"></i></div><h3>One Quick Jab</h3><p>Given in the upper arm — over before you've had time to think about it.</p></div>
         <div class="chikungunya-detail-card"><div class="icon"><i class="fas fa-clock"></i></div><h3>Timing Matters</h3><p>Book in 2–4 weeks ahead of travel where you can, for the best chance of protection by the time you fly.</p></div>
-        <div class="chikungunya-detail-card"><div class="icon"><i class="fas fa-notes-medical"></i></div><h3>Side Effects Are Usually Minor</h3><p>A sore arm, mild headache, tiredness or a slight fever for a day or two is typical.</p></div>
+        <div class="chikungunya-detail-card"><div class="icon"><i class="fas fa-notes-medical"></i></div><h3>Possible Side Effects</h3><p>The most common are pain where the injection was given, tiredness, headache and muscle aches.</p></div>
         <div class="chikungunya-detail-card"><div class="icon"><i class="fas fa-user-check"></i></div><h3>Licensed from age 12</h3><p>Licensed for people aged 12 and over. Your pharmacist will check it is right for you.</p></div>
-        <div class="chikungunya-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private, No GP Needed</h3><p>It's not an NHS service for travel purposes, so book with us directly — no referral required.</p></div>
+        <div class="chikungunya-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private, No GP Needed</h3><p>Not on the NHS list of free travel vaccinations, so for travel we offer it privately with no referral needed.</p></div>
       <?php endif; ?>
     </div>
   </div>
@@ -382,7 +382,7 @@ $vaccine_name = bp_field('vaccine_name', 'Chikungunya');
         <div class="chikungunya-faq-item"><button class="chikungunya-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">How far ahead should I book?</span><i class="fas fa-plus icon"></i></button><div class="chikungunya-faq-content"><p>2 to 4 weeks before you fly is ideal, giving your immune system time to respond. If you're booking later than that, it's still worth having — just come and see us.</p></div></div>
         <div class="chikungunya-faq-item"><button class="chikungunya-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">Is this actually relevant to where I'm going?</span><i class="fas fa-plus icon"></i></button><div class="chikungunya-faq-content"><p>Depends on the destination. Chikungunya turns up across Africa, Asia, the Indian Ocean islands, and Central and South America — tell our pharmacist your route and length of stay and they'll give you a clear answer.</p></div></div>
         <div class="chikungunya-faq-item"><button class="chikungunya-faq-btn" onclick="toggleFAQ(this)"><span class="num">04</span><span class="text">Will this also cover dengue or Zika?</span><i class="fas fa-plus icon"></i></button><div class="chikungunya-faq-content"><p>No, it's chikungunya-specific. Dengue, Zika and yellow fever each need their own precautions — ask us and we'll talk you through what applies to your trip.</p></div></div>
-        <div class="chikungunya-faq-item"><button class="chikungunya-faq-btn" onclick="toggleFAQ(this)"><span class="num">05</span><span class="text">What side effects come up?</span><i class="fas fa-plus icon"></i></button><div class="chikungunya-faq-content"><p>Typically a sore arm, mild headache, tiredness or a slight temperature for a day or so. Anything more serious is rare and tracked through the UK's Yellow Card scheme.</p></div></div>
+        <div class="chikungunya-faq-item"><button class="chikungunya-faq-btn" onclick="toggleFAQ(this)"><span class="num">05</span><span class="text">What side effects come up?</span><i class="fas fa-plus icon"></i></button><div class="chikungunya-faq-content"><p>The most common are pain where the injection was given, tiredness, headache and muscle aches. Anything more serious is rare and tracked through the UK's Yellow Card scheme.</p></div></div>
       <?php endif; ?>
     </div>
   </div>
