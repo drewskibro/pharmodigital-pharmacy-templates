@@ -31,17 +31,34 @@ get_header();
           <?php echo esc_html( bp_field( 'ew_hero_title_rest', 'in Wythenshawe' ) ); ?>
         </h1>
 
-        <h2 class="earwax-hero-subtitle">
-          <?php echo esc_html( bp_field( 'ew_hero_subtitle', 'Microsuction ear wax removal by our trained team at Bowland Pharmacy' ) ); ?>
-        </h2>
+        <?php
+        $hero_rating = trim( (string) bp_option( 'google_rating' ) );
+        $hero_review_count = trim( (string) bp_option( 'google_review_count' ) );
+        $hero_cta_text = bp_field( 'ew_hero_cta_text', 'Book Your Appointment' );
+        // A saved blank price hides the suffix.
+        $hero_cta_price = function_exists( 'get_field' ) ? get_field( 'ew_hero_cta_price' ) : null;
+        if ( null === $hero_cta_price || false === $hero_cta_price ) {
+          $hero_cta_price = 'from £40';
+        }
+        $hero_cta_price = trim( (string) $hero_cta_price );
+        if ( '' !== $hero_cta_price ) {
+          $hero_cta_text .= ' · ' . $hero_cta_price;
+        }
+        ?>
+        <?php if ( '' !== $hero_rating ) : ?>
+          <p class="earwax-hero-rating">
+            <i class="fas fa-star" aria-hidden="true"></i>
+            <?php echo esc_html( $hero_rating ); ?> on Google<?php if ( '' !== $hero_review_count ) : ?>, <?php echo esc_html( $hero_review_count ); ?> reviews<?php endif; ?>
+          </p>
+        <?php endif; ?>
 
-        <p class="earwax-hero-description">
-          <?php echo esc_html( bp_field( 'ew_hero_description', 'Ear wax removal using microsuction. Same-day appointments available with expert microsuction care. Just £60 for both ears, consultation included.' ) ); ?>
+        <p class="earwax-hero-price-line">
+          <?php echo esc_html( bp_field( 'ew_hero_price_line', 'One ear £40 · Both ears £60 · Consultation included' ) ); ?>
         </p>
 
         <div class="earwax-hero-actions">
           <a href="<?php echo esc_url( bp_field( 'ew_hero_cta_url', '' ) ?: '#ear-wax-calendar' ); ?>" class="cta-button primary-cta">
-            <?php echo esc_html( bp_field( 'ew_hero_cta_text', 'Book Your Appointment' ) ); ?>
+            <span><?php echo esc_html( $hero_cta_text ); ?></span>
             <i class="fas fa-arrow-right"></i>
           </a>
           <a href="tel:<?php echo esc_attr( bp_phone_link() ); ?>" class="cta-button secondary-cta">
@@ -49,6 +66,14 @@ get_header();
             Call <?php echo esc_html( bp_phone() ); ?>
           </a>
         </div>
+
+        <h2 class="earwax-hero-subtitle">
+          <?php echo esc_html( bp_field( 'ew_hero_subtitle', 'Microsuction ear wax removal by our trained team at Bowland Pharmacy' ) ); ?>
+        </h2>
+
+        <p class="earwax-hero-description">
+          <?php echo esc_html( bp_field( 'ew_hero_description', 'Ear wax removal using microsuction. Same-day appointments available with expert microsuction care. Just £60 for both ears, consultation included.' ) ); ?>
+        </p>
 
         <div class="earwax-hero-trust">
           <div class="earwax-hero-trust-item">
@@ -58,10 +83,6 @@ get_header();
           <div class="earwax-hero-trust-item">
             <i class="<?php echo esc_attr( bp_fa_class( bp_field( 'ew_trust_2_icon', 'fas fa-clock' ) ) ); ?>"></i>
             <span><?php echo esc_html( bp_field( 'ew_trust_2', 'Same-day available' ) ); ?></span>
-          </div>
-          <div class="earwax-hero-trust-item">
-            <i class="<?php echo esc_attr( bp_fa_class( bp_field( 'ew_trust_3_icon', 'fas fa-tag' ) ) ); ?>"></i>
-            <span><?php echo esc_html( bp_field( 'ew_trust_3', '£60 both ears' ) ); ?></span>
           </div>
         </div>
       </div>

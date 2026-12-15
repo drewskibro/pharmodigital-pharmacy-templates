@@ -31,13 +31,34 @@ get_header();
           <?php echo esc_html( bp_field( 'bt_hero_title_rest', 'in Wythenshawe' ) ); ?>
         </h1>
 
-        <p class="bloodtest-hero-description">
-          <?php echo esc_html( bp_field( 'bt_hero_description', 'Comprehensive blood testing at Bowland Pharmacy, Manchester. Browse the available tests, from general health checks to specific panels. No GP referral needed. Walk in or book your appointment today.' ) ); ?>
+        <?php
+        $hero_rating = trim( (string) bp_option( 'google_rating' ) );
+        $hero_review_count = trim( (string) bp_option( 'google_review_count' ) );
+        $hero_cta_text = bp_field( 'bt_hero_cta_text', 'Book Blood Test' );
+        // A saved blank price hides the suffix.
+        $hero_cta_price = function_exists( 'get_field' ) ? get_field( 'bt_hero_cta_price' ) : null;
+        if ( null === $hero_cta_price || false === $hero_cta_price ) {
+          $hero_cta_price = 'from £39';
+        }
+        $hero_cta_price = trim( (string) $hero_cta_price );
+        if ( '' !== $hero_cta_price ) {
+          $hero_cta_text .= ' · ' . $hero_cta_price;
+        }
+        ?>
+        <?php if ( '' !== $hero_rating ) : ?>
+          <p class="bloodtest-hero-rating">
+            <i class="fas fa-star" aria-hidden="true"></i>
+            <?php echo esc_html( $hero_rating ); ?> on Google<?php if ( '' !== $hero_review_count ) : ?>, <?php echo esc_html( $hero_review_count ); ?> reviews<?php endif; ?>
+          </p>
+        <?php endif; ?>
+
+        <p class="bloodtest-hero-price-line">
+          <?php echo esc_html( bp_field( 'bt_hero_price_line', 'Tests from £39' ) ); ?>
         </p>
 
         <div class="bloodtest-hero-actions">
           <a href="<?php echo esc_url( bp_field( 'bt_hero_cta_url', '' ) ?: '#blood-testing-calendar' ); ?>" class="cta-button primary-cta">
-            <?php echo esc_html( bp_field( 'bt_hero_cta_text', 'Book Blood Test' ) ); ?>
+            <span><?php echo esc_html( $hero_cta_text ); ?></span>
             <i class="fas fa-arrow-right"></i>
           </a>
           <a href="tel:<?php echo esc_attr( bp_phone_link() ); ?>" class="cta-button secondary-cta">
@@ -45,6 +66,10 @@ get_header();
             Call <?php echo esc_html( bp_phone() ); ?>
           </a>
         </div>
+
+        <p class="bloodtest-hero-description">
+          <?php echo esc_html( bp_field( 'bt_hero_description', 'Comprehensive blood testing at Bowland Pharmacy, Manchester. Browse the available tests, from general health checks to specific panels. No GP referral needed. Walk in or book your appointment today.' ) ); ?>
+        </p>
 
         <div class="bloodtest-hero-trust">
           <div class="bloodtest-hero-trust-item">

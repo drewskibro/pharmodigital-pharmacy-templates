@@ -12,15 +12,14 @@
   position: relative;
   display: flex;
   align-items: center;
-  padding: 3rem 0 40px;
+  padding: 2rem 0 40px;
   overflow: hidden;
   background: linear-gradient(to bottom, var(--brand-light), var(--white));
 }
 
 @media (min-width: 1024px) {
   .bloodtest-hero-section {
-    padding: 4rem 0;
-    min-height: 85vh;
+    padding: 2.5rem 0;
   }
 }
 
@@ -72,7 +71,7 @@
 
 .bloodtest-hero-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 4rem;
   align-items: center;
   position: relative;
@@ -81,13 +80,18 @@
 
 @media (min-width: 1024px) {
   .bloodtest-hero-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 /* Left Content */
 .bloodtest-hero-content {
   text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.bloodtest-hero-content .section-badge {
+  margin-bottom: 0.75rem;
 }
 
 @media (min-width: 1024px) {
@@ -101,7 +105,7 @@
   font-weight: 900;
   color: #0f172a;
   margin-top: 0;
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
@@ -118,11 +122,29 @@
   }
 }
 
+.bloodtest-hero-rating {
+  margin-bottom: 0.25rem;
+  color: var(--text-gray);
+  font-weight: 600;
+}
+
+.bloodtest-hero-rating i {
+  color: #936000;
+  margin-right: 0.25rem;
+}
+
+.bloodtest-hero-price-line {
+  margin-bottom: 1rem;
+  color: var(--brand-dark);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
 .bloodtest-hero-description {
   font-size: 1.0625rem;
   color: var(--text-gray);
   line-height: 1.7;
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.5rem;
   max-width: 600px;
   font-weight: 500;
 }
@@ -143,13 +165,25 @@
 .bloodtest-hero-actions {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  margin-bottom: 3rem;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.bloodtest-hero-actions .cta-button {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.625rem 1.25rem;
+}
+
+.bloodtest-hero-actions .cta-button:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 3px;
 }
 
 @media (min-width: 640px) {
   .bloodtest-hero-actions {
     flex-direction: row;
+    flex-wrap: wrap;
   }
 }
 
