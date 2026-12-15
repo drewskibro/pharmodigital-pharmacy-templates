@@ -398,7 +398,7 @@ $sp_testi_result = bp_field( 'sp_hero_testimonial_result', 'Results vary from pe
         </div>
         <div class="switch-benefit-card">
           <div class="switch-benefit-icon"><i class="fas fa-clock"></i></div>
-          <h3 class="switch-benefit-title">Book online</h3>
+          <h3 class="switch-benefit-title">Same-Day Appointments</h3>
           <p class="switch-benefit-description">Same-day and next-day appointments available.</p>
         </div>
         <div class="switch-benefit-card">
