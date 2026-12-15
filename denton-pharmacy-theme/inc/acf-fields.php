@@ -8073,6 +8073,14 @@ function dp_register_acf_field_groups() {
         'instruction_placement' => 'label',
         'active'                => true,
     ) );
+    // The six L3 Kenya groups below stay registered but are deliberately given no location.
+    // The L2 Kenya groups (group_dp_ke_*, on $ke_location) register the same ke_* names for
+    // page-travel-kenya.php and are the complete set: only they carry ke_malaria_cta_text and
+    // ke_malaria_cta_url, which the template reads. With both sets on one edit screen, a normal
+    // save let the second set overwrite the first, and it blanked parts of the Denton Kenya page
+    // on 12 Dec 2026. These groups are kept registered so get_field() can still resolve any
+    // _ke_* meta reference stored against their field keys; an empty location shows them on no
+    // edit screen, as #404 and #405 did for Vietnam, Thailand and Brazil. One group per name per template.
     // =========================================================================
     // L3: TRAVEL KENYA — Hero
     // =========================================================================
@@ -8127,15 +8135,8 @@ function dp_register_acf_field_groups() {
                 'wrapper'       => array( 'width' => '50' ),
             ),
         ),
-        'location' => array(
-            array(
-                array(
-                    'param'    => 'page_template',
-                    'operator' => '==',
-                    'value'    => 'page-templates/page-travel-kenya.php',
-                ),
-            ),
-        ),
+        // No location: hidden from every edit screen (see the note above the L3 Kenya groups).
+        'location' => array(),
         'menu_order'            => 2000,
         'position'              => 'normal',
         'style'                 => 'default',
@@ -8185,15 +8186,8 @@ function dp_register_acf_field_groups() {
                 ),
             ),
         ),
-        'location' => array(
-            array(
-                array(
-                    'param'    => 'page_template',
-                    'operator' => '==',
-                    'value'    => 'page-templates/page-travel-kenya.php',
-                ),
-            ),
-        ),
+        // No location: hidden from every edit screen (see the note above the L3 Kenya groups).
+        'location' => array(),
         'menu_order'            => 2010,
         'position'              => 'normal',
         'style'                 => 'default',
@@ -8281,15 +8275,8 @@ function dp_register_acf_field_groups() {
                 ),
             ),
         ),
-        'location' => array(
-            array(
-                array(
-                    'param'    => 'page_template',
-                    'operator' => '==',
-                    'value'    => 'page-templates/page-travel-kenya.php',
-                ),
-            ),
-        ),
+        // No location: hidden from every edit screen (see the note above the L3 Kenya groups).
+        'location' => array(),
         'menu_order'            => 2020,
         'position'              => 'normal',
         'style'                 => 'default',
@@ -8386,15 +8373,8 @@ function dp_register_acf_field_groups() {
                 ),
             ),
         ),
-        'location' => array(
-            array(
-                array(
-                    'param'    => 'page_template',
-                    'operator' => '==',
-                    'value'    => 'page-templates/page-travel-kenya.php',
-                ),
-            ),
-        ),
+        // No location: hidden from every edit screen (see the note above the L3 Kenya groups).
+        'location' => array(),
         'menu_order'            => 2030,
         'position'              => 'normal',
         'style'                 => 'default',
@@ -8476,15 +8456,8 @@ function dp_register_acf_field_groups() {
                 ),
             ),
         ),
-        'location' => array(
-            array(
-                array(
-                    'param'    => 'page_template',
-                    'operator' => '==',
-                    'value'    => 'page-templates/page-travel-kenya.php',
-                ),
-            ),
-        ),
+        // No location: hidden from every edit screen (see the note above the L3 Kenya groups).
+        'location' => array(),
         'menu_order'            => 2040,
         'position'              => 'normal',
         'style'                 => 'default',
@@ -8555,15 +8528,8 @@ function dp_register_acf_field_groups() {
                 'wrapper'       => array( 'width' => '33' ),
             ),
         ),
-        'location' => array(
-            array(
-                array(
-                    'param'    => 'page_template',
-                    'operator' => '==',
-                    'value'    => 'page-templates/page-travel-kenya.php',
-                ),
-            ),
-        ),
+        // No location: hidden from every edit screen (see the note above the L3 Kenya groups).
+        'location' => array(),
         'menu_order'            => 2050,
         'position'              => 'normal',
         'style'                 => 'default',
