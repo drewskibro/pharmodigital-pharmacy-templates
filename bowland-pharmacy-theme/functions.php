@@ -23,8 +23,9 @@ define( 'BOWLAND_PHARMACY_VERSION', filemtime( get_theme_file_path( 'assets/css/
 define( 'BOWLAND_PHARMACY_DIR', get_template_directory() );
 define( 'BOWLAND_PHARMACY_URI', get_template_directory_uri() );
 define( 'BOWLAND_PHARMACY_ASSISTANT_URL', 'https://tlfyevjyogfinulsmljv.supabase.co/functions/v1/pharmacy_chat_widget_v5' );
-define( 'BOWLAND_PHARMACY_ASSISTANT_VERSION', '3.0.0' );
-define( 'BOWLAND_PHARMACY_ASSISTANT_SRI', 'sha384-dX7hn7O+d1w6ARxM8q6Zx+bKZ9WsmuDAzbbTzlaR2eFtjMnhnOL7jaZH0UVn2SyY' );
+define( 'BOWLAND_PHARMACY_ASSISTANT_VERSION', '3.0.1' );
+// v5 bytes changed 16 Dec 2026 (steady panel height, 100dvh; Ahmed's choice while the box is off).
+define( 'BOWLAND_PHARMACY_ASSISTANT_SRI', 'sha384-p/pnefnJQtOJpCWFzO8aiVEmq+nAE6gyUc+D/ocRA1jI86FmC+6VSHR/6QyVenJ+' );
 // Chat box switched off on Ahmed's instruction, 4 Nov 2026; set true to restore.
 define( 'BOWLAND_PHARMACY_ASSISTANT_ENABLED', false );
 
