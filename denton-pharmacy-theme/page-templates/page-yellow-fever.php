@@ -384,7 +384,7 @@ if ( "Denton's OfficialYellow Fever Centre" === $hero_title ) {
             <div class="country-list">
               <span>Brazil</span><span>Peru</span><span>Colombia</span><span>Bolivia</span><span>Ecuador</span><span>Venezuela</span><span>Argentina</span><span>Paraguay</span>
             </div>
-            <p class="note">+ 5 more South American countries with risk areas</p>
+            <p class="note">Other South American countries with risk areas</p>
           </div>
         </div>
       <?php endif; ?>
