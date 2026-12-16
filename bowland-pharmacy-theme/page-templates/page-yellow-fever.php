@@ -318,9 +318,9 @@ $hero_image_url = $hero_image_id ? wp_get_attachment_image_url( $hero_image_id, 
           <span class="sub"><?php echo esc_html( get_sub_field( 'sub' ) ); ?></span>
         </div>
       <?php endwhile; else : ?>
-        <div class="stat-box"><span class="num">47</span><span class="label">Endemic Countries</span><span class="sub">Across 2 continents</span></div>
-        <div class="stat-box"><span class="num">34</span><span class="label">African Countries</span><span class="sub">Sub-Saharan Africa</span></div>
-        <div class="stat-box"><span class="num">13</span><span class="label">South American</span><span class="sub">Tropical regions</span></div>
+        <div class="stat-box"><span class="num">2</span><span class="label">Continents</span><span class="sub">Africa and South America</span></div>
+        <div class="stat-box"><span class="num">1</span><span class="label">Dose</span><span class="sub">Lifelong protection for most people</span></div>
+        <div class="stat-box"><span class="num">ICVP</span><span class="label">Certificate</span><span class="sub">Filled in at your appointment</span></div>
       <?php endif; ?>
     </div>
 
@@ -363,9 +363,9 @@ $hero_image_url = $hero_image_id ? wp_get_attachment_image_url( $hero_image_id, 
             <h3>Africa</h3>
             <p class="desc">The majority of Yellow Fever cases occur in sub-Saharan Africa. Many countries require proof of vaccination for entry.</p>
             <div class="country-list">
-              <span>Kenya</span><span>Nigeria</span><span>Ghana</span><span>Uganda</span><span>Tanzania</span><span>Cameroon</span><span>Senegal</span><span>Ethiopia</span>
+              <span>Kenya</span><span>Nigeria</span><span>Ghana</span><span>Uganda</span><span>Cameroon</span><span>Senegal</span><span>Ethiopia</span>
             </div>
-            <p class="note">+ 26 more African countries with risk areas</p>
+            <p class="note">Other African countries with risk areas</p>
           </div>
         </div>
         <!-- South America -->
