@@ -51,7 +51,7 @@ $last_updated  = 'December 2026';
     <p>Your answers are kept in a private record on our website that only people we authorise can see. We do not email them: our pharmacy team receives only a note that a registration is waiting. We keep the website copy for 2 years, then review it and delete it. Once you are registered, your details become part of your pharmacy record, kept as long as NHS rules require.</p>
 
     <h2 id="collection">Registering to use the prescription collection point</h2>
-    <p>If you ask to use the collection point, we use your name, date of birth and postcode to find your pharmacy record. We check your mobile number against that record and confirm how to send your collection code. Your request does not change your NHS nomination.</p>
+    <p>If you ask to use the collection point, we use your name, date of birth and postcode to find your pharmacy record. We check your mobile number against that record and confirm how to send your collection code. We record your agreement and your confirmation about items that cannot go in the collection point. We do not ask for medicine names. Your request does not change your NHS nomination.</p>
     <p>Authorised staff can read your request in a private record on our website. The email to the pharmacy contains no answers. We keep the website copy for <?php echo esc_html( bp_npreg_keep_label() ); ?>, then review it for deletion. You can ask at the counter to change your number or stop using the collection point.</p>
 
     <h2>Contact form</h2>

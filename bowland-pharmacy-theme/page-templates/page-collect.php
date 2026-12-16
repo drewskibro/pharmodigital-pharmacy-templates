@@ -13,11 +13,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 nocache_headers();
-header( "Content-Security-Policy: default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'self'" );
 header( 'Referrer-Policy: no-referrer' );
 header( 'X-Robots-Tag: noindex, nofollow' );
 $page_id  = (int) get_queried_object_id();
 $open     = $page_id && ! is_preview() && bp_collect_page_id() === $page_id;
+$target   = $open ? "'self'" : "'none'";
+header( "Content-Security-Policy: default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; form-action $target; base-uri 'none'; frame-ancestors 'self'" );
 $errors   = array();
 $received = false;
 $action   = home_url( '/collect/' );
@@ -51,7 +52,7 @@ $invalid = static function ( $key ) use ( $errors ) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><?php echo $received ? 'Request received' : 'Register for 24/7 prescription collection'; ?> | Bowland Pharmacy</title>
+  <title><?php echo ! $open ? 'RoboWall prescription collection' : ( $received ? 'Request received' : 'Register for 24/7 prescription collection' ); ?> | Bowland Pharmacy</title>
   <link rel="stylesheet" href="<?php echo esc_url( BOWLAND_PHARMACY_URI . '/assets/fonts/fonts.css' ); ?>">
   <link rel="stylesheet" href="<?php echo esc_url( BOWLAND_PHARMACY_URI . '/assets/css/collect.css?v=' . filemtime( BOWLAND_PHARMACY_DIR . '/assets/css/collect.css' ) ); ?>">
 </head>
@@ -60,7 +61,27 @@ $invalid = static function ( $key ) use ( $errors ) {
   <a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( BP_COLLECT_LOGO ); ?>" width="42" height="42" alt="">Bowland Pharmacy</a>
 </header>
 <main class="collect-main">
-<?php if ( $received ) : ?>
+<?php if ( ! $open ) : ?>
+  <section class="collect-card collect-preview" aria-labelledby="preview-title">
+    <h1 id="preview-title">RoboWall prescription collection</h1>
+    <p class="collect-note"><strong>Registration is closed.</strong> You can preview the form below, but you cannot enter or send any details.</p>
+    <h2>Form preview</h2>
+    <div class="collect-pair">
+      <div class="collect-example">First name</div>
+      <div class="collect-example">Last name</div>
+    </div>
+    <div class="collect-pair">
+      <div class="collect-example">Date of birth</div>
+      <div class="collect-example">UK postcode</div>
+    </div>
+    <div class="collect-example">UK mobile number</div>
+    <p id="mobile-hint"><?php echo esc_html( BP_COLLECT_MOBILE_PERMISSION ); ?></p>
+    <div class="collect-check" role="checkbox" aria-checked="false" aria-disabled="true"><?php echo esc_html( BP_COLLECT_CONFIRMATION ); ?></div>
+    <div class="collect-check" role="checkbox" aria-checked="false" aria-disabled="true"><?php echo esc_html( BP_COLLECT_EXCLUSIONS ); ?></div>
+    <p class="collect-note"><?php echo esc_html( BP_COLLECT_GUIDANCE ); ?></p>
+    <p class="collect-privacy">For help, call <a href="tel:01619987114">0161 998 7114</a>. <a href="<?php echo esc_url( home_url( '/privacy-policy/#collection' ) ); ?>">Read our privacy policy</a>.</p>
+  </section>
+<?php elseif ( $received ) : ?>
   <section class="collect-card collect-success">
     <span class="collect-kicker">24/7 prescription collection</span>
     <h1>Request received</h1>
@@ -79,9 +100,6 @@ $invalid = static function ( $key ) use ( $errors ) {
   </section>
   <section class="collect-card" aria-labelledby="details">
     <h2 id="details">Your details</h2>
-    <?php if ( ! $open ) : ?>
-      <p class="collect-note">Online registration is closed. Please ask at the pharmacy counter.</p>
-    <?php endif; ?>
     <p>All fields are required. Use the details on your prescription.</p>
     <?php if ( $errors ) : ?>
       <div class="collect-errors" role="alert" tabindex="-1" autofocus>
@@ -96,10 +114,8 @@ $invalid = static function ( $key ) use ( $errors ) {
       </div>
     <?php endif; ?>
     <form method="post" action="<?php echo esc_url( $action ); ?>">
-      <fieldset<?php if ( ! $open ) { echo ' disabled'; } ?>>
-        <?php if ( $open ) : ?>
-          <input type="hidden" name="collect_nonce" value="<?php echo esc_attr( wp_create_nonce( 'bp_collect_' . $page_id ) ); ?>">
-        <?php endif; ?>
+      <fieldset>
+        <input type="hidden" name="collect_nonce" value="<?php echo esc_attr( wp_create_nonce( 'bp_collect_' . $page_id ) ); ?>">
         <label hidden>Leave this field blank<input name="collect_website" tabindex="-1" autocomplete="off"></label>
         <div class="collect-pair">
           <label>First name<input id="collect-first_name" name="collect_first_name" autocomplete="given-name" maxlength="80" value="<?php echo esc_attr( $previous( 'first_name' ) ); ?>" required<?php $invalid( 'first_name' ); ?>></label>
@@ -112,6 +128,8 @@ $invalid = static function ( $key ) use ( $errors ) {
         <label>UK mobile number<input type="tel" id="collect-mobile" name="collect_mobile" autocomplete="tel" maxlength="24" aria-describedby="mobile-hint" value="<?php echo esc_attr( $previous( 'mobile' ) ); ?>" required<?php $invalid( 'mobile' ); ?>></label>
         <p id="mobile-hint"><?php echo esc_html( BP_COLLECT_MOBILE_PERMISSION ); ?></p>
         <label class="collect-check"><input type="checkbox" id="collect-confirmation" name="collect_confirmation" value="yes" aria-describedby="mobile-hint" required<?php $invalid( 'confirmation' ); ?>><span><?php echo esc_html( BP_COLLECT_CONFIRMATION ); ?></span></label>
+        <label class="collect-check"><input type="checkbox" id="collect-exclusions" name="collect_exclusions" value="yes" aria-describedby="exclusions-hint" required<?php $invalid( 'exclusions' ); ?>><span><?php echo esc_html( BP_COLLECT_EXCLUSIONS ); ?></span></label>
+        <p id="exclusions-hint" class="collect-note"><?php echo esc_html( BP_COLLECT_GUIDANCE ); ?></p>
         <p class="collect-privacy">The pharmacy team reads your details in a private record. The email alert contains no answers. <a href="<?php echo esc_url( home_url( '/privacy-policy/#collection' ) ); ?>" target="_blank" rel="noopener noreferrer">Read our privacy policy</a>.</p>
         <button type="submit">Send my request</button>
       </fieldset>

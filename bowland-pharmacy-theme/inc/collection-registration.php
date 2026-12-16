@@ -14,8 +14,18 @@ const BP_COLLECT_TITLE = '24/7 collection request';
 const BP_COLLECT_MOBILE_PERMISSION = 'If we send collection codes by text, ticking the box below gives us permission to use this number.';
 const BP_COLLECT_CONFIRMATION = 'I am registering for myself. I can use the touchscreen and would like to collect suitable prescriptions from the machine. I can receive private texts on this number.';
 
-/** Only this published, public Bowland page can receive requests. */
+const BP_COLLECT_EXCLUSIONS = 'I confirm that my prescription has no controlled drugs or items that need to be kept in a fridge. I understand that I cannot use the RoboWall for this prescription if it includes either.';
+const BP_COLLECT_GUIDANCE = 'The RoboWall is not refrigerated. If you are unsure, ask the pharmacy team before registering.';
+
+/**
+ * Publishing only makes the static preview visible. Keep the server setting
+ * absent until NPA confirmation, successful Titan testing and explicit release.
+ * Never read a request, cookie or WordPress option to switch registration on.
+ */
 function bp_collect_page_id() {
+    if ( ! defined( 'BOWLAND_ROBOWALL_REGISTRATION_OPEN' ) || true !== BOWLAND_ROBOWALL_REGISTRATION_OPEN ) {
+        return 0;
+    }
     $page = get_page_by_path( 'collect', OBJECT, array( 'page' ) );
     if ( ! $page || 'publish' !== $page->post_status || '' !== $page->post_password
         || 'page-templates/page-collect.php' !== get_page_template_slug( $page )
@@ -33,6 +43,7 @@ function bp_collect_fields() {
         'postcode'     => 'UK postcode',
         'mobile'       => 'Mobile number to verify against the PMR',
         'confirmation' => 'Request confirmed by the patient',
+        'exclusions'   => 'Prescription exclusions confirmed by the patient',
     );
 }
 
@@ -72,11 +83,20 @@ function bp_collect_validate( array $post ) {
         $errors['confirmation'] = 'Please confirm the statement about using the touchscreen and receiving private texts, or ask at the pharmacy counter.';
     }
     $values['confirmation'] = BP_COLLECT_MOBILE_PERMISSION . "\n" . BP_COLLECT_CONFIRMATION;
+    if ( 'yes' !== ( $post['collect_exclusions'] ?? '' ) ) {
+        $errors['exclusions'] = 'Please confirm the prescription exclusions. If you are unsure, ask the pharmacy team before registering.';
+    }
+    // Record the exact statement, never a list of medicines or any caller supplied wording.
+    $values['exclusions'] = BP_COLLECT_EXCLUSIONS;
     return compact( 'values', 'errors' );
 }
 
 /** A single protected value keeps all the answers together. No patient details in the title or slug. */
 function bp_collect_store( array $values ) {
+    if ( ! bp_collect_page_id() || is_preview() || BP_COLLECT_EXCLUSIONS !== ( $values['exclusions'] ?? null ) ) {
+        return 0;
+    }
+    $values = array_intersect_key( $values, bp_collect_fields() );
     $id = wp_insert_post( array(
         'post_type'    => BP_NPREG_POST_TYPE,
         'post_status'  => 'private',
@@ -153,6 +173,9 @@ function bp_collect_mark_setup( $post_id, $user ) {
 
 /** No form answers, names, mobile numbers or codes in the alert, including the text alternative. */
 function bp_collect_alert( $id ) {
+    if ( ! bp_collect_page_id() || is_preview() ) {
+        return false;
+    }
     require_once __DIR__ . '/email-soft-band.php';
 
     $to        = 'info@bowlandpharmacy.co.uk';
@@ -236,6 +259,7 @@ function bp_collect_staff_steps() {
         . '<li>Match the name, date of birth and postcode to one existing patient record on the PMR. Check for a previous request or an existing setup.</li>'
         . '<li>Verify the mobile number against the PMR. If any detail differs, including the mobile number, or there is no clear match, leave the request open. Check with the pharmacist and confirm with the patient using contact details already on file or in person. Do not overwrite a number or create a duplicate record.</li>'
         . '<li>Follow D52. Check that the patient agrees to use the machine and can use the touchscreen. Verify the tested notification route against current contact details already on file. If the route is unclear, leave the request open and confirm it with the patient. Do not assume the code will go by text.</li>'
+        . '<li>Independently check every prescription before loading. Do not use the RoboWall for any prescription containing a controlled drug or an item that needs refrigeration. The patient’s confirmation does not replace this check. Refer any uncertainty to the pharmacist.</li>'
         . '<li>Record the agreement and notification route in Titan. Only then select “Mark as set up”. This records your action in WordPress. It does not update Titan, release a prescription or send a message.</li>'
         . '</ol>';
 }
