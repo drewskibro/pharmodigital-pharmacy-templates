@@ -89,6 +89,11 @@ $tagline = dp_option( 'footer_tagline', 'Your trusted partner in health and well
             </a>
             <?php endif; ?>
           </div>
+
+          <!-- Google favourites: a plain link, not Google's button script, so nothing loads before cookie consent. -->
+          <p class="footer-favourites">
+            <a href="https://www.google.com/preferences/favorites?q=dentonpharmacy.co.uk" target="_blank" rel="noopener noreferrer" class="footer-link">Add us to your Google favourites</a>
+          </p>
         </div>
 
         <!-- Column 2: Services -->

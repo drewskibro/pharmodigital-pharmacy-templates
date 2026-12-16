@@ -5549,6 +5549,11 @@ a.sticky-cta-trust-chip:focus-visible {
   color: var(--brand-primary);
 }
 
+.footer-favourites {
+  margin-top: 1.25rem;
+  font-size: 0.9375rem;
+}
+
 .footer-contact {
   display: flex;
   flex-direction: column;
