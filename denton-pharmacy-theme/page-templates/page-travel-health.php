@@ -20,6 +20,7 @@ $th_title_line3   = dp_field( 'th_hero_title_line3', 'Fly Happy.' );
 $th_description   = dp_field( 'th_hero_description', 'Expert travel jabs and health advice for your next adventure. Book your appointment at our Denton travel clinic with ' . dp_option( 'superintendent_pharmacist', 'our expert team' ) . '.' );
 $th_cta_text      = dp_field( 'th_hero_cta_text', 'Book Appointment' );
 $th_cta_url       = dp_field( 'th_hero_cta_url' ) ?: '#travel-health-calendar';
+$th_town_link_url = is_page( 12 ) ? home_url( '/travel-clinic-stockport/' ) : '';
 
 // --- Hero image ---
 $th_hero_bg_id  = dp_field( 'th_hero_bg_image' );
@@ -51,7 +52,7 @@ $pharmacy_town     = dp_option( 'pharmacy_town', 'Denton' );
     <div class="travel-hero-grid">
 
       <!-- Left: Content -->
-      <div class="travel-hero-content">
+      <div class="travel-hero-content<?php echo $th_town_link_url ? ' travel-hero-content-with-directions' : ''; ?>">
         <div class="section-badge">
           <svg class="section-badge-icon" width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
           <span class="section-badge-text"><?php echo esc_html( $th_badge ); ?></span>
@@ -77,6 +78,11 @@ $pharmacy_town     = dp_option( 'pharmacy_town', 'Denton' );
             Call <?php echo esc_html( dp_phone() ); ?>
           </a>
         </div>
+<?php if ( $th_town_link_url ) : ?>
+          <p class="travel-hero-directions">
+            Coming from Stockport? <a href="<?php echo esc_url( $th_town_link_url ); ?>">Read about our travel clinic near Stockport</a>.
+          </p>
+<?php endif; ?>
 
         <!-- Trust Badges -->
         <div class="travel-hero-trust">

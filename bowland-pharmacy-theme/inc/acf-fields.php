@@ -3912,8 +3912,8 @@ function bp_register_acf_field_groups() {
             array( 'key' => 'field_bp_ew_stat_2_number', 'label' => 'Stat 2 — Number', 'name' => 'ew_stat_2_number', 'type' => 'text', 'default_value' => '30 mins' ),
             array( 'key' => 'field_bp_ew_stat_2_label', 'label' => 'Stat 2 — Label', 'name' => 'ew_stat_2_label', 'type' => 'text', 'default_value' => 'Treatment Time' ),
             array( 'key' => 'field_bp_ew_stat_3_icon', 'label' => 'Stat 3 — Icon', 'name' => 'ew_stat_3_icon', 'type' => 'text', 'default_value' => 'fas fa-check-circle' ),
-            array( 'key' => 'field_bp_ew_stat_3_number', 'label' => 'Stat 3 — Number', 'name' => 'ew_stat_3_number', 'type' => 'text', 'default_value' => '95%+' ),
-            array( 'key' => 'field_bp_ew_stat_3_label', 'label' => 'Stat 3 — Label', 'name' => 'ew_stat_3_label', 'type' => 'text', 'default_value' => 'Success Rate' ),
+            array( 'key' => 'field_bp_ew_stat_3_number', 'label' => 'Stat 3 — Number', 'name' => 'ew_stat_3_number', 'type' => 'text', 'default_value' => '£40' ),
+            array( 'key' => 'field_bp_ew_stat_3_label', 'label' => 'Stat 3 — Label', 'name' => 'ew_stat_3_label', 'type' => 'text', 'default_value' => 'One ear' ),
             array( 'key' => 'field_bp_ew_stat_4_icon', 'label' => 'Stat 4 — Icon', 'name' => 'ew_stat_4_icon', 'type' => 'text', 'default_value' => 'fas fa-calendar-check' ),
             array( 'key' => 'field_bp_ew_stat_4_number', 'label' => 'Stat 4 — Number', 'name' => 'ew_stat_4_number', 'type' => 'text', 'default_value' => 'Same Day' ),
             array( 'key' => 'field_bp_ew_stat_4_label', 'label' => 'Stat 4 — Label', 'name' => 'ew_stat_4_label', 'type' => 'text', 'default_value' => 'Appointments' ),
@@ -3970,7 +3970,7 @@ function bp_register_acf_field_groups() {
         'fields'   => array(
             array( 'key' => 'field_bp_ew_team_badge', 'label' => 'Badge Text', 'name' => 'ew_team_badge', 'type' => 'text', 'default_value' => 'OUR TEAM' ),
             array( 'key' => 'field_bp_ew_team_title', 'label' => 'Title', 'name' => 'ew_team_title', 'type' => 'text', 'default_value' => 'Meet Your Wythenshawe Ear Care Specialists' ),
-            array( 'key' => 'field_bp_ew_team_description', 'label' => 'Description', 'name' => 'ew_team_description', 'type' => 'textarea', 'rows' => 3, 'default_value' => 'As Wythenshawe\'s dedicated ear care practice, we\'ve helped thousands of local residents resolve their ear wax problems. We offer professional, face-to-face care with convenient access and parking nearby.' ),
+            array( 'key' => 'field_bp_ew_team_description', 'label' => 'Description', 'name' => 'ew_team_description', 'type' => 'textarea', 'rows' => 3, 'default_value' => 'Our trained team at Bowland Pharmacy offers face-to-face ear care, with free parking on site.' ),
             array(
                 'key'          => 'field_bp_ew_team_members',
                 'label'        => 'Team Members',

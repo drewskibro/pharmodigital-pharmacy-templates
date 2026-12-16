@@ -584,6 +584,16 @@ get_header();
     </div>
 
     <div class="earwax-faq-list">
+      <?php
+      $render_stockport_link = static function ( $question ) {
+        if ( ! is_page( 13 ) || $question !== 'Where are you located in Denton?' ) {
+          return;
+        }
+        ?>
+        <p>Coming from Stockport? Read about our <a href="<?php echo esc_url( home_url( '/ear-wax-removal-stockport/' ) ); ?>" style="text-decoration: underline;">ear wax removal near Stockport</a>.</p>
+        <?php
+      };
+      ?>
       <?php if ( have_rows( 'ew_faqs' ) ) : $faq_num = 0; while ( have_rows( 'ew_faqs' ) ) : the_row(); $faq_num++; ?>
         <div class="earwax-faq-item">
           <button class="earwax-faq-question" onclick="toggleFAQ(this)">
@@ -593,6 +603,7 @@ get_header();
           </button>
           <div class="earwax-faq-answer">
             <p><?php echo esc_html( get_sub_field( 'answer' ) ); ?></p>
+            <?php $render_stockport_link( get_sub_field( 'question' ) ); ?>
           </div>
         </div>
       <?php endwhile; else : ?>
@@ -615,6 +626,7 @@ get_header();
             </button>
             <div class="earwax-faq-answer">
               <p><?php echo esc_html( $faq['a'] ); ?></p>
+              <?php $render_stockport_link( $faq['q'] ); ?>
             </div>
           </div>
         <?php endforeach; ?>

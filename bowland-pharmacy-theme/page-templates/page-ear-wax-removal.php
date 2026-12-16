@@ -120,7 +120,7 @@ get_header();
       $stats = array(
         array( 'icon' => 'ew_stat_1_icon', 'number' => 'ew_stat_1_number', 'label' => 'ew_stat_1_label', 'def_icon' => 'fas fa-tag', 'def_number' => '£60', 'def_label' => 'Both Ears' ),
         array( 'icon' => 'ew_stat_2_icon', 'number' => 'ew_stat_2_number', 'label' => 'ew_stat_2_label', 'def_icon' => 'fas fa-clock', 'def_number' => '30 mins', 'def_label' => 'Treatment Time' ),
-        array( 'icon' => 'ew_stat_3_icon', 'number' => 'ew_stat_3_number', 'label' => 'ew_stat_3_label', 'def_icon' => 'fas fa-check-circle', 'def_number' => '95%+', 'def_label' => 'Success Rate' ),
+        array( 'icon' => 'ew_stat_3_icon', 'number' => 'ew_stat_3_number', 'label' => 'ew_stat_3_label', 'def_icon' => 'fas fa-check-circle', 'def_number' => '£40', 'def_label' => 'One ear' ),
         array( 'icon' => 'ew_stat_4_icon', 'number' => 'ew_stat_4_number', 'label' => 'ew_stat_4_label', 'def_icon' => 'fas fa-calendar-check', 'def_number' => 'Same Day', 'def_label' => 'Appointments' ),
       );
       foreach ( $stats as $si => $stat ) :
@@ -195,7 +195,7 @@ get_header();
         <span class="section-badge-text"><?php echo esc_html( bp_field( 'ew_team_badge', 'OUR TEAM' ) ); ?></span>
       </div>
       <h2 class="earwax-team-title"><?php echo esc_html( bp_field( 'ew_team_title', 'Meet Your Bowland Ear Care Specialists' ) ); ?></h2>
-      <p class="earwax-team-description"><?php echo esc_html( bp_field( 'ew_team_description', 'As our dedicated ear care practice, we\'ve helped thousands of local residents resolve their ear wax problems. We offer professional, face-to-face care with convenient access and parking nearby.' ) ); ?></p>
+      <p class="earwax-team-description"><?php echo esc_html( bp_field( 'ew_team_description', 'Our trained team at Bowland Pharmacy offers face-to-face ear care, with free parking on site.' ) ); ?></p>
     </div>
 
     <div class="earwax-team-grid">
@@ -346,11 +346,6 @@ get_header();
               <td>Risk Level</td>
               <td class="highlight">Very low</td>
               <td>Varies</td>
-            </tr>
-            <tr>
-              <td>Success Rate</td>
-              <td class="highlight">95%+</td>
-              <td>Under 50%</td>
             </tr>
             <tr>
               <td>Immediate Results</td>
@@ -680,7 +675,7 @@ $earwax_previous_children_answer = 'Yes, we treat patients of all ages at our Wy
           return;
         }
         ?>
-        <p>Coming from Altrincham? <a href="<?php echo esc_url( 'https://www.google.com/maps?cid=1035103864846256235' ); ?>" style="text-decoration: underline;">View Bowland Pharmacy in Wythenshawe on Google Maps</a>.</p>
+        <p>Coming from Altrincham? <a href="<?php echo esc_url( 'https://www.google.com/maps?cid=1035103864846256235' ); ?>" style="text-decoration: underline;">View Bowland Pharmacy in Wythenshawe on Google Maps</a>. Or read about our <a href="<?php echo esc_url( home_url( '/ear-wax-removal-altrincham/' ) ); ?>" style="text-decoration: underline;">ear wax removal near Altrincham</a>.</p>
         <?php
       };
       ?>
