@@ -77,7 +77,8 @@ $pharmacy_location   = bp_option( 'pharmacy_town', 'Wythenshawe' );
 // --- Rating card (page-level fields with defaults) ---
 $rating_label       = bp_field( 'hero_rating_label', 'Google Rating' );
 $rating_stars       = (int) bp_field( 'hero_rating_stars', 5 );
-$rating_count_label = bp_field( 'hero_rating_count_label', '' );
+$review_count       = trim( (string) bp_option( 'google_review_count', '' ) );
+$rating_count_label = bp_field( 'hero_rating_count_label', '' !== $review_count ? 'Based on ' . $review_count . ' reviews' : '' );
 $rating_link_text   = bp_field( 'hero_rating_link_text', 'View Reviews' );
 ?>
 

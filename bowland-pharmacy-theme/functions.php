@@ -416,6 +416,10 @@ if ( file_exists( BOWLAND_PHARMACY_DIR . '/inc/blood-test-privacy.php' ) ) {
     require_once BOWLAND_PHARMACY_DIR . '/inc/blood-test-privacy.php';
 }
 
+if ( file_exists( BOWLAND_PHARMACY_DIR . '/inc/google-rating.php' ) ) {
+    require_once BOWLAND_PHARMACY_DIR . '/inc/google-rating.php';
+}
+
 require_once get_theme_file_path('inc/hide-user-list.php');
 
 // NHS registration form: private store, answer-free alert email, "Mark as set up", due for deletion at 2 years (an administrator deletes).
@@ -429,6 +433,10 @@ require_once get_theme_file_path( 'inc/nhs-registration.php' );
  * fields return integer 0 for "No" which would be treated as falsy.
  */
 function bp_option( $field_name, $default = '' ) {
+    $live = function_exists( 'bp_google_rating_live' ) ? bp_google_rating_live( $field_name ) : null;
+    if ( null !== $live ) {
+        return $live;
+    }
     if ( function_exists( 'get_field' ) ) {
         $value = get_field( $field_name, 'option' );
         if ( $value === null || $value === '' ) {
