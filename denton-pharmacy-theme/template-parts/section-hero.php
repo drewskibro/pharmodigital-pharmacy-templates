@@ -77,7 +77,8 @@ $pharmacy_location   = dp_option( 'pharmacy_town', 'Denton' );
 // --- Rating card (page-level fields with defaults) ---
 $rating_label       = dp_field( 'hero_rating_label', 'Google Rating' );
 $rating_stars       = (int) dp_field( 'hero_rating_stars', 5 );
-$rating_count_label = dp_field( 'hero_rating_count_label', '' );
+$review_count       = trim( (string) dp_option( 'google_review_count', '' ) );
+$rating_count_label = dp_field( 'hero_rating_count_label', '' !== $review_count ? 'Based on ' . $review_count . ' reviews' : '' );
 $rating_link_text   = dp_field( 'hero_rating_link_text', 'View Reviews' );
 ?>
 
