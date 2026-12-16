@@ -14,7 +14,7 @@ $addr_line_1   = dp_option( 'pharmacy_address_line_1', '14 Ashton Road' );
 $addr_line_2   = dp_option( 'pharmacy_address_line_2', 'Denton, Manchester' );
 $addr_line_3   = dp_option( 'pharmacy_address_line_3', 'M34 3EX' );
 $full_address  = trim( $addr_line_1 . ', ' . $addr_line_2 . ' ' . $addr_line_3 );
-$last_updated  = 'November 2026';
+$last_updated  = 'December 2026';
 ?>
 
 <section class="legal-hero">
@@ -49,7 +49,7 @@ $last_updated  = 'November 2026';
 
     <h2>Content from other companies</h2>
     <ul>
-      <li>Acuity Scheduling (Squarespace): our booking calendar. It loads inside our booking pages and may set its own cookies. See its own policies.</li>
+      <li>Acuity Scheduling (Squarespace): our booking calendar. It opens only when you ask to book. Acuity then saves cookies called PHPSESSID, kept for 30 days, and AWSALBTGCORS, kept for 7 days. Google reCAPTCHA saves _GRECAPTCHA, kept for about 6 months. Stripe saves one called m, kept for more than a year. See its own policies.</li>
       <li>Google Maps, run by Google: the map on some of our pages, including our home, contact and NHS services pages. It loads inside our pages and Google may set its own cookies. See its own policies.</li>
       <li>Unsplash: photographs on many of our vaccination and travel pages. It sets no cookies for us, but it receives your device's internet address.</li>
     </ul>

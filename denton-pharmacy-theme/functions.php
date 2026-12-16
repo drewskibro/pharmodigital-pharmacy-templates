@@ -422,6 +422,9 @@ if ( file_exists( DENTON_PHARMACY_DIR . '/inc/seo.php' ) ) {
 if ( file_exists( DENTON_PHARMACY_DIR . '/inc/faq-schema.php' ) ) {
     require_once DENTON_PHARMACY_DIR . '/inc/faq-schema.php';
 }
+if ( is_readable( DENTON_PHARMACY_DIR . '/inc/calendar-on-request.php' ) ) {
+    require_once DENTON_PHARMACY_DIR . '/inc/calendar-on-request.php';
+}
 
 if ( file_exists( DENTON_PHARMACY_DIR . '/inc/blood-test-privacy.php' ) ) {
     require_once DENTON_PHARMACY_DIR . '/inc/blood-test-privacy.php';
