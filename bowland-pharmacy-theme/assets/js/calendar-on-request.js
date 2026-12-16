@@ -62,7 +62,9 @@
     var resize = safe(measure);
     var bind = safe(function () {
       var doc = frame.contentDocument;
-      var panel = doc && doc.querySelector('main');
+      // The panel link was followed before this script ran. Reload it here at full size with embed.js.
+      if (!doc) { open(false); return; }
+      var panel = doc.querySelector('main');
       if (!panel || card === panel) return;
       card = panel;
       card.querySelector('a').addEventListener('click', safe(function (event) {
@@ -169,7 +171,7 @@
     var internal = referrer && referrer.origin === location.origin &&
       referrer.pathname.replace(/\/$/, '') !== location.pathname.replace(/\/$/, '');
     if (params.get('via') || params.get('service') || params.get('appointmentType') ||
-        params.get('appointmentType[]') || (book && params.get('yf_from')) || internal) {
+        params.get('appointmentType[]') || (book && (params.get('yf_from') || params.get('booking'))) || internal) {
       if (params.get('via') === 'sc' && byId('certificate-appointments')) return;
       calendars[0].open(false);
     } else if (params.get('booking')) {
