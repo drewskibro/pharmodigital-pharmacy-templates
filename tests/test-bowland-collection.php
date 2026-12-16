@@ -72,6 +72,15 @@ function collect_rejected( $overrides = array(), $id = 33 ) {
     t_assert( ! empty( $result['errors'] ) && empty( $GLOBALS['T']['posts'] ) && empty( $GLOBALS['T']['mail'] ), 'rejected without a record or alert' );
 }
 
+function collect_check_privacy_notice() {
+    $privacy = collect_render( 'page-privacy-policy.php' );
+    t_assert( preg_match( '~<h2 id="collection">.*?(?=<h2\b|$)~s', $privacy, $section ), 'collection notice always available' );
+    $text = strip_tags( $section[0] );
+    t_assert( str_contains( $text, 'Registering to use the prescription collection point' )
+        && str_contains( $text, 'If you ask to use the collection point, we use' ), 'collection notice describes a conditional request' );
+    t_assert( ! preg_match( '~24\s*/\s*7|24\s*hours?|round the clock|always open~i', $text ), 'collection notice makes no opening hours claim' );
+}
+
 // Pausing registration closes the form but leaves the privacy notice available.
 collect_reset();
 foreach ( array(
@@ -82,13 +91,13 @@ foreach ( array(
     $GLOBALS['T']['pages']['collect'] = $change + $GLOBALS['T']['pages']['collect'];
     collect_rejected();
     $form = collect_render();
-    t_assert( str_contains( collect_render( 'page-privacy-policy.php' ), 'If you request 24/7 collection,' ), 'privacy notice remains during a pause' );
+    collect_check_privacy_notice();
     t_assert( str_contains( $form, '<fieldset disabled>' ) && ! str_contains( $form, 'name="collect_nonce"' ), 'closed form has no active submit control or nonce' );
 }
 collect_reset();
 unset( $GLOBALS['T']['pages']['collect'] );
 collect_rejected();
-t_assert( str_contains( collect_render( 'page-privacy-policy.php' ), 'id="collection"' ), 'privacy notice remains when page removed' );
+collect_check_privacy_notice();
 collect_reset();
 $GLOBALS['T']['home'] = 'https://staging.example.test';
 collect_rejected();
@@ -101,7 +110,8 @@ collect_rejected();
 $form = collect_render();
 t_assert( str_contains( $form, '<form method="post"' ) && ! str_contains( $form, '<script' ), 'no JS needed or tracking added' );
 t_assert( ! str_contains( $form, 'npreg_' ) && ! str_contains( $form, 'type="email"' ), 'no nomination controls' );
-t_assert( str_contains( $form, '/privacy-policy/#collection' ) && str_contains( collect_render( 'page-privacy-policy.php' ), 'id="collection"' ), 'specific privacy notice' );
+t_assert( str_contains( $form, '/privacy-policy/#collection' ), 'specific privacy notice link' );
+collect_check_privacy_notice();
 t_assert( str_contains( $form, 'someone else' ) && str_contains( $form, 'pharmacy counter' ), 'desk alternative' );
 t_assert( str_contains( $form, 'I am registering for myself. I can use the touchscreen and would like to collect suitable prescriptions from the machine. I can receive private texts on this number.' ), 'touchscreen and collection request' );
 t_assert( str_contains( $form, 'If we send collection codes by text,' ) && str_contains( $form, '0161 998 7114' ), 'conditional text permission and phone help' );
