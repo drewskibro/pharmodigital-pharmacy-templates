@@ -14,11 +14,17 @@
  * that nobody else can do anything, and that a delete never uses the bin.
  */
 
+// The Bowland collection suite also uses the WordPress fakes below.
+if ( defined( 'BOWLAND_COLLECTION_TESTS' ) ) {
+    return;
+}
+
 $themes = array( 'denton' => 'dp', 'bowland' => 'bp' );
 
 if ( 3 === $argc && 'theme' === $argv[1] ) {
     define( 'ABSPATH', __DIR__ . '/' );
     define( 'DAY_IN_SECONDS', 86400 );
+    define( 'OBJECT', 'OBJECT' );
     define( 'HOUR_IN_SECONDS', 3600 );
     $GLOBALS['T_SLUG']   = $argv[2];
     $GLOBALS['T_PREFIX'] = $themes[ $argv[2] ];
@@ -151,7 +157,11 @@ function wp_insert_post( $args, $wp_error = false ) {
     $GLOBALS['T']['posts'][ $id ] = array_merge( $args, array( 'ID' => $id, 'post_date_gmt' => gmdate( 'Y-m-d H:i:s' ) ) );
     return $id;
 }
-function update_post_meta( $id, $key, $value ) { $GLOBALS['T']['meta'][ $id ][ $key ] = $value; }
+function update_post_meta( $id, $key, $value ) {
+    if ( $key !== ( $GLOBALS['T']['failed_key'] ?? null ) ) {
+        $GLOBALS['T']['meta'][ $id ][ $key ] = $value;
+    }
+}
 function get_post_meta( $id, $key, $single = false ) { return isset( $GLOBALS['T']['meta'][ $id ][ $key ] ) ? $GLOBALS['T']['meta'][ $id ][ $key ] : ''; }
 /** A small WP_Query: post type, status ('any' leaves out the bin), an inclusive date_query on post_date_gmt and a NOT EXISTS meta_query. */
 function t_query_matches( $p, $q ) {
@@ -220,9 +230,22 @@ function wp_get_current_user() { return $GLOBALS['T']['user_obj']; }
 function wp_create_nonce( $action ) { return 'ok:' . $action; }
 class T_Die extends Exception {}
 function wp_die( $message ) { throw new T_Die( $message ); }
-function wp_mail( $to, $subject, $body, $headers ) { $GLOBALS['T']['mail'][] = compact( 'to', 'subject', 'body', 'headers' ); return true; }
+function wp_mail( $to, $subject, $body, $headers ) {
+    $mail = compact( 'to', 'subject', 'body', 'headers' );
+    if ( ! empty( $GLOBALS['T']['actions']['phpmailer_init'] ) ) {
+        $mailer = (object) array( 'Subject' => $subject, 'AltBody' => '' );
+        do_action_ref( 'phpmailer_init', $mailer );
+        $mail['text'] = $mailer->AltBody;
+        $GLOBALS['T']['mailer'] = $mailer;
+    }
+    $GLOBALS['T']['mail'][] = $mail;
+    return $GLOBALS['T']['mail_ok'] ?? true;
+}
 function admin_url( $path = '' ) { return 'https://example.test/wp-admin/' . $path; }
-function home_url( $path = '' ) { return 'https://example.test' . $path; }
+function home_url( $path = '' ) { return ( $GLOBALS['T']['home'] ?? 'https://example.test' ) . $path; }
+function get_page_by_path( $path, $output, $types ) {
+    return isset( $GLOBALS['T']['pages'][ $path ] ) ? (object) $GLOBALS['T']['pages'][ $path ] : null;
+}
 function wp_parse_url( $url, $component ) { return parse_url( $url, $component ); }
 function wp_next_scheduled( $hook ) { return isset( $GLOBALS['T']['events'][ $hook ] ) ? $GLOBALS['T']['events'][ $hook ]['ts'] : false; }
 function wp_schedule_event( $ts, $recurrence, $hook ) {

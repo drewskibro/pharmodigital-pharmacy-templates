@@ -1,0 +1,213 @@
+<?php
+/**
+ * php tests/test-bowland-collection.php
+ * The production form, staff screen and intercepted mail run with in-memory WordPress fakes.
+ * No network, real registrations, mail transport or WordPress installation required.
+ */
+if ( 'cli' !== PHP_SAPI ) {
+    exit;
+}
+define( 'BOWLAND_COLLECTION_TESTS', true );
+define( 'ABSPATH', __DIR__ . '/' );
+define( 'OBJECT', 'OBJECT' );
+define( 'MINUTE_IN_SECONDS', 60 );
+define( 'HOUR_IN_SECONDS', 3600 );
+define( 'BOWLAND_PHARMACY_DIR', dirname( __DIR__ ) . '/bowland-pharmacy-theme' );
+define( 'BOWLAND_PHARMACY_URI', '/theme' );
+require __DIR__ . '/test-nhs-registration-store.php';
+$GLOBALS['T_PREFIX'] = 'bp';
+$GLOBALS['T_SLUG']   = 'bowland';
+t_reset();
+require BOWLAND_PHARMACY_DIR . '/inc/nhs-registration.php';
+
+function is_preview() { return $GLOBALS['T']['preview'] ?? false; }
+function get_queried_object_id() { return $GLOBALS['T']['page_id'] ?? 33; }
+function get_page_template_slug( $page ) { return $page->template; }
+function nocache_headers() {}
+function wp_slash( $value ) { return $value; } // Fake update_post_meta does not strip slashes.
+function wp_generate_uuid4() { return '87654321-1234-4321-8678-abcdef123456'; }
+function wp_is_uuid( $uuid, $version ) { return $uuid === wp_generate_uuid4(); }
+function add_query_arg( $name, $value, $url ) { return "$url?$name=$value"; }
+function remove_action( $hook, $cb ) {
+    $callbacks = &$GLOBALS['T']['actions'][ $hook ];
+    unset( $callbacks[ array_search( $cb, $callbacks, true ) ] );
+}
+function collect_reset() {
+    t_reset();
+    do_action( 'init' );
+    $GLOBALS['T']['home'] = 'https://bowlandpharmacy.co.uk';
+    $GLOBALS['T']['pages']['collect'] = array(
+        'ID' => 33, 'post_status' => 'publish', 'post_password' => '', 'template' => 'page-templates/page-collect.php',
+    );
+    $_SERVER['REQUEST_METHOD'] = 'POST';
+}
+function collect_post( $overrides = array() ) {
+    return array_merge( array(
+        'collect_nonce' => wp_create_nonce( 'bp_collect_33' ), 'collect_website' => '',
+        'collect_first_name' => 'Example', 'collect_last_name' => 'Testperson', 'collect_dob' => '1992-02-29',
+        'collect_postcode' => 'm23 1jx', 'collect_mobile' => '+44 7700 900123', 'collect_confirmation' => 'yes',
+    ), $overrides );
+}
+function collect_render( $file = 'page-collect.php' ) {
+    ob_start();
+    try {
+        include BOWLAND_PHARMACY_DIR . '/page-templates/' . $file;
+        return ob_get_contents();
+    } finally {
+        ob_end_clean();
+    }
+}
+function collect_staff( $id, $column = '' ) {
+    $GLOBALS['T']['user_caps'] = t_branch_caps();
+    ob_start();
+    if ( $column ) {
+        bp_npreg_column( $column, $id );
+    } else {
+        bp_npreg_meta_box_html( get_post( $id ) );
+    }
+    return ob_get_clean();
+}
+function collect_rejected( $overrides = array(), $id = 33 ) {
+    $result = bp_collect_submit( $id, collect_post( $overrides ) );
+    t_assert( ! empty( $result['errors'] ) && empty( $GLOBALS['T']['posts'] ) && empty( $GLOBALS['T']['mail'] ), 'rejected without a record or alert' );
+}
+
+// The form and privacy wording must follow publication, visibility and the selected template.
+collect_reset();
+foreach ( array(
+    array( 'post_status' => 'draft' ), array( 'post_status' => 'private' ), array( 'post_status' => 'trash' ),
+    array( 'post_password' => 'protected' ), array( 'template' => 'default' ), array( 'ID' => 34 ),
+) as $change ) {
+    collect_reset();
+    $GLOBALS['T']['pages']['collect'] = $change + $GLOBALS['T']['pages']['collect'];
+    collect_rejected();
+    $form = collect_render();
+    t_assert( str_contains( $form, '<fieldset disabled>' ) && ! str_contains( $form, 'name="collect_nonce"' ), 'closed form has no active submit control or nonce' );
+}
+collect_reset();
+unset( $GLOBALS['T']['pages']['collect'] );
+collect_rejected();
+t_assert( ! str_contains( collect_render( 'page-privacy-policy.php' ), 'id="collection"' ), 'no premature privacy section' );
+collect_reset();
+$GLOBALS['T']['home'] = 'https://staging.example.test';
+collect_rejected();
+collect_reset();
+$GLOBALS['T']['preview'] = true;
+collect_rejected();
+collect_reset();
+$_SERVER['REQUEST_METHOD'] = 'GET';
+collect_rejected();
+$form = collect_render();
+t_assert( str_contains( $form, '<form method="post"' ) && ! str_contains( $form, '<script' ), 'no JS needed or tracking added' );
+t_assert( ! str_contains( $form, 'npreg_' ) && ! str_contains( $form, 'type="email"' ), 'no nomination controls' );
+t_assert( str_contains( $form, '/privacy-policy/#collection' ) && str_contains( collect_render( 'page-privacy-policy.php' ), 'id="collection"' ), 'specific privacy notice' );
+t_assert( str_contains( $form, 'someone else' ) && str_contains( $form, 'pharmacy counter' ), 'desk alternative' );
+$_GET['received'] = wp_generate_uuid4();
+t_assert( ! str_contains( collect_render(), 'Request received' ), 'no invented success' );
+
+collect_reset();
+foreach ( collect_post() as $key => $value ) {
+    if ( 'collect_website' !== $key ) {
+        collect_rejected( array( $key => '' ) );
+        collect_rejected( array( $key => array( 'bad' ) ) );
+    }
+}
+foreach ( array(
+    'collect_nonce' => array( 'good-nonce', 'ok:bp_collect_45' ),
+    'collect_website' => array( 'bot' ),
+    'collect_confirmation' => array( 'no', '1', 'proxy' ),
+    'collect_dob' => array( '1991-02-29', '1992-13-01', '2999-02-12', '01/01/2000' ),
+    'collect_first_name' => array( '<b>Example</b>', '12345', str_repeat( 'a', 81 ) ),
+    'collect_postcode' => array( 'MM', '123456', 'M23 111', 'Q1 1QZ' ),
+    'collect_mobile' => array( '01614960000', '07700900', 'words07700900123', '07000900123', '07600900123', '077009001234' ),
+) as $key => $bad_values ) {
+    foreach ( $bad_values as $bad ) {
+        collect_rejected( array( $key => $bad ) );
+    }
+}
+$valid = bp_collect_validate( collect_post( array( 'collect_mobile' => '07700 900123', 'collect_first_name' => 'Éva', 'collect_last_name' => "O\'Neil-Smith" ) ) );
+t_assert( ! $valid['errors'] && "O'Neil-Smith" === $valid['values']['last_name'], 'accept names with punctuation and accents' );
+$_POST = collect_post( array( 'collect_last_name' => '"><script>bad</script>' ) );
+$error = collect_render();
+t_assert( str_contains( $error, 'aria-invalid="true"' ) && ! str_contains( $error, '<script>' ), 'error escaped and linked' );
+
+// The real form POST redirects without exposing data, and the resulting GET cannot repeat it.
+collect_reset();
+$_POST = collect_post( array( 'npreg_nhs_number' => '1234567890', 'npreg_comments' => 'ignore this', 'npreg_collection' => 'delivery' ) );
+try {
+    collect_render();
+    throw new Exception( 'missing receipt redirect' );
+} catch ( T_Redirect $redirect ) {
+    t_assert( home_url( '/collect/?received=' . wp_generate_uuid4() ) === $redirect->getMessage(), 'only a random receipt in the URL' );
+}
+$_POST = array();
+$_SERVER['REQUEST_METHOD'] = 'GET';
+$_GET['received'] = wp_generate_uuid4();
+$success = collect_render();
+t_assert( str_contains( $success, 'Request received' ) && str_contains( $success, 'Wait for a text' ) && ! str_contains( $success, '<form' ), 'pending review and wait for code' );
+t_assert( 1 === count( $GLOBALS['T']['posts'] ) && 1 === count( $GLOBALS['T']['mail'] ), 'one save and one alert' );
+$post = get_post( 100 );
+t_assert( BP_NPREG_POST_TYPE === $post->post_type && 'private' === $post->post_status && BP_COLLECT_TITLE === $post->post_title && '' === $post->post_content, 'existing private queue, no answers in post fields' );
+$answers = bp_collect_answers( $post );
+t_assert( array( 'Example', 'Testperson', '29/02/1992', 'M23 1JX', '07700900123', BP_COLLECT_CONFIRMATION ) === array_values( $answers ), 'exact data and consent recorded' );
+t_assert( ! get_post_meta( 100, '_bp_npreg_collection', true ), 'no nomination metadata' );
+$mail = $GLOBALS['T']['mail'][0];
+t_assert( 'info@bowlandpharmacy.co.uk' === $mail['to'] && 2 === count( $mail['headers'] ), 'only Bowland' );
+t_assert( str_contains( $mail['headers'][1], 'wordpress@bowlandpharmacy.co.uk' ), 'NHS sender route' );
+t_assert( str_contains( $mail['body'], 'prefers-color-scheme:dark' ) && str_contains( $mail['body'], 'v:roundrect' ), 'shared email frame' );
+foreach ( array( $mail['body'], $mail['text'] ) as $part ) {
+    $part = html_entity_decode( $part, ENT_QUOTES, 'UTF-8' );
+    foreach ( array( 'NHS registrations', 'Do not change the NHS nomination', 'Mark as set up', 'post.php?post=100&action=edit', '14519140' ) as $word ) {
+        t_assert( str_contains( $part, $word ), 'alert missing ' . $word );
+    }
+}
+foreach ( array( 'Testperson', '29/02/1992', '1992-02-29', 'M23 1JX', '07700900123', '900123', '1234567890', 'ignore this' ) as $answer ) {
+    t_assert( ! str_contains( serialize( $mail ), $answer ) && ! str_contains( serialize( $GLOBALS['T']['transients'] ), $answer ), 'no answers in mail or transients' );
+}
+t_assert( '' === $GLOBALS['T']['mailer']->AltBody && empty( $GLOBALS['T']['actions']['phpmailer_init'] ), 'mailer restored after alert' );
+$detail = collect_staff( 100 );
+$column = collect_staff( 100, 'bp_npreg_how' );
+t_assert( str_contains( $column, '24/7 collection only' ) && ! str_contains( $column, 'failed' ), 'clear request type in list' );
+foreach ( array( '24/7 collection only', 'Do not change the NHS nomination', 'existing patient record', 'leave the request open', 'duplicate', '07700900123', 'Mark as set up' ) as $word ) {
+    t_assert( str_contains( $detail, $word ), 'staff view missing ' . $word );
+}
+t_assert( ! str_contains( $detail, 'Delete this registration' ) && ! str_contains( $detail, 'GP practice' ), 'staff cannot delete and see no NHS fields' );
+$nonce = wp_create_nonce( BP_NPREG_SETUP_ACTION . '_100' );
+$GLOBALS['T']['user_caps'] = null;
+t_assert( ! bp_npreg_mark_setup( 100, $nonce ), 'no public setup' );
+$GLOBALS['T']['user_caps'] = t_branch_caps();
+t_assert( ! bp_npreg_mark_setup( 100, 'bad' ) && bp_npreg_mark_setup( 100, $nonce ), 'existing staff action requires its nonce' );
+t_assert( str_contains( collect_staff( 100 ), 'Set up by' ) && ! str_contains( collect_staff( 100 ), 'Mark as set up' ), 'setup audited' );
+t_age_post( 100, t_keep_seconds() );
+t_assert( bp_npreg_is_due( 100 ), 'review inherited' );
+
+collect_reset();
+$GLOBALS['T']['insert_ok'] = false;
+collect_rejected();
+collect_reset();
+$GLOBALS['T']['failed_key'] = '_bp_collect_answers';
+$failed = bp_collect_submit( 33, collect_post() );
+t_assert( ! empty( $failed['errors'] ) && empty( $GLOBALS['T']['mail'] ) && str_contains( collect_staff( 100 ), 'Incomplete request' )
+    && ! bp_npreg_mark_setup( 100, $nonce ), 'partial save can never become a nomination or be marked as set up' );
+collect_reset();
+$GLOBALS['T']['mail_ok'] = false;
+$old = ini_set( 'error_log', '/dev/null' );
+$saved = bp_collect_submit( 33, collect_post() );
+ini_set( 'error_log', $old );
+t_assert( isset( $saved['receipt'] ) && str_contains( collect_staff( 100, 'bp_npreg_how' ), 'Email alert failed' ), 'keep and flag failed alert' );
+collect_reset();
+$throw = static function () { throw new RuntimeException( 'Simulated transport failure' ); };
+add_action( 'phpmailer_init', $throw );
+$old = ini_set( 'error_log', '/dev/null' );
+$saved = bp_collect_submit( 33, collect_post() );
+ini_set( 'error_log', $old );
+remove_action( 'phpmailer_init', $throw );
+t_assert( isset( $saved['receipt'] ) && str_contains( collect_staff( 100, 'bp_npreg_how' ), 'Email alert failed' ), 'mail exception must not lose a saved request' );
+collect_reset();
+for ( $i = 0; $i < BP_NPREG_MAX_PER_HOUR; ++$i ) {
+    t_assert( isset( bp_collect_submit( 33, collect_post() )['receipt'] ), 'under rate limit' );
+}
+t_assert( ! empty( bp_collect_submit( 33, collect_post() )['errors'] ) && bp_npreg_rate_ok(), 'rate limit separate from NHS registrations' );
+$nhs = bp_npreg_store( bp_npreg_validate( t_good_post() )['values'] );
+t_assert( null === bp_collect_answers( $nhs ) && ! str_contains( collect_staff( $nhs ), '24/7' ), 'ordinary NHS request unchanged' );
+echo "All Bowland 24/7 collection checks passed. No mail sent.\n";
