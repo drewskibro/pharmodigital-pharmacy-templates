@@ -184,8 +184,10 @@
     var referrer = book && document.referrer && new URL(document.referrer);
     var internal = referrer && referrer.origin === location.origin &&
       referrer.pathname.replace(/\/$/, '') !== location.pathname.replace(/\/$/, '');
+    // The Pharmacy Help chat marks its booking links with ath_fd=booking and sends no referrer.
+    var marked = book && (params.get('yf_from') || params.get('booking') || params.get('ath_fd') === 'booking');
     if (params.get('via') || params.get('service') || params.get('appointmentType') ||
-        params.get('appointmentType[]') || (book && (params.get('yf_from') || params.get('booking'))) || internal) {
+        params.get('appointmentType[]') || marked || internal) {
       if (params.get('via') === 'sc' && byId('certificate-appointments')) return;
       calendars[0].open(false);
     } else if (params.get('booking')) {
