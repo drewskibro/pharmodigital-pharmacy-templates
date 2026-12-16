@@ -47,7 +47,21 @@
       window.removeEventListener('resize', resize);
       frame.style.removeProperty('--calendar-panel-height');
       frame.removeAttribute('data-calendar-hold');
-      frame.removeAttribute('srcdoc');
+      var replaced = false;
+      try {
+        // Load the calendar in the panel's place in the history, so the first Back still leaves the page.
+        frame.contentWindow.location.replace(frame.src);
+        replaced = !!window.MutationObserver;
+      } catch (ignore) { /* Removing srcdoc below loads it instead. */ }
+      if (replaced) {
+        // srcdoc stays until a page script picks another calendar. Removing it then loads that address, as before.
+        new window.MutationObserver(function (records, watcher) {
+          watcher.disconnect();
+          frame.removeAttribute('srcdoc');
+        }).observe(frame, { attributes: true, attributeFilter: ['src'] });
+      } else {
+        frame.removeAttribute('srcdoc');
+      }
       frame.dispatchEvent(new Event('calendar-open'));
       if (focus) frame.focus({ preventScroll: true });
     }
