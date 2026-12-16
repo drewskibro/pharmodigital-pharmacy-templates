@@ -157,10 +157,16 @@ function wp_insert_post( $args, $wp_error = false ) {
     $GLOBALS['T']['posts'][ $id ] = array_merge( $args, array( 'ID' => $id, 'post_date_gmt' => gmdate( 'Y-m-d H:i:s' ) ) );
     return $id;
 }
-function update_post_meta( $id, $key, $value ) {
-    if ( $key !== ( $GLOBALS['T']['failed_key'] ?? null ) ) {
-        $GLOBALS['T']['meta'][ $id ][ $key ] = $value;
+function update_post_meta( $id, $key, $value, $previous = '' ) {
+    $override = apply_filters( 'update_post_metadata', null, $id, $key, $value, $previous );
+    if ( null !== $override ) {
+        return (bool) $override;
     }
+    if ( $key === ( $GLOBALS['T']['failed_key'] ?? null ) || ( ! empty( $previous ) && $previous !== get_post_meta( $id, $key, true ) ) ) {
+        return false;
+    }
+    $GLOBALS['T']['meta'][ $id ][ $key ] = $value;
+    return true;
 }
 function get_post_meta( $id, $key, $single = false ) { return isset( $GLOBALS['T']['meta'][ $id ][ $key ] ) ? $GLOBALS['T']['meta'][ $id ][ $key ] : ''; }
 /** A small WP_Query: post type, status ('any' leaves out the bin), an inclusive date_query on post_date_gmt and a NOT EXISTS meta_query. */

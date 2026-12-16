@@ -624,6 +624,10 @@ add_filter( 'wp_insert_post_data', 'bp_npreg_lock_record', 10, 2 );
 
 /** Who set a registration up and when: array( 'by' => name, 'user' => ID, 'at' => timestamp ), or null if not yet. */
 function bp_npreg_setup_record( $post_id ) {
+    $collection = get_post_meta( $post_id, '_bp_collect_setup', true );
+    if ( '' !== $collection ) {
+        return bp_collect_setup_record( $collection );
+    }
     $at = (int) get_post_meta( $post_id, '_bp_npreg_setup__at', true );
     if ( ! $at ) {
         return null;
@@ -645,7 +649,8 @@ function bp_npreg_setup_text( array $record ) {
  * can open registrations, and that the ID really is a registration. The first record stands.
  * Returns true if the registration is (now) marked as set up.
  */
-function bp_npreg_mark_setup( $post_id, $nonce ) {
+function bp_npreg_mark_setup( $post_id, $nonce, &$retry_collection = false ) {
+    $retry_collection = false;
     $post_id = (int) $post_id;
     if ( ! $post_id || ! wp_verify_nonce( (string) $nonce, BP_NPREG_SETUP_ACTION . '_' . $post_id ) ) {
         return false;
@@ -654,8 +659,13 @@ function bp_npreg_mark_setup( $post_id, $nonce ) {
     if ( ! $post || BP_NPREG_POST_TYPE !== $post->post_type || ! current_user_can( 'edit_post', $post_id ) ) {
         return false;
     }
-    if ( array() === bp_collect_answers( $post ) ) {
+    $answers = bp_collect_answers( $post );
+    if ( array() === $answers ) {
         return false;
+    }
+    if ( null !== $answers ) {
+        $retry_collection = ! bp_collect_mark_setup( $post_id, wp_get_current_user() );
+        return ! $retry_collection;
     }
     if ( bp_npreg_setup_record( $post_id ) ) {
         return true;
@@ -671,7 +681,15 @@ function bp_npreg_mark_setup( $post_id, $nonce ) {
 function bp_npreg_mark_setup_handler() {
     $post_id = isset( $_POST['bp_npreg_post'] ) ? (int) $_POST['bp_npreg_post'] : 0;
     $nonce   = isset( $_POST['bp_npreg_setup_nonce'] ) ? (string) $_POST['bp_npreg_setup_nonce'] : '';
-    if ( ! bp_npreg_mark_setup( $post_id, $nonce ) ) {
+    if ( ! bp_npreg_mark_setup( $post_id, $nonce, $retry_collection ) ) {
+        if ( $retry_collection ) {
+            $url = admin_url( 'post.php?post=' . $post_id . '&action=edit' );
+            wp_die(
+                'WordPress could not confirm the setup. <strong>Do not repeat the PMR update.</strong> '
+                . '<a href="' . esc_url( $url ) . '">Reopen the collection request</a>. If it still shows New, try “Mark as set up” again in WordPress only.',
+                'Collection setup not confirmed', array( 'response' => 500 )
+            );
+        }
         wp_die( 'Sorry, this registration could not be marked as set up. Please go back, refresh the page and try again.', 'Not marked as set up', array( 'response' => 403, 'back_link' => true ) );
     }
     wp_safe_redirect( admin_url( 'post.php?post=' . $post_id . '&action=edit' ) );

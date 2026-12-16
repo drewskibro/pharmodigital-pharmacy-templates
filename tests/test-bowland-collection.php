@@ -72,7 +72,7 @@ function collect_rejected( $overrides = array(), $id = 33 ) {
     t_assert( ! empty( $result['errors'] ) && empty( $GLOBALS['T']['posts'] ) && empty( $GLOBALS['T']['mail'] ), 'rejected without a record or alert' );
 }
 
-// The form and privacy wording must follow publication, visibility and the selected template.
+// Pausing registration closes the form but leaves the privacy notice available.
 collect_reset();
 foreach ( array(
     array( 'post_status' => 'draft' ), array( 'post_status' => 'private' ), array( 'post_status' => 'trash' ),
@@ -82,12 +82,13 @@ foreach ( array(
     $GLOBALS['T']['pages']['collect'] = $change + $GLOBALS['T']['pages']['collect'];
     collect_rejected();
     $form = collect_render();
+    t_assert( str_contains( collect_render( 'page-privacy-policy.php' ), 'If you request 24/7 collection,' ), 'privacy notice remains during a pause' );
     t_assert( str_contains( $form, '<fieldset disabled>' ) && ! str_contains( $form, 'name="collect_nonce"' ), 'closed form has no active submit control or nonce' );
 }
 collect_reset();
 unset( $GLOBALS['T']['pages']['collect'] );
 collect_rejected();
-t_assert( ! str_contains( collect_render( 'page-privacy-policy.php' ), 'id="collection"' ), 'no premature privacy section' );
+t_assert( str_contains( collect_render( 'page-privacy-policy.php' ), 'id="collection"' ), 'privacy notice remains when page removed' );
 collect_reset();
 $GLOBALS['T']['home'] = 'https://staging.example.test';
 collect_rejected();
@@ -102,6 +103,9 @@ t_assert( str_contains( $form, '<form method="post"' ) && ! str_contains( $form,
 t_assert( ! str_contains( $form, 'npreg_' ) && ! str_contains( $form, 'type="email"' ), 'no nomination controls' );
 t_assert( str_contains( $form, '/privacy-policy/#collection' ) && str_contains( collect_render( 'page-privacy-policy.php' ), 'id="collection"' ), 'specific privacy notice' );
 t_assert( str_contains( $form, 'someone else' ) && str_contains( $form, 'pharmacy counter' ), 'desk alternative' );
+t_assert( str_contains( $form, 'I am registering for myself. I can use the touchscreen and would like to collect suitable prescriptions from the machine. I can receive private texts on this number.' ), 'touchscreen and collection request' );
+t_assert( str_contains( $form, 'If we send collection codes by text,' ) && str_contains( $form, '0161 998 7114' ), 'conditional text permission and phone help' );
+t_assert( str_contains( $form, 'Only visit the collection point once you receive a code confirming your prescription is ready.' ), 'no promised notification channel' );
 $_GET['received'] = wp_generate_uuid4();
 t_assert( ! str_contains( collect_render(), 'Request received' ), 'no invented success' );
 
@@ -144,12 +148,12 @@ $_POST = array();
 $_SERVER['REQUEST_METHOD'] = 'GET';
 $_GET['received'] = wp_generate_uuid4();
 $success = collect_render();
-t_assert( str_contains( $success, 'Request received' ) && str_contains( $success, 'Wait for a text' ) && ! str_contains( $success, '<form' ), 'pending review and wait for code' );
+t_assert( str_contains( $success, 'Request received' ) && str_contains( $success, 'Wait for your collection code' ) && ! str_contains( $success, 'a text' ) && str_contains( $success, '0161 998 7114' ) && ! str_contains( $success, '<form' ), 'pending review and wait for code' );
 t_assert( 1 === count( $GLOBALS['T']['posts'] ) && 1 === count( $GLOBALS['T']['mail'] ), 'one save and one alert' );
 $post = get_post( 100 );
 t_assert( BP_NPREG_POST_TYPE === $post->post_type && 'private' === $post->post_status && BP_COLLECT_TITLE === $post->post_title && '' === $post->post_content, 'existing private queue, no answers in post fields' );
 $answers = bp_collect_answers( $post );
-t_assert( array( 'Example', 'Testperson', '29/02/1992', 'M23 1JX', '07700900123', BP_COLLECT_CONFIRMATION ) === array_values( $answers ), 'exact data and consent recorded' );
+t_assert( array( 'Example', 'Testperson', '29/02/1992', 'M23 1JX', '07700900123', BP_COLLECT_MOBILE_PERMISSION . "\n" . BP_COLLECT_CONFIRMATION ) === array_values( $answers ), 'exact data and consent recorded' );
 t_assert( ! get_post_meta( 100, '_bp_npreg_collection', true ), 'no nomination metadata' );
 $mail = $GLOBALS['T']['mail'][0];
 t_assert( 'info@bowlandpharmacy.co.uk' === $mail['to'] && 2 === count( $mail['headers'] ), 'only Bowland' );
@@ -168,9 +172,13 @@ t_assert( '' === $GLOBALS['T']['mailer']->AltBody && empty( $GLOBALS['T']['actio
 $detail = collect_staff( 100 );
 $column = collect_staff( 100, 'bp_npreg_how' );
 t_assert( str_contains( $column, '24/7 collection only' ) && ! str_contains( $column, 'failed' ), 'clear request type in list' );
-foreach ( array( '24/7 collection only', 'Do not change the NHS nomination', 'existing patient record', 'leave the request open', 'duplicate', '07700900123', 'Mark as set up' ) as $word ) {
+foreach ( array( '24/7 collection only', 'Do not change the NHS nomination', 'existing patient record', 'leave the request open', 'duplicate', '07700900123', 'Follow D52', 'can use the touchscreen', 'tested notification route', 'Record the agreement and notification route in Titan', 'Mark as set up', 'release a prescription or send a message' ) as $word ) {
     t_assert( str_contains( $detail, $word ), 'staff view missing ' . $word );
 }
+ob_start();
+bp_npreg_help_page();
+$help = ob_get_clean();
+t_assert( str_contains( $help, 'Follow D52' ) && str_contains( $help, 'Record the agreement and notification route in Titan' ), 'staff help reflects the same instructions' );
 t_assert( ! str_contains( $detail, 'Delete this registration' ) && ! str_contains( $detail, 'GP practice' ), 'staff cannot delete and see no NHS fields' );
 $nonce = wp_create_nonce( BP_NPREG_SETUP_ACTION . '_100' );
 $GLOBALS['T']['user_caps'] = null;
@@ -181,6 +189,57 @@ t_assert( str_contains( collect_staff( 100 ), 'Set up by' ) && ! str_contains( c
 t_age_post( 100, t_keep_seconds() );
 t_assert( bp_npreg_is_due( 100 ), 'review inherited' );
 
+// Simulate partial staff identity writes and a failed time write, including a false success from storage.
+foreach ( array( 'by', 'user', 'at' ) as $lost ) {
+    collect_reset();
+    bp_collect_submit( 33, collect_post() );
+    $GLOBALS['T']['user_caps'] = t_branch_caps();
+    $damage = static function ( $override, $id, $key, $value ) use ( $lost ) {
+        if ( '_bp_collect_setup' === $key && isset( $value[ $lost ] ) ) {
+            unset( $value[ $lost ] );
+            $GLOBALS['T']['meta'][ $id ][ $key ] = $value;
+            return true;
+        }
+        return $override;
+    };
+    add_filter( 'update_post_metadata', $damage, 10, 4 );
+    $_POST = array( 'bp_npreg_post' => 100, 'bp_npreg_setup_nonce' => $nonce );
+    try {
+        bp_npreg_mark_setup_handler();
+        throw new Exception( 'a failed confirmation must not redirect to success' );
+    } catch ( T_Die $error ) {
+        t_assert( str_contains( $error->getMessage(), 'Do not repeat the PMR update' ) && str_contains( $error->getMessage(), 'in WordPress only' ), 'specific retry guidance' );
+    }
+    remove_action( 'update_post_metadata', $damage );
+    $partial = get_post_meta( 100, '_bp_collect_setup', true );
+    t_assert( ! isset( $partial['at'] ) && 'New' === collect_staff( 100, 'bp_npreg_status' ), 'missing ' . $lost . ' stays New' );
+    t_assert( bp_npreg_mark_setup( 100, $nonce ) && 7 === bp_npreg_setup_record( 100 )['user'], 'staff can retry after a missing ' . $lost );
+    t_assert( count( $GLOBALS['T']['mail'] ) === 1, 'no duplicate email on retry' );
+}
+
+// An overlapping staff member finishes while the original request is about to save the time.
+collect_reset();
+bp_collect_submit( 33, collect_post() );
+$GLOBALS['T']['user_caps'] = t_branch_caps();
+$race = static function ( $override, $id, $key, $value ) use ( &$race, $nonce ) {
+    if ( '_bp_collect_setup' === $key && isset( $value['at'] ) ) {
+        remove_action( 'update_post_metadata', $race );
+        $first = $GLOBALS['T']['user_obj'];
+        $GLOBALS['T']['user_obj'] = (object) array( 'ID' => 21, 'display_name' => 'Second example' );
+        t_assert( bp_npreg_mark_setup( $id, $nonce ), 'second staff member finishes first' );
+        $GLOBALS['T']['user_obj'] = $first;
+    }
+    return $override;
+};
+add_filter( 'update_post_metadata', $race, 10, 4 );
+t_assert( ! bp_npreg_mark_setup( 100, $nonce ), 'an overlapping confirmation cannot overwrite the first complete identity' );
+$winner = bp_npreg_setup_record( 100 );
+t_assert( 21 === $winner['user'] && 'Second example' === $winner['by'] && $winner['at'] > 0, 'complete identity and date stay together' );
+t_assert( bp_npreg_mark_setup( 100, $nonce ) && $winner === bp_npreg_setup_record( 100 ), 'completed confirmation stays put on retry' );
+
+collect_reset();
+$GLOBALS['T']['failed_key'] = '_bp_collect_setup';
+t_assert( isset( bp_collect_submit( 33, collect_post() )['errors'] ) && ! $GLOBALS['T']['mail'], 'no alert without the initial setup state' );
 collect_reset();
 $GLOBALS['T']['insert_ok'] = false;
 collect_rejected();

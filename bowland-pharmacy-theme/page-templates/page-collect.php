@@ -65,15 +65,17 @@ $invalid = static function ( $key ) use ( $errors ) {
     <span class="collect-kicker">24/7 prescription collection</span>
     <h1>Request received</h1>
     <p>Our team will check your details before setting up collection. Your NHS nomination stays the same.</p>
-    <p><strong>Wait for a text with your collection code.</strong> Your request does not mean your prescription is ready. Only visit the collection point once you have your code.</p>
+    <p><strong>Wait for your collection code.</strong> Your request does not mean your prescription is ready. Only visit the collection point once you receive a code confirming your prescription is ready.</p>
+    <p>For help, call <a href="tel:01619987114">0161 998 7114</a> during pharmacy opening hours.</p>
     <a href="<?php echo esc_url( home_url( '/' ) ); ?>">Return to Bowland Pharmacy</a>
   </section>
 <?php else : ?>
   <section class="collect-intro">
     <h1>Register for <span>24/7</span> prescription collection</h1>
     <p>Request access to the collection point outside Bowland Pharmacy. Your NHS nomination stays the same.</p>
-    <p class="collect-note"><strong>Wait for your collection code</strong>We will check your request first. Only visit the collection point when a text confirms your prescription is ready and gives you a code.</p>
-    <p><strong>Prefer to register in person?</strong> Ask at the pharmacy counter. Please also ask there if you are registering for someone else.</p>
+    <p class="collect-note"><strong>Wait for your collection code</strong>We will check your request first. Only visit the collection point once you receive a code confirming your prescription is ready.</p>
+    <p><strong>Prefer to register in person?</strong> Ask at the pharmacy counter if you need help with the touchscreen or are registering for someone else.</p>
+    <p>For help, call <a href="tel:01619987114">0161 998 7114</a> during pharmacy opening hours.</p>
   </section>
   <section class="collect-card" aria-labelledby="details">
     <h2 id="details">Your details</h2>
@@ -108,8 +110,8 @@ $invalid = static function ( $key ) use ( $errors ) {
           <label>UK postcode<input id="collect-postcode" name="collect_postcode" autocomplete="postal-code" autocapitalize="characters" maxlength="10" value="<?php echo esc_attr( $previous( 'postcode' ) ); ?>" required<?php $invalid( 'postcode' ); ?>></label>
         </div>
         <label>UK mobile number<input type="tel" id="collect-mobile" name="collect_mobile" autocomplete="tel" maxlength="24" aria-describedby="mobile-hint" value="<?php echo esc_attr( $previous( 'mobile' ) ); ?>" required<?php $invalid( 'mobile' ); ?>></label>
-        <p id="mobile-hint">Check this number carefully and keep your collection code private.</p>
-        <label class="collect-check"><input type="checkbox" id="collect-confirmation" name="collect_confirmation" value="yes" required<?php $invalid( 'confirmation' ); ?>><span><?php echo esc_html( BP_COLLECT_CONFIRMATION ); ?></span></label>
+        <p id="mobile-hint"><?php echo esc_html( BP_COLLECT_MOBILE_PERMISSION ); ?></p>
+        <label class="collect-check"><input type="checkbox" id="collect-confirmation" name="collect_confirmation" value="yes" aria-describedby="mobile-hint" required<?php $invalid( 'confirmation' ); ?>><span><?php echo esc_html( BP_COLLECT_CONFIRMATION ); ?></span></label>
         <p class="collect-privacy">The pharmacy team reads your details in a private record. The email alert contains no answers. <a href="<?php echo esc_url( home_url( '/privacy-policy/#collection' ) ); ?>" target="_blank" rel="noopener noreferrer">Read our privacy policy</a>.</p>
         <button type="submit">Send my request</button>
       </fieldset>

@@ -11,7 +11,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 const BP_COLLECT_LOGO = 'https://bowlandpharmacy.co.uk/wp-content/uploads/2026/04/Untitled-design-2026-04-14T123803.204.png';
 const BP_COLLECT_TITLE = '24/7 collection request';
-const BP_COLLECT_CONFIRMATION = 'I am registering for myself. I ask Bowland Pharmacy to set up 24/7 collection for me and confirm I can receive private collection codes by text on this number.';
+const BP_COLLECT_MOBILE_PERMISSION = 'If we send collection codes by text, ticking the box below gives us permission to use this number.';
+const BP_COLLECT_CONFIRMATION = 'I am registering for myself. I can use the touchscreen and would like to collect suitable prescriptions from the machine. I can receive private texts on this number.';
 
 /** Only this published, public Bowland page can receive requests. */
 function bp_collect_page_id() {
@@ -30,7 +31,7 @@ function bp_collect_fields() {
         'last_name'    => 'Last name',
         'dob'          => 'Date of birth',
         'postcode'     => 'UK postcode',
-        'mobile'       => 'Mobile number for collection texts',
+        'mobile'       => 'Mobile number to verify against the PMR',
         'confirmation' => 'Request confirmed by the patient',
     );
 }
@@ -68,9 +69,9 @@ function bp_collect_validate( array $post ) {
     }
     $values['mobile'] = $mobile;
     if ( 'yes' !== $values['confirmation'] ) {
-        $errors['confirmation'] = 'Confirm that you are registering for yourself and can receive private texts on this number.';
+        $errors['confirmation'] = 'Please confirm the statement about using the touchscreen and receiving private texts, or ask at the pharmacy counter.';
     }
-    $values['confirmation'] = BP_COLLECT_CONFIRMATION;
+    $values['confirmation'] = BP_COLLECT_MOBILE_PERMISSION . "\n" . BP_COLLECT_CONFIRMATION;
     return compact( 'values', 'errors' );
 }
 
@@ -83,6 +84,11 @@ function bp_collect_store( array $values ) {
         'post_content' => '',
     ), true );
     if ( is_wp_error( $id ) || ! $id ) {
+        return 0;
+    }
+    // Create the single setup row now. Later updates can require an exact previous value.
+    update_post_meta( $id, '_bp_collect_setup', 'pending' );
+    if ( 'pending' !== get_post_meta( $id, '_bp_collect_setup', true ) ) {
         return 0;
     }
     update_post_meta( $id, '_bp_collect_answers', wp_slash( $values ) );
@@ -108,6 +114,41 @@ function bp_collect_answers( $post ) {
         }
     }
     return $answers;
+}
+
+/** A partial write is still New. Only a complete staff identity and time count. */
+function bp_collect_setup_record( $state ) {
+    if ( ! is_array( $state ) || ! is_int( $state['user'] ?? null ) || $state['user'] < 1
+        || ! is_string( $state['by'] ?? null ) || '' === trim( $state['by'] )
+        || ! is_int( $state['at'] ?? null ) || $state['at'] < 1 ) {
+        return null;
+    }
+    return $state;
+}
+
+/**
+ * Keep one staff identity together. Each update compares the previous state in
+ * the database so another staff member cannot replace a completed entry or
+ * attach a timestamp to someone else's details. A retry can finish a partial write.
+ */
+function bp_collect_mark_setup( $post_id, $user ) {
+    $key      = '_bp_collect_setup';
+    $previous = get_post_meta( $post_id, $key, true );
+    if ( bp_collect_setup_record( $previous ) ) {
+        return true;
+    }
+    $identity = array( 'by' => (string) $user->display_name, 'user' => (int) $user->ID );
+    if ( $identity['user'] < 1 || '' === trim( $identity['by'] )
+        || ( 'pending' !== $previous && ( ! is_array( $previous ) || ! $previous ) ) ) {
+        return false;
+    }
+    update_post_meta( $post_id, $key, wp_slash( $identity ), $previous );
+    if ( $identity !== get_post_meta( $post_id, $key, true ) ) {
+        return false;
+    }
+    $complete = $identity + array( 'at' => time() );
+    update_post_meta( $post_id, $key, wp_slash( $complete ), $identity );
+    return $complete === bp_npreg_setup_record( $post_id );
 }
 
 /** No form answers, names, mobile numbers or codes in the alert, including the text alternative. */
@@ -194,6 +235,7 @@ function bp_collect_staff_steps() {
     echo '<ol>'
         . '<li>Match the name, date of birth and postcode to one existing patient record on the PMR. Check for a previous request or an existing setup.</li>'
         . '<li>Verify the mobile number against the PMR. If any detail differs, including the mobile number, or there is no clear match, leave the request open. Check with the pharmacist and confirm with the patient using contact details already on file or in person. Do not overwrite a number or create a duplicate record.</li>'
-        . '<li>Once verified, record the request and set up 24/7 collection on the PMR. Only then select “Mark as set up”. This button records your action in WordPress. It does not update the PMR or send a collection code.</li>'
+        . '<li>Follow D52. Check that the patient agrees to use the machine and can use the touchscreen. Verify the tested notification route against current contact details already on file. If the route is unclear, leave the request open and confirm it with the patient. Do not assume the code will go by text.</li>'
+        . '<li>Record the agreement and notification route in Titan. Only then select “Mark as set up”. This records your action in WordPress. It does not update Titan, release a prescription or send a message.</li>'
         . '</ol>';
 }
