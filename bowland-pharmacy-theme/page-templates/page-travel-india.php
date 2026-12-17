@@ -101,7 +101,16 @@ get_header();
               <span class="india-badge-<?php echo esc_attr( get_sub_field( 'badge_color' ) ); ?>"><?php echo esc_html( get_sub_field( 'badge_text' ) ); ?></span>
             </div>
             <p class="india-vaccine-short"><?php echo esc_html( get_sub_field( 'short_desc' ) ); ?></p>
-            <p class="india-vaccine-desc"><?php echo esc_html( get_sub_field( 'description' ) ); ?></p>
+            <?php
+            $linked_text = esc_html( get_sub_field( 'description' ) );
+            if ( 'Japanese Encephalitis' === get_sub_field( 'name' ) && function_exists( 'bp_text_link' ) ) {
+                $linked_text = bp_text_link( $linked_text, 'Japanese encephalitis vaccination', '/japanese-encephalitis-vaccination/' );
+            }
+            if ( 'Hepatitis B' === get_sub_field( 'name' ) && function_exists( 'bp_text_link' ) ) {
+                $linked_text = bp_text_link( $linked_text, 'Hepatitis B vaccination', '/hepatitis-b-occupational/' );
+            }
+            ?>
+            <p class="india-vaccine-desc"><?php echo $linked_text; ?></p>
           </div>
         </div>
       <?php endwhile; else : ?>
@@ -124,7 +133,16 @@ get_header();
                 <span class="india-badge-<?php echo esc_attr( $vax['badge_color'] ); ?>"><?php echo esc_html( $vax['badge'] ); ?></span>
               </div>
               <p class="india-vaccine-short"><?php echo esc_html( $vax['short'] ); ?></p>
-              <p class="india-vaccine-desc"><?php echo esc_html( $vax['desc'] ); ?></p>
+              <?php
+              $linked_text = esc_html( $vax['desc'] );
+              if ( 'Japanese Encephalitis' === $vax['name'] && function_exists( 'bp_text_link' ) ) {
+                  $linked_text = bp_text_link( $linked_text, 'Japanese encephalitis vaccination', '/japanese-encephalitis-vaccination/' );
+              }
+              if ( 'Hepatitis B' === $vax['name'] && function_exists( 'bp_text_link' ) ) {
+                  $linked_text = bp_text_link( $linked_text, 'Hepatitis B vaccination', '/hepatitis-b-occupational/' );
+              }
+              ?>
+              <p class="india-vaccine-desc"><?php echo $linked_text; ?></p>
             </div>
           </div>
         <?php endforeach; ?>

@@ -103,7 +103,13 @@ for ( $i = 1; $i <= 5; $i++ ) {
           <span class="gradient-text"><?php echo esc_html( $hero_title_line3 ); ?></span>
         </h1>
 
-        <p class="hero-description"><?php echo esc_html( $hero_description ); ?></p>
+        <p class="hero-description"><?php
+            $description_html = esc_html( $hero_description );
+            if ( function_exists( 'dp_text_link' ) ) {
+                $description_html = dp_text_link( $description_html, 'Pharmacy First consultations', '/pharmacy-first/' );
+            }
+            echo $description_html;
+        ?></p>
 
         <div class="hero-actions">
           <a href="<?php echo esc_url( $hero_cta_url ); ?>" class="cta-button primary-cta">

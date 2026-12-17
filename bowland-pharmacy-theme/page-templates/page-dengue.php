@@ -134,7 +134,7 @@ $vaccine_name = bp_field('vaccine_name', 'Dengue Fever');
             </li>
             <li class="dengue-protect-feature">
               <div class="icon"><i class="fas fa-earth-asia"></i></div>
-              <div class="text"><strong>Where Dengue Is Found</strong><p>Dengue is found in places such as Thailand, Indonesia, Vietnam, Brazil and the Caribbean.</p></div>
+              <div class="text"><strong>Where Dengue Is Found</strong><p>Dengue is found in places such as <a class="bp-text-link" href="<?php echo esc_url( home_url( '/travel-thailand/' ) ); ?>">Thailand</a>, Indonesia, Vietnam, Brazil and the Caribbean.</p></div>
             </li>
           <?php endif; ?>
         </ul>

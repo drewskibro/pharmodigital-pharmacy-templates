@@ -211,7 +211,13 @@ $cta_badges = array( 'Free if eligible', 'Walk-in welcome', 'NHS & private' );
                     <i class="fas fa-plus bpack-faq-icon"></i>
                 </button>
                 <div class="bpack-faq-answer">
-                    <p><?php echo esc_html( $faq['a'] ); ?></p>
+                    <?php
+                    $linked_text = esc_html( $faq['a'] );
+                    if ( 'What about COVID vaccination?' === $faq['q'] && function_exists( 'bp_text_link' ) ) {
+                        $linked_text = bp_text_link( $linked_text, 'COVID Vaccination page', '/covid-vaccination/' );
+                    }
+                    ?>
+                    <p><?php echo $linked_text; ?></p>
                 </div>
             </div>
             <?php endforeach; ?>

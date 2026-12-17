@@ -151,7 +151,13 @@ get_header();
         <span class="section-badge-text"><?php echo esc_html( bp_field( 'ew_symptoms_badge', 'COMMON SYMPTOMS' ) ); ?></span>
       </div>
       <h2 class="earwax-symptoms-title"><?php echo esc_html( bp_field( 'ew_symptoms_title', 'Is Ear Wax Affecting Your Daily Life?' ) ); ?></h2>
-      <p class="earwax-symptoms-description"><?php echo esc_html( bp_field( 'ew_symptoms_description', 'Don\'t let blocked ears hold you back. Recognise these common symptoms?' ) ); ?></p>
+      <p class="earwax-symptoms-description"><?php
+          $symptoms_html = esc_html( bp_field( 'ew_symptoms_description', 'Don\'t let blocked ears hold you back. Recognise these common symptoms?' ) );
+          if ( function_exists( 'bp_text_link' ) ) {
+              $symptoms_html = bp_text_link( $symptoms_html, 'blocked ears', '/health-hub/blocked-ears-ear-wax-advice/' );
+          }
+          echo $symptoms_html;
+      ?></p>
     </div>
 
     <div class="earwax-symptoms-grid">

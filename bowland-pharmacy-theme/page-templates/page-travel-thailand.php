@@ -89,7 +89,13 @@ get_header();
           </div>
           <div class="thailand-vaccine-content">
             <div class="thailand-vaccine-head">
-              <h3 class="thailand-vaccine-name"><?php echo esc_html( get_sub_field( 'name' ) ); ?></h3>
+              <?php
+              $linked_text = esc_html( get_sub_field( 'name' ) );
+              if ( 'Tetanus/Diphtheria/Polio' === get_sub_field( 'name' ) && function_exists( 'bp_text_link' ) ) {
+                  $linked_text = bp_text_link( $linked_text, 'Tetanus/Diphtheria/Polio', '/dtp-vaccination/' );
+              }
+              ?>
+              <h3 class="thailand-vaccine-name"><?php echo $linked_text; ?></h3>
               <span class="thailand-badge-<?php echo esc_attr( get_sub_field( 'badge_color' ) ); ?>"><?php echo esc_html( get_sub_field( 'badge_text' ) ); ?></span>
             </div>
             <p class="thailand-vaccine-short"><?php echo esc_html( get_sub_field( 'short_desc' ) ); ?></p>
@@ -112,7 +118,13 @@ get_header();
             <div class="thailand-vaccine-icon"><i class="<?php echo esc_attr( $vax['icon'] ); ?>"></i></div>
             <div class="thailand-vaccine-content">
               <div class="thailand-vaccine-head">
-                <h3 class="thailand-vaccine-name"><?php echo esc_html( $vax['name'] ); ?></h3>
+                <?php
+                $linked_text = esc_html( $vax['name'] );
+                if ( 'Tetanus/Diphtheria/Polio' === $vax['name'] && function_exists( 'bp_text_link' ) ) {
+                    $linked_text = bp_text_link( $linked_text, 'Tetanus/Diphtheria/Polio', '/dtp-vaccination/' );
+                }
+                ?>
+                <h3 class="thailand-vaccine-name"><?php echo $linked_text; ?></h3>
                 <span class="thailand-badge-<?php echo esc_attr( $vax['badge_color'] ); ?>"><?php echo esc_html( $vax['badge'] ); ?></span>
               </div>
               <?php if ( ! empty( $vax['short'] ) ) : ?><p class="thailand-vaccine-short"><?php echo esc_html( $vax['short'] ); ?></p><?php endif; ?>
@@ -240,7 +252,13 @@ get_header();
               <i class="<?php echo esc_attr( bp_fa_class( get_sub_field( 'icon' ) ) ); ?>"></i>
             </div>
             <h3 class="thailand-health-card-title"><?php echo esc_html( get_sub_field( 'title' ) ); ?></h3>
-            <p class="thailand-health-card-desc"><?php echo esc_html( get_sub_field( 'description' ) ); ?></p>
+            <?php
+            $linked_text = esc_html( get_sub_field( 'description' ) );
+            if ( 'Insect Protection' === get_sub_field( 'title' ) && function_exists( 'bp_text_link' ) ) {
+                $linked_text = bp_text_link( $linked_text, 'Japanese encephalitis', '/japanese-encephalitis-vaccination/' );
+            }
+            ?>
+            <p class="thailand-health-card-desc"><?php echo $linked_text; ?></p>
           </div>
         </div>
       <?php endwhile; else : ?>
@@ -260,7 +278,13 @@ get_header();
             <div class="thailand-health-content">
               <div class="thailand-health-icon-wrapper"><i class="<?php echo esc_attr( $tip['icon'] ); ?>"></i></div>
               <h3 class="thailand-health-card-title"><?php echo esc_html( $tip['title'] ); ?></h3>
-              <p class="thailand-health-card-desc"><?php echo esc_html( $tip['desc'] ); ?></p>
+              <?php
+              $linked_text = esc_html( $tip['desc'] );
+              if ( 'Insect Protection' === $tip['title'] && function_exists( 'bp_text_link' ) ) {
+                  $linked_text = bp_text_link( $linked_text, 'Japanese encephalitis', '/japanese-encephalitis-vaccination/' );
+              }
+              ?>
+              <p class="thailand-health-card-desc"><?php echo $linked_text; ?></p>
             </div>
           </div>
         <?php endforeach; ?>

@@ -95,7 +95,13 @@ $last_modified = get_the_modified_date( 'M j, Y' );
         <h1 class="article-hero-title"><?php the_title(); ?></h1>
 
         <?php if ( has_excerpt() ) : ?>
-          <p class="article-hero-excerpt"><?php echo esc_html( get_the_excerpt() ); ?></p>
+          <p class="article-hero-excerpt"><?php
+            $excerpt_html = esc_html( get_the_excerpt() );
+            if ( is_single( 'understanding-medical-weight-loss-is-it-right-for-you' ) && function_exists( 'bp_text_link' ) ) {
+              $excerpt_html = bp_text_link( $excerpt_html, 'medical weight loss consultation', '/weight-loss/' );
+            }
+            echo $excerpt_html;
+          ?></p>
         <?php endif; ?>
 
         <?php if ( 888 === get_the_ID() ) : ?>

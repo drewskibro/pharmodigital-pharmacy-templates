@@ -424,6 +424,10 @@ if ( file_exists( BOWLAND_PHARMACY_DIR . '/inc/google-rating.php' ) ) {
     require_once BOWLAND_PHARMACY_DIR . '/inc/google-rating.php';
 }
 
+if ( is_readable( BOWLAND_PHARMACY_DIR . '/inc/text-links.php' ) ) {
+    require_once BOWLAND_PHARMACY_DIR . '/inc/text-links.php';
+}
+
 require_once get_theme_file_path('inc/hide-user-list.php');
 
 // NHS registration form: private store, answer-free alert email, "Mark as set up", due for deletion at 2 years (an administrator deletes).

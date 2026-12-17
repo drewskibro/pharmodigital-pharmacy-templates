@@ -126,7 +126,7 @@ $hero_image_url = $hero_image_id ? wp_get_attachment_image_url( $hero_image_id, 
             </div>
             <div class="yellowfever-cert-feature">
               <div class="icon"><i class="fas fa-syringe"></i></div>
-              <div class="text"><strong>Single Dose Protection</strong><p>One injection provides lifelong protection for most travellers.</p></div>
+              <div class="text"><strong>Single Dose Protection</strong><p>One injection provides <a class="bp-text-link" href="<?php echo esc_url( home_url( '/health-hub/how-long-does-yellow-fever-vaccine-last/' ) ); ?>">lifelong protection</a> for most travellers.</p></div>
             </div>
             <div class="yellowfever-cert-feature">
               <div class="icon"><i class="fas fa-user-md"></i></div>

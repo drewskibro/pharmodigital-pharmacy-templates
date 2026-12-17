@@ -43,7 +43,14 @@ $phone_link       = bp_phone_link();
         <?php endif; ?>
       </h1>
 
-      <p class="prices-hero-description"><?php echo esc_html( $hero_description ); ?></p>
+      <p class="prices-hero-description"><?php
+          $description_html = esc_html( $hero_description );
+          if ( function_exists( 'bp_text_link' ) ) {
+              $description_html = bp_text_link( $description_html, 'travel vaccinations', '/travel-clinic/' );
+              $description_html = bp_text_link( $description_html, 'weight loss treatments', '/weight-loss/' );
+          }
+          echo $description_html;
+      ?></p>
 
       <div class="prices-hero-actions">
         <a href="<?php echo esc_url( $book_url ); ?>" class="cta-button primary-cta">

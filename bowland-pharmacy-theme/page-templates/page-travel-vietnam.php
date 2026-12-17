@@ -171,7 +171,20 @@ get_header();
 
         <h2 class="vietnam-malaria-title"><?php echo esc_html( bp_field( 'td_malaria_title', 'Malaria Risk in Vietnam' ) ); ?></h2>
         <p class="vietnam-malaria-intro">
-          <?php echo esc_html( bp_field( 'td_malaria_intro', 'Malaria risk exists in rural and forested areas of Vietnam. Major cities and tourist resorts are generally low risk.' ) ); ?>
+          <?php
+          $intro_html = esc_html( bp_field( 'td_malaria_intro', 'Malaria risk exists in rural and forested areas of Vietnam. Major cities and tourist resorts are generally low risk.' ) );
+          if ( function_exists( 'bp_text_link' ) ) {
+              $intro_html = preg_replace_callback(
+                  '/Dengue fever is a risk nationwide\./',
+                  static function ( $sentence ) {
+                      return bp_text_link( $sentence[0], 'Dengue fever', '/dengue-fever-vaccination/' );
+                  },
+                  $intro_html,
+                  1
+              );
+          }
+          echo $intro_html;
+          ?>
         </p>
 
         <div class="vietnam-malaria-info-grid">

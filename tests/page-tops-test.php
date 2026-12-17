@@ -10,6 +10,7 @@ function do_shortcode() { return ''; }
 function wp_json_encode( $value ) { return json_encode( $value ); }
 function wp_kses( $value ) { return strip_tags( $value, '<a>' ); }
 function wp_get_attachment_image_url() { return 'https://example.test/hero.jpg'; }
+function home_url( $path = '' ) { return 'https://example.test' . $path; }
 
 function esc_html( $value ) {
     return htmlspecialchars( (string) $value, ENT_QUOTES, 'UTF-8', false );

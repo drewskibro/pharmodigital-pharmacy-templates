@@ -305,6 +305,22 @@ if ( ! empty( $bt_mr_ids ) ) :
     </div>
 
     <div class="bloodtest-faq-list">
+      <?php
+      $render_faq_answer = static function ( $answer ) {
+          $answer_html = esc_html( $answer );
+          if ( function_exists( 'dp_text_link' ) ) {
+              $answer_html = preg_replace_callback(
+                  '/cholesterol and lipid profiles, vitamin D, iron studies, and more\./',
+                  static function ( $list ) {
+                      return dp_text_link( $list[0], 'iron studies', '/health-hub/tired-all-the-time-blood-test-denton/' );
+                  },
+                  $answer_html,
+                  1
+              );
+          }
+          return $answer_html;
+      };
+      ?>
       <?php if ( have_rows( 'bt_faqs' ) ) : $faq_num = 0; while ( have_rows( 'bt_faqs' ) ) : the_row(); $faq_num++; ?>
         <div class="bloodtest-faq-item">
           <button class="bloodtest-faq-question" onclick="toggleBloodTestFAQ(this)">
@@ -313,7 +329,7 @@ if ( ! empty( $bt_mr_ids ) ) :
             <i class="fas fa-plus bloodtest-faq-icon"></i>
           </button>
           <div class="bloodtest-faq-answer">
-            <p><?php echo esc_html( get_sub_field( 'answer' ) ); ?></p>
+            <p><?php echo $render_faq_answer( get_sub_field( 'answer' ) ); ?></p>
           </div>
         </div>
       <?php endwhile; else : ?>
@@ -335,7 +351,7 @@ if ( ! empty( $bt_mr_ids ) ) :
               <i class="fas fa-plus bloodtest-faq-icon"></i>
             </button>
             <div class="bloodtest-faq-answer">
-              <p><?php echo esc_html( $faq['a'] ); ?></p>
+              <p><?php echo $render_faq_answer( $faq['a'] ); ?></p>
             </div>
           </div>
         <?php endforeach; ?>

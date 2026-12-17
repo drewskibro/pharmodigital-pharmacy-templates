@@ -175,7 +175,13 @@ $vaccine_name = dp_field('vaccine_name', 'Corporate Vaccinations');
         <span class="section-badge-text"><?php echo esc_html(dp_field('vaccine_about_badge', 'WHAT WE OFFER')); ?></span>
       </div>
       <h2 class="corporate-about-title"><?php echo esc_html(dp_field('vaccine_about_title', 'Vaccines & Services for Your Team')); ?></h2>
-      <p class="corporate-about-desc"><?php echo esc_html(dp_field('vaccine_about_desc', 'From seasonal flu to travel health — all in one place')); ?></p>
+      <p class="corporate-about-desc"><?php
+          $about_html = esc_html(dp_field('vaccine_about_desc', 'From seasonal flu to travel health — all in one place'));
+          if ( function_exists( 'dp_text_link' ) ) {
+              $about_html = dp_text_link( $about_html, 'seasonal flu', '/flu-vaccination/' );
+          }
+          echo $about_html;
+      ?></p>
     </div>
 
     <div class="corporate-about-content-grid">
