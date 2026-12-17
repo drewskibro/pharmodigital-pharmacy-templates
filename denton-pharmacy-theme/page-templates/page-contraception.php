@@ -61,7 +61,13 @@ $card_checks = array(
                     <?php echo esc_html( $hero_title_rest ); ?>
                 </h1>
 
-                <p class="bpack-hero-description"><?php echo esc_html( $hero_description ); ?></p>
+                <p class="bpack-hero-description"><?php
+                    $description_html = esc_html( $hero_description );
+                    if ( function_exists( 'dp_text_link' ) ) {
+                        $description_html = dp_text_link( $description_html, 'oral contraceptive pill', '/health-hub/contraceptive-pill-pharmacy-without-gp/' );
+                    }
+                    echo $description_html;
+                ?></p>
 
                 <div class="bpack-hero-actions">
                     <a href="<?php echo esc_url( $hero_cta_p_url ); ?>" class="cta-button primary-cta">

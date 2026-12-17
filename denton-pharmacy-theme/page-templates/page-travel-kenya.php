@@ -101,7 +101,13 @@ get_header();
               <span class="kenya-badge-<?php echo esc_attr( get_sub_field( 'badge_color' ) ); ?>"><?php echo esc_html( get_sub_field( 'badge_text' ) ); ?></span>
             </div>
             <p class="kenya-vaccine-short"><?php echo esc_html( get_sub_field( 'short_desc' ) ); ?></p>
-            <p class="kenya-vaccine-desc"><?php echo esc_html( get_sub_field( 'description' ) ); ?></p>
+            <?php
+            $linked_text = esc_html( get_sub_field( 'description' ) );
+            if ( 'Yellow Fever' === get_sub_field( 'name' ) && function_exists( 'dp_text_link' ) ) {
+                $linked_text = dp_text_link( $linked_text, 'Yellow Fever Vaccination Centre', '/yellow-fever-manchester/' );
+            }
+            ?>
+            <p class="kenya-vaccine-desc"><?php echo $linked_text; ?></p>
           </div>
         </div>
       <?php endwhile; else : ?>
@@ -124,7 +130,13 @@ get_header();
                 <span class="kenya-badge-<?php echo esc_attr( $vax['badge_color'] ); ?>"><?php echo esc_html( $vax['badge'] ); ?></span>
               </div>
               <p class="kenya-vaccine-short"><?php echo esc_html( $vax['short'] ); ?></p>
-              <p class="kenya-vaccine-desc"><?php echo esc_html( $vax['desc'] ); ?></p>
+              <?php
+              $linked_text = esc_html( $vax['desc'] );
+              if ( 'Yellow Fever' === $vax['name'] && function_exists( 'dp_text_link' ) ) {
+                  $linked_text = dp_text_link( $linked_text, 'Yellow Fever Vaccination Centre', '/yellow-fever-manchester/' );
+              }
+              ?>
+              <p class="kenya-vaccine-desc"><?php echo $linked_text; ?></p>
             </div>
           </div>
         <?php endforeach; ?>

@@ -373,7 +373,13 @@ $sp_testi_result = bp_field( 'sp_hero_testimonial_result', 'Results vary from pe
         <span class="gradient-text"><?php echo esc_html( bp_field( 'sp_benefits_title_line1', 'The Benefits of' ) ); ?></span>
         <span class="hero-accent-text"><?php echo esc_html( bp_field( 'sp_benefits_title_line2', ' Switching' ) ); ?></span>
       </h2>
-      <p class="switch-benefits-description"><?php echo esc_html( bp_field( 'sp_benefits_description', 'Discover why patients across Greater Manchester are choosing ' . bp_pharmacy_name() . ' for their weight loss care' ) ); ?></p>
+      <p class="switch-benefits-description"><?php
+          $benefits_html = esc_html( bp_field( 'sp_benefits_description', 'Discover why patients across Greater Manchester are choosing ' . bp_pharmacy_name() . ' for their weight loss care' ) );
+          if ( function_exists( 'bp_text_link' ) ) {
+              $benefits_html = bp_text_link( $benefits_html, 'weight loss care', '/weight-loss/' );
+          }
+          echo $benefits_html;
+      ?></p>
     </div>
 
     <div class="switch-benefits-grid">

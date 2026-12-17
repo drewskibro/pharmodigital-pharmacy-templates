@@ -316,7 +316,7 @@ $vaccine_name = bp_field('vaccine_name', 'Pneumonia');
           <li><i class="fas fa-check"></i> One injection</li>
           <li><i class="fas fa-check"></i> Given by our pharmacist</li>
           <li><i class="fas fa-check"></i> Suitability check and advice</li>
-          <li><i class="fas fa-check"></i> Can be combined with your flu jab</li>
+          <li><i class="fas fa-check"></i> Can be combined with your <a class="bp-text-link" href="<?php echo esc_url( home_url( '/flu-vaccination/' ) ); ?>">flu jab</a></li>
         </ul>
         <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="cta-button primary-cta">Book Now</a>
       </div>

@@ -148,7 +148,7 @@ $vaccine_name = dp_field('vaccine_name', 'Pneumonia');
             </li>
             <li class="pneumonia-protect-feature">
               <div class="icon"><i class="fas fa-syringe"></i></div>
-              <div class="text"><strong>Can Combine With Flu Jab</strong><p>Can be given at the same appointment as your flu vaccination, saving you a return visit.</p></div>
+              <div class="text"><strong>Can Combine With Flu Jab</strong><p>Can be given at the same appointment as your <a class="dp-text-link" href="<?php echo esc_url( home_url( '/flu-vaccination/' ) ); ?>">flu vaccination</a>, saving you a return visit.</p></div>
             </li>
           <?php endif; ?>
         </ul>

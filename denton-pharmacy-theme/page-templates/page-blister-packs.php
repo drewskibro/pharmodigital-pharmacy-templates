@@ -218,7 +218,7 @@ if ( $elig_title || ! empty( $elig_items ) ) :
                 <div class="bpack-condition-icon"><i class="<?php echo esc_attr( dp_fa_class( $item['icon'] ?: 'fa-check' ) ); ?>"></i></div>
                 <h3 class="bpack-condition-title"><?php echo esc_html( $item['title'] ); ?></h3>
                 <?php if ( $item['desc'] ) : ?>
-                <p class="bpack-condition-desc"><?php echo esc_html( $item['desc'] ); ?></p>
+                <p class="bpack-condition-desc"><?php echo ( 'Multiple daily medications' === $item['title'] && function_exists( 'dp_text_link' ) ) ? dp_text_link( esc_html( $item['desc'] ), 'blister packs', '/health-hub/blister-packs-pharmacy-denton/' ) : esc_html( $item['desc'] ); ?></p>
                 <?php endif; ?>
             </div>
             <?php endforeach; ?>
@@ -278,7 +278,7 @@ if ( $proc_title || ! empty( $proc_steps ) ) :
                 <div class="bpack-process-card-body">
                     <h3 class="bpack-process-card-title"><?php echo esc_html( $step['title'] ); ?></h3>
                     <?php if ( $step['desc'] ) : ?>
-                    <p class="bpack-process-card-desc"><?php echo esc_html( $step['desc'] ); ?></p>
+                    <p class="bpack-process-card-desc"><?php echo ( 'Collect or We Deliver' === $step['title'] && function_exists( 'dp_text_link' ) ) ? dp_text_link( esc_html( $step['desc'] ), 'repeat prescriptions', '/nhs-prescriptions/' ) : esc_html( $step['desc'] ); ?></p>
                     <?php endif; ?>
                 </div>
             </div>

@@ -350,7 +350,7 @@ $vaccine_name = bp_field('vaccine_name', 'Typhoid');
         <div class="typhoid-detail-card"><div class="icon"><i class="fas fa-capsules"></i></div><h3>If You Choose Capsules</h3><p>Three, taken on alternate days, with clear instructions to follow.</p></div>
         <div class="typhoid-detail-card"><div class="icon"><i class="fas fa-notes-medical"></i></div><h3>Side Effects Are Usually Mild</h3><p>Injection: a sore arm. Capsules: occasional mild stomach upset.</p></div>
         <div class="typhoid-detail-card"><div class="icon"><i class="fas fa-glass-water"></i></div><h3>Food and Water Advice Too</h3><p>Neither option covers you fully alone, so we'll go over hygiene precautions.</p></div>
-        <div class="typhoid-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private, No Referral</h3><p>Typhoid vaccine for travel can be free on the NHS from your GP surgery. We give it privately, so you can book with us directly.</p></div>
+        <div class="typhoid-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private, No Referral</h3><p>Typhoid vaccine for travel can be <a class="bp-text-link" href="<?php echo esc_url( home_url( '/health-hub/the-ultimate-pre-travel-health-checklist/' ) ); ?>">free on the NHS</a> from your GP surgery. We give it privately, so you can book with us directly.</p></div>
       <?php endif; ?>
     </div>
   </div>

@@ -39,7 +39,13 @@ $vaccine_name = bp_field('vaccine_name', 'DTP');
         </h1>
 
         <p class="dtp-hero-description">
-          <?php echo esc_html(bp_field('vaccine_hero_description', "Not sure when you last had a DTP booster? If it has been over 10 years and your trip takes you somewhere medical help may be hard to reach, or where TravelHealthPro advises polio or diphtheria protection, our Wythenshawe pharmacy can give a single combined diphtheria, tetanus and polio booster before you travel.")); ?>
+          <?php
+              $description_html = esc_html(bp_field('vaccine_hero_description', "Not sure when you last had a DTP booster? If it has been over 10 years and your trip takes you somewhere medical help may be hard to reach, or where TravelHealthPro advises polio or diphtheria protection, our Wythenshawe pharmacy can give a single combined diphtheria, tetanus and polio booster before you travel."));
+              if ( function_exists( 'bp_text_link' ) ) {
+                  $description_html = bp_text_link( $description_html, 'polio booster before you travel', '/health-hub/polio-booster-before-travel/' );
+              }
+              echo $description_html;
+          ?>
         </p>
 
         <div class="dtp-hero-actions travel-appointment-actions">

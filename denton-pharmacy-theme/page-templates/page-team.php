@@ -159,7 +159,7 @@ get_header();
               Verify GPhC Registration
               <i class="fas fa-external-link-alt"></i>
             </a>
-            <p class="team-member-bio">With over 15 years of experience, Ahmed leads our team with dedication and expertise. As an Independent Prescriber, he specialises in travel health, medical weight loss, and ear wax removal.</p>
+            <p class="team-member-bio">With over 15 years of experience, Ahmed leads our team with dedication and expertise. As an Independent Prescriber, he specialises in travel health, <a class="dp-text-link" href="<?php echo esc_url( home_url( '/weight-loss/' ) ); ?>">medical weight loss</a>, and ear wax removal.</p>
             <div class="team-member-specialties">
               <span class="team-specialty-tag">Weight Loss</span>
               <span class="team-specialty-tag">Travel Health</span>

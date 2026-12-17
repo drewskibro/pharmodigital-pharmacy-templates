@@ -207,7 +207,13 @@ $cta_badges = array( 'NHS & private', 'Walk-in welcome', 'Same-day available' );
                     <i class="fas fa-plus bpack-faq-icon"></i>
                 </button>
                 <div class="bpack-faq-answer">
-                    <p><?php echo esc_html( $faq['a'] ); ?></p>
+                    <?php
+                    $linked_text = esc_html( $faq['a'] );
+                    if ( 'What about flu vaccination?' === $faq['q'] && function_exists( 'dp_text_link' ) ) {
+                        $linked_text = dp_text_link( $linked_text, 'Flu Vaccination page', '/flu-vaccination/' );
+                    }
+                    ?>
+                    <p><?php echo $linked_text; ?></p>
                 </div>
             </div>
             <?php endforeach; ?>

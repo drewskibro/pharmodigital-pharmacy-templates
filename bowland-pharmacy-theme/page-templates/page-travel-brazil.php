@@ -101,7 +101,13 @@ get_header();
               <span class="brazil-badge-<?php echo esc_attr( get_sub_field( 'badge_color' ) ); ?>"><?php echo esc_html( get_sub_field( 'badge_text' ) ); ?></span>
             </div>
             <p class="brazil-vaccine-short"><?php echo esc_html( get_sub_field( 'short_desc' ) ); ?></p>
-            <p class="brazil-vaccine-desc"><?php echo esc_html( get_sub_field( 'description' ) ); ?></p>
+            <?php
+            $linked_text = esc_html( get_sub_field( 'description' ) );
+            if ( 'Yellow Fever' === get_sub_field( 'name' ) && function_exists( 'bp_text_link' ) ) {
+                $linked_text = bp_text_link( $linked_text, 'Yellow Fever Vaccination Centre', '/yellow-fever-manchester/' );
+            }
+            ?>
+            <p class="brazil-vaccine-desc"><?php echo $linked_text; ?></p>
           </div>
         </div>
       <?php endwhile; else : ?>
@@ -124,7 +130,13 @@ get_header();
                 <span class="brazil-badge-<?php echo esc_attr( $vax['badge_color'] ); ?>"><?php echo esc_html( $vax['badge'] ); ?></span>
               </div>
               <p class="brazil-vaccine-short"><?php echo esc_html( $vax['short'] ); ?></p>
-              <p class="brazil-vaccine-desc"><?php echo esc_html( $vax['desc'] ); ?></p>
+              <?php
+              $linked_text = esc_html( $vax['desc'] );
+              if ( 'Yellow Fever' === $vax['name'] && function_exists( 'bp_text_link' ) ) {
+                  $linked_text = bp_text_link( $linked_text, 'Yellow Fever Vaccination Centre', '/yellow-fever-manchester/' );
+              }
+              ?>
+              <p class="brazil-vaccine-desc"><?php echo $linked_text; ?></p>
             </div>
           </div>
         <?php endforeach; ?>
@@ -162,7 +174,20 @@ get_header();
 
         <h2 class="brazil-malaria-title"><?php echo esc_html( bp_field( 'td_malaria_title', 'Malaria Risk in Brazil' ) ); ?></h2>
         <p class="brazil-malaria-intro">
-          <?php echo esc_html( bp_field( 'td_malaria_intro', 'Malaria risk exists in the Amazon region and some rural areas of Brazil. Major cities like Rio and Sao Paulo are generally malaria-free.' ) ); ?>
+          <?php
+          $intro_html = esc_html( bp_field( 'td_malaria_intro', 'Malaria risk exists in the Amazon region and some rural areas of Brazil. Major cities like Rio and Sao Paulo are generally malaria-free.' ) );
+          if ( function_exists( 'bp_text_link' ) ) {
+              $intro_html = preg_replace_callback(
+                  '/Dengue fever is a risk nationwide\./',
+                  static function ( $sentence ) {
+                      return bp_text_link( $sentence[0], 'Dengue fever', '/dengue-fever-vaccination/' );
+                  },
+                  $intro_html,
+                  1
+              );
+          }
+          echo $intro_html;
+          ?>
         </p>
 
         <div class="brazil-malaria-info-grid">

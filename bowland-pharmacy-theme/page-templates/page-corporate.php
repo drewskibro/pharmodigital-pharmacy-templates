@@ -175,7 +175,13 @@ $vaccine_name = bp_field('vaccine_name', 'Corporate Vaccinations');
         <span class="section-badge-text"><?php echo esc_html(bp_field('vaccine_about_badge', 'WHAT WE OFFER')); ?></span>
       </div>
       <h2 class="corporate-about-title"><?php echo esc_html(bp_field('vaccine_about_title', 'Vaccines & Services for Your Team')); ?></h2>
-      <p class="corporate-about-desc"><?php echo esc_html(bp_field('vaccine_about_desc', 'From seasonal flu to travel health — all in one place')); ?></p>
+      <p class="corporate-about-desc"><?php
+          $about_html = esc_html(bp_field('vaccine_about_desc', 'From seasonal flu to travel health — all in one place'));
+          if ( function_exists( 'bp_text_link' ) ) {
+              $about_html = bp_text_link( $about_html, 'seasonal flu', '/flu-vaccination/' );
+          }
+          echo $about_html;
+      ?></p>
     </div>
 
     <div class="corporate-about-content-grid">
@@ -192,8 +198,8 @@ $vaccine_name = bp_field('vaccine_name', 'Corporate Vaccinations');
 
       <div class="corporate-about-cards-grid">
         <div class="corporate-info-card"><div class="icon"><i class="fas fa-syringe"></i></div><h3>Seasonal Flu Jabs</h3><p>Keep your workforce protected through flu season and reduce winter absence.</p></div>
-        <div class="corporate-info-card"><div class="icon"><i class="fas fa-plane"></i></div><h3>Travel Vaccinations</h3><p>Yellow Fever, Hepatitis A &amp; B, Typhoid, Malaria prevention and more for staff who travel.</p></div>
-        <div class="corporate-info-card"><div class="icon"><i class="fas fa-shield-virus"></i></div><h3>COVID-19 Boosters</h3><p>Keep teams up to date with COVID-19 vaccinations and boosters.</p></div>
+        <div class="corporate-info-card"><div class="icon"><i class="fas fa-plane"></i></div><h3>Travel Vaccinations</h3><p><a class="bp-text-link" href="<?php echo esc_url( home_url( '/yellow-fever-manchester/' ) ); ?>">Yellow Fever</a>, Hepatitis A &amp; B, Typhoid, Malaria prevention and more for staff who travel.</p></div>
+        <div class="corporate-info-card"><div class="icon"><i class="fas fa-shield-virus"></i></div><h3>COVID-19 Boosters</h3><p>Keep teams up to date with <a class="bp-text-link" href="<?php echo esc_url( home_url( '/covid-vaccination/' ) ); ?>">COVID-19 vaccinations</a> and boosters.</p></div>
         <div class="corporate-info-card"><div class="icon"><i class="fas fa-vial"></i></div><h3>Health Screening</h3><p>Blood testing and health checks to support workplace wellbeing.</p></div>
       </div>
     </div>
@@ -330,7 +336,7 @@ $vaccine_name = bp_field('vaccine_name', 'Corporate Vaccinations');
     <div class="corporate-faq-list">
       <div class="corporate-faq-item"><button class="corporate-faq-btn" onclick="toggleFAQ(this)"><span class="num">01</span><span class="text">Do you come to our workplace?</span><i class="fas fa-plus icon"></i></button><div class="corporate-faq-content"><p>Yes. A qualified nurse can run an on-site clinic at your premises. Alternatively, your team can attend our Wythenshawe pharmacy at flexible times.</p></div></div>
       <div class="corporate-faq-item"><button class="corporate-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">What size teams do you cover?</span><i class="fas fa-plus icon"></i></button><div class="corporate-faq-content"><p>Any size, from a handful of staff to several hundred. Contact us for a written group quote; any discount is agreed in that quote.</p></div></div>
-      <div class="corporate-faq-item"><button class="corporate-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">Which vaccines can you provide?</span><i class="fas fa-plus icon"></i></button><div class="corporate-faq-content"><p>Over 50, including seasonal flu, COVID-19 boosters, travel vaccinations and occupational hepatitis B, plus blood testing and health screening.</p></div></div>
+      <div class="corporate-faq-item"><button class="corporate-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">Which vaccines can you provide?</span><i class="fas fa-plus icon"></i></button><div class="corporate-faq-content"><p>Over 50, including seasonal flu, COVID-19 boosters, <a class="bp-text-link" href="<?php echo esc_url( home_url( '/travel-clinic/' ) ); ?>">travel vaccinations</a> and occupational hepatitis B, plus blood testing and health screening.</p></div></div>
       <div class="corporate-faq-item"><button class="corporate-faq-btn" onclick="toggleFAQ(this)"><span class="num">04</span><span class="text">Do you provide records for HR?</span><i class="fas fa-plus icon"></i></button><div class="corporate-faq-content"><p>Yes. Every employee receives a certificate, and we provide full vaccination records for HR and compliance.</p></div></div>
       <div class="corporate-faq-item"><button class="corporate-faq-btn" onclick="toggleFAQ(this)"><span class="num">05</span><span class="text">How do we get started?</span><i class="fas fa-plus icon"></i></button><div class="corporate-faq-content"><p>Request a quote with your team size, the vaccines you need and your preferred delivery method — we'll respond quickly with a tailored proposal.</p></div></div>
       <div class="corporate-faq-item"><button class="corporate-faq-btn" onclick="toggleFAQ(this)"><span class="num">06</span><span class="text">Do you offer group or team discounts?</span><i class="fas fa-plus icon"></i></button><div class="corporate-faq-content"><p>Contact us for a written group quote; any discount is agreed in that quote. Tell us how many people need vaccinating, which vaccines or services you need, and whether you would prefer us on site or at our clinic. To start, call <a href="tel:01619987114">0161 998 7114</a> or send an enquiry through <a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">our contact page</a>.</p></div></div>

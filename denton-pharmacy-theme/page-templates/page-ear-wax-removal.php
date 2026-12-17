@@ -315,6 +315,11 @@ get_header();
       $step_image_url = $step_image_id ? wp_get_attachment_image_url( $step_image_id, 'medium_large' ) : '';
       $step_time      = get_sub_field( 'time' );
       $step_badge     = get_sub_field( 'badge' );
+      $step_title     = get_sub_field( 'title' );
+      $step_desc_html = esc_html( get_sub_field( 'description' ) );
+      if ( 'Microsuction Treatment' === $step_title && function_exists( 'dp_text_link' ) ) {
+          $step_desc_html = dp_text_link( $step_desc_html, 'Wax removal by microsuction', '/health-hub/microsuction-ear-wax-appointment-denton/' );
+      }
       $step_direction = $step_image_url ? ( ( $step_index % 2 === 0 ) ? 'earwax-process-step-right' : 'earwax-process-step-left' ) : '';
     ?>
       <?php if ( $step_image_url ) : ?>
@@ -323,8 +328,8 @@ get_header();
             <div class="earwax-process-step-icon">
               <i class="<?php echo esc_attr( dp_fa_class( get_sub_field( 'icon' ) ) ); ?>"></i>
             </div>
-            <h3 class="earwax-process-step-title"><?php echo esc_html( get_sub_field( 'title' ) ); ?></h3>
-            <p class="earwax-process-step-desc"><?php echo esc_html( get_sub_field( 'description' ) ); ?></p>
+            <h3 class="earwax-process-step-title"><?php echo esc_html( $step_title ); ?></h3>
+            <p class="earwax-process-step-desc"><?php echo $step_desc_html; ?></p>
             <?php if ( $step_time ) : ?>
               <div class="earwax-process-step-time">
                 <i class="fas fa-clock"></i>
@@ -339,7 +344,7 @@ get_header();
             <?php endif; ?>
           </div>
           <div class="earwax-process-step-image">
-            <img src="<?php echo esc_url( $step_image_url ); ?>" alt="<?php echo esc_attr( get_sub_field( 'title' ) ); ?>" />
+            <img src="<?php echo esc_url( $step_image_url ); ?>" alt="<?php echo esc_attr( $step_title ); ?>" />
           </div>
         </div>
       <?php else : ?>
@@ -350,8 +355,8 @@ get_header();
           <div class="earwax-process-card-icon">
             <i class="<?php echo esc_attr( dp_fa_class( get_sub_field( 'icon' ) ) ); ?>"></i>
           </div>
-          <h3 class="earwax-process-card-title"><?php echo esc_html( get_sub_field( 'title' ) ); ?></h3>
-          <p class="earwax-process-card-desc"><?php echo esc_html( get_sub_field( 'description' ) ); ?></p>
+          <h3 class="earwax-process-card-title"><?php echo esc_html( $step_title ); ?></h3>
+          <p class="earwax-process-card-desc"><?php echo $step_desc_html; ?></p>
           <?php if ( $step_time ) : ?>
             <div class="earwax-process-step-time">
               <i class="fas fa-clock"></i>
@@ -389,7 +394,7 @@ get_header();
             <i class="fas fa-microscope"></i>
           </div>
           <h3 class="earwax-process-card-title">Microsuction Treatment</h3>
-          <p class="earwax-process-card-desc">Wax removal by microsuction, with the ear checked as we go and progress explained to you.</p>
+          <p class="earwax-process-card-desc"><a class="dp-text-link" href="<?php echo esc_url( home_url( '/health-hub/microsuction-ear-wax-appointment-denton/' ) ); ?>">Wax removal by microsuction</a>, with the ear checked as we go and progress explained to you.</p>
           <div class="earwax-process-step-time">
             <i class="fas fa-clock"></i>
             <span>15-20 minutes</span>

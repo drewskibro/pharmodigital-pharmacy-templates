@@ -233,7 +233,13 @@ $vaccine_name = bp_field('vaccine_name', 'Chickenpox');
     <div class="chickenpox-about-callout">
       <div class="badge"><?php echo esc_html(bp_field('vaccine_callout_badge', 'GOOD TO KNOW')); ?></div>
       <h3><?php echo esc_html(bp_field('vaccine_callout_title', 'One Infection, Lifelong Visitor')); ?></h3>
-      <p><?php echo esc_html(bp_field('vaccine_callout_text', 'After chickenpox, the virus stays dormant in the body and can reappear later in life as shingles. Vaccination helps you avoid the original illness and its complications altogether.')); ?></p>
+      <p><?php
+          $callout_html = esc_html(bp_field('vaccine_callout_text', 'After chickenpox, the virus stays dormant in the body and can reappear later in life as shingles. Vaccination helps you avoid the original illness and its complications altogether.'));
+          if ( function_exists( 'bp_text_link' ) ) {
+              $callout_html = bp_text_link( $callout_html, 'shingles', '/shingles-vaccination/' );
+          }
+          echo $callout_html;
+      ?></p>
     </div>
   </div>
 </section>
