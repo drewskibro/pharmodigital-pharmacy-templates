@@ -242,7 +242,6 @@ $links = array(
 // Use the approved wording in saved data with a suffix to distinguish it from a PHP default.
 $saved_field_names = array(
     'denton/contraception' => array( 'contra_hero_description', 'D07' ),
-    'denton/switch-provider' => array( 'sp_hero_subtitle', 'D14' ),
     'denton/nhs-services' => array( 'nhs_hero_description', 'D15' ),
     'denton/corporate' => array( 'vaccine_about_desc', 'D22' ),
     'denton/chickenpox' => array( 'vaccine_callout_text', 'D23' ),
@@ -275,6 +274,14 @@ $rows = array(
     'denton/ear-wax-removal' => array( 'ew_process_steps' => array(
         array( 'title' => 'Initial Assessment', 'description' => 'Wax removal by microsuction is discussed here.' ),
         array( 'title' => 'Microsuction Treatment', 'description' => $microsuction . ' Saved step.' ),
+    ) ),
+    'denton/switch-provider' => array( 'sp_process_steps' => array(
+        array( 'title' => 'Book Consultation', 'description' => $links['denton/switch-provider']['D14'][2] . ' Saved step.' ),
+        array( 'title' => 'We Handle Everything', 'description' => 'Ask about your weight loss programme.' ),
+    ) ),
+    'denton/team' => array( 'team_members' => array(
+        array( 'name' => 'Someone else', 'bio' => 'Ask about medical weight loss.' ),
+        array( 'name' => 'Ahmed', 'bio' => 'Saved biography. ' . $links['denton/team']['D13'][2] ),
     ) ),
     'denton/travel-kenya' => $kenya_rows,
     'bowland/travel-kenya' => $kenya_rows,
@@ -321,7 +328,7 @@ try {
         if ( isset( $saved_field_names[$page] ) ) {
             check( false !== strpos( $html, '&lt;Saved &amp; verified&gt;' ), "$page did not escape the saved field" );
         }
-        if ( isset( $rows[$page] ) && 'denton/blister-packs' !== $page ) {
+        if ( isset( $rows[$page] ) && ! in_array( $page, array( 'denton/blister-packs', 'denton/switch-provider' ), true ) ) { // these two have no such words in their defaults
             $html = render_template( $page, $fields[$page] ?? array(), array() );
             check_template_links( $page, $html, $approved );
         }
@@ -330,7 +337,6 @@ try {
     $image_steps = $rows['denton/ear-wax-removal'];
     $image_steps['ew_process_steps'] = array( $image_steps['ew_process_steps'][1] + array( 'image' => 123 ) );
     check_template_links( 'denton/ear-wax-removal', render_template( 'denton/ear-wax-removal', array(), $image_steps ), $links['denton/ear-wax-removal'] );
-
 
     echo "RESULT: PASS (40 approved links)\n";
 } catch ( Throwable $error ) {

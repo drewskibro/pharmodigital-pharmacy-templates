@@ -57,13 +57,7 @@ $sp_testi_result = dp_field( 'sp_hero_testimonial_result', 'Results vary from pe
         </h1>
 
         <p class="switch-hero-subtitle">
-          <?php
-              $subtitle_html = esc_html( $sp_subtitle );
-              if ( function_exists( 'dp_text_link' ) ) {
-                  $subtitle_html = dp_text_link( $subtitle_html, 'weight loss programme', '/weight-loss/' );
-              }
-              echo $subtitle_html;
-          ?>
+          <?php echo esc_html( $sp_subtitle ); ?>
         </p>
 
         <div class="switch-hero-actions">
@@ -202,7 +196,7 @@ $sp_testi_result = dp_field( 'sp_hero_testimonial_result', 'Results vary from pe
             </figure>
           <?php endif; ?>
           <h4 class="process-card-title"><?php echo esc_html( $step['title'] ); ?></h4>
-          <p class="process-card-description"><?php echo wp_kses_post( $step['description'] ); ?></p>
+          <p class="process-card-description"><?php echo ( 'Book Consultation' === $step['title'] && function_exists( 'dp_text_link' ) ) ? dp_text_link( wp_kses_post( $step['description'] ), 'weight loss programme', '/weight-loss/' ) : wp_kses_post( $step['description'] ); ?></p>
         </div>
       <?php endforeach; ?>
     </div>

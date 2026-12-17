@@ -120,7 +120,7 @@ get_header();
               </a>
             <?php endif; ?>
 
-            <p class="team-member-bio"><?php echo esc_html( get_sub_field( 'bio' ) ); ?></p>
+            <p class="team-member-bio"><?php echo ( 'Ahmed' === $member_name && function_exists( 'dp_text_link' ) ) ? dp_text_link( esc_html( get_sub_field( 'bio' ) ), 'medical weight loss', '/weight-loss/' ) : esc_html( get_sub_field( 'bio' ) ); ?></p>
 
             <?php if ( have_rows( 'specialties' ) ) : ?>
               <div class="team-member-specialties">
