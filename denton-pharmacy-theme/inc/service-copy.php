@@ -318,6 +318,8 @@ function dp_service_copy( $value, $post_id, $field ) {
                 'The NHS offers this vaccine in pregnancy and as part of the childhood schedule. We only give private boosters after checking your vaccination history and suitability.',
         ),
         'page-templates/page-yellow-fever.php' => array(
+            'Yellow fever vaccination must be given at least 10 days before travel. The certificate becomes valid 10 days after vaccination. We recommend booking as early as possible to ensure you\'re protected before your departure.' =>
+                'A first certificate becomes valid 10 days after vaccination. Please seek travel advice as early as possible. If you have been vaccinated before, ask our pharmacist to check your certificate.',
             'Just one dose provides lifelong protection for most people. The certificate becomes valid 10 days after vaccination.' =>
                 'Just one dose provides lifelong protection for most people. A first certificate becomes valid 10 days after vaccination.',
             'Valid for life under WHO guidelines. However, some countries may have specific requirements—we\'ll advise based on your destination.' =>

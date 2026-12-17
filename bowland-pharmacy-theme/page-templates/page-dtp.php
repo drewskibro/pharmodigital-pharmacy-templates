@@ -42,7 +42,10 @@ $vaccine_name = bp_field('vaccine_name', 'DTP');
           <?php
               $description_html = esc_html(bp_field('vaccine_hero_description', 'Our private travel booster is for people aged 6 or over who have completed all five doses and had their last dose more than 10 years ago. We check for reports of wild polio or a need for tetanus protection on your route. We cannot give this booster during pregnancy. Anyone under 16 needs consent from a parent or guardian.'));
               if ( function_exists( 'bp_text_link' ) ) {
-                  $description_html = bp_text_link( $description_html, 'polio booster before you travel', '/health-hub/polio-booster-before-travel/' );
+                  $link_text = false !== strpos( $description_html, 'polio booster before you travel' )
+                      ? 'polio booster before you travel'
+                      : 'private travel booster';
+                  $description_html = bp_text_link( $description_html, $link_text, '/health-hub/polio-booster-before-travel/' );
               }
               echo $description_html;
           ?>

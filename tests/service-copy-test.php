@@ -48,3 +48,15 @@ foreach ( array( 'bowland' => 'bp', 'denton' => 'dp' ) as $branch => $prefix ) {
     }
     echo "$branch service text passed\n";
 }
+
+// The saved answer has different surrounding sentences from the template default.
+$GLOBALS['copy_template'] = 'page-templates/page-yellow-fever.php';
+$question = array( 'name' => 'answer', 'type' => 'textarea' );
+$answer = 'Yellow fever vaccination must be given at least 10 days before travel. The certificate becomes valid 10 days after vaccination. We recommend booking as early as possible to ensure you\'re protected before your departure.';
+check( 'A first certificate becomes valid 10 days after vaccination. Please seek travel advice as early as possible. If you have been vaccinated before, ask our pharmacist to check your certificate.' === dp_service_copy( $answer, 12, $question ), 'Denton saved certificate timing' );
+check( $answer . ' Updated' === dp_service_copy( $answer . ' Updated', 12, $question ), 'Denton revised FAQ preserved' );
+
+$booster = render_template( 'bowland/dtp', array(), array() );
+$article = inline_link( 'bp', 'private travel booster', '/health-hub/polio-booster-before-travel/' );
+check( 1 === substr_count( $booster, $article ), 'Bowland revised booster introduction links to the polio guide' );
+echo "Saved certificate and booster link passed\n";
