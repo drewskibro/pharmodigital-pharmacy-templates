@@ -35,7 +35,7 @@ $vaccine_name = dp_field('vaccine_name', 'Corporate Vaccinations');
         </h1>
 
         <p class="corporate-hero-description">
-          <?php echo esc_html(dp_field('vaccine_hero_description', 'Workplace vaccination programmes for businesses across Denton and Greater Manchester. Tailored, flexible solutions for teams of any size — on-site at your workplace or here at our Denton clinic.')); ?>
+          <?php echo esc_html(dp_field('vaccine_hero_description', 'Ask our Denton pharmacy about vaccination for your team. We check each person’s needs and confirm which services we can offer at your workplace after a premises assessment.')); ?>
         </p>
 
         <div class="corporate-hero-actions">
@@ -52,14 +52,14 @@ $vaccine_name = dp_field('vaccine_name', 'Corporate Vaccinations');
         <div class="corporate-hero-trust">
           <div class="corporate-hero-trust-item"><i class="fas fa-building"></i><span>On-Site or In-Clinic</span></div>
           <div class="corporate-hero-trust-item"><i class="fas fa-users"></i><span>Any Team Size</span></div>
-          <div class="corporate-hero-trust-item"><i class="fas fa-syringe"></i><span>50+ Vaccines</span></div>
+          <div class="corporate-hero-trust-item"><i class="fas fa-syringe"></i><span>Individual assessments</span></div>
         </div>
       </div>
 
       <div class="corporate-hero-visual">
         <div class="corporate-hero-float-badge">
-          <span class="corporate-hero-float-number"><?php echo esc_html(dp_field('vaccine_float_number', '50+')); ?></span>
-          <span class="corporate-hero-float-label"><?php echo esc_html(dp_field('vaccine_float_label', 'vaccines available')); ?></span>
+          <span class="corporate-hero-float-number"><?php echo esc_html(dp_field('vaccine_float_number', '1 to 1')); ?></span>
+          <span class="corporate-hero-float-label"><?php echo esc_html(dp_field('vaccine_float_label', 'assessments')); ?></span>
         </div>
         <div class="corporate-trust-card">
           <div class="corporate-trust-card-glow"></div>
@@ -76,7 +76,7 @@ $vaccine_name = dp_field('vaccine_name', 'Corporate Vaccinations');
             <ul class="corporate-trust-card-list">
               <li><i class="fas fa-check"></i> <span>On-site or at our clinic</span></li>
               <li><i class="fas fa-check"></i> <span>Written group quotes</span></li>
-              <li><i class="fas fa-check"></i> <span>Records &amp; certificates for HR</span></li>
+              <li><i class="fas fa-check"></i> <span>Personal vaccination records</span></li>
             </ul>
             <div class="corporate-trust-card-footer">
               <i class="fas fa-shield-halved"></i>
@@ -99,7 +99,7 @@ $vaccine_name = dp_field('vaccine_name', 'Corporate Vaccinations');
         <span class="section-badge-text"><?php echo esc_html(dp_field('vaccine_protect_badge', 'WHY CHOOSE US')); ?></span>
       </div>
       <h2 class="corporate-protect-title"><?php echo esc_html(dp_field('vaccine_protect_title', 'Workplace Vaccination Made Simple')); ?></h2>
-      <p class="corporate-protect-desc"><?php echo esc_html(dp_field('vaccine_protect_desc', 'Protect your team and reduce absenteeism, with minimal disruption')); ?></p>
+      <p class="corporate-protect-desc"><?php echo esc_html(dp_field('vaccine_protect_desc', 'Plan a clinic around your team’s needs')); ?></p>
     </div>
 
     <div class="corporate-protect-grid">
@@ -125,12 +125,12 @@ $vaccine_name = dp_field('vaccine_name', 'Corporate Vaccinations');
         </div>
 
         <h3 class="corporate-protect-subtitle"><?php echo esc_html(dp_field('vaccine_protect_subtitle', 'Three Ways to Vaccinate Your Team')); ?></h3>
-        <p class="corporate-protect-text"><?php echo esc_html(dp_field('vaccine_protect_text', 'Our GPhC-registered clinical team delivers tailored vaccination programmes for businesses of any size. We work around your operations to keep disruption to a minimum, and provide full record-keeping for HR and compliance.')); ?></p>
+        <p class="corporate-protect-text"><?php echo esc_html(dp_field('vaccine_protect_text', 'Our pharmacy team will discuss your workplace, the risks staff may face and the services we can offer. Each employee has an individual assessment and decides whether to be vaccinated.')); ?></p>
 
         <ul class="corporate-protect-features">
           <li class="corporate-protect-feature">
             <div class="icon"><i class="fas fa-building"></i></div>
-            <div class="text"><strong>On-Site Clinics</strong><p>A qualified nurse visits your workplace, so your team is vaccinated with minimal time away from work.</p></div>
+            <div class="text"><strong>On-Site Clinics</strong><p>An authorised pharmacist or trained, authorised pharmacy technician can vaccinate staff at an approved workplace clinic.</p></div>
           </li>
           <li class="corporate-protect-feature">
             <div class="icon"><i class="fas fa-clinic-medical"></i></div>
@@ -155,13 +155,13 @@ $vaccine_name = dp_field('vaccine_name', 'Corporate Vaccinations');
 <section class="corporate-stats-section">
   <div class="section-container">
     <div class="corporate-stats-bar">
-      <div class="corporate-stat-item"><div class="icon"><i class="fas fa-syringe"></i></div><div class="content"><span class="number">50+</span><span class="label">Vaccines Available</span></div></div>
+      <div class="corporate-stat-item"><div class="icon"><i class="fas fa-syringe"></i></div><div class="content"><span class="number">1 to 1</span><span class="label">Assessments</span></div></div>
       <div class="corporate-stat-divider"></div>
       <div class="corporate-stat-item"><div class="icon"><i class="fas fa-users"></i></div><div class="content"><span class="number">Any Size</span><span class="label">Team</span></div></div>
       <div class="corporate-stat-divider"></div>
       <div class="corporate-stat-item"><div class="icon"><i class="fas fa-building"></i></div><div class="content"><span class="number">On-Site</span><span class="label">Or In-Clinic</span></div></div>
       <div class="corporate-stat-divider"></div>
-      <div class="corporate-stat-item"><div class="icon"><i class="fas fa-file-medical"></i></div><div class="content"><span class="number">HR Records</span><span class="label">Provided</span></div></div>
+      <div class="corporate-stat-item"><div class="icon"><i class="fas fa-file-medical"></i></div><div class="content"><span class="number">Personal</span><span class="label">Records</span></div></div>
     </div>
   </div>
 </section>
@@ -197,17 +197,17 @@ $vaccine_name = dp_field('vaccine_name', 'Corporate Vaccinations');
       </div>
 
       <div class="corporate-about-cards-grid">
-        <div class="corporate-info-card"><div class="icon"><i class="fas fa-syringe"></i></div><h3>Seasonal Flu Jabs</h3><p>Keep your workforce protected through flu season and reduce winter absence.</p></div>
-        <div class="corporate-info-card"><div class="icon"><i class="fas fa-plane"></i></div><h3>Travel Vaccinations</h3><p>Yellow Fever, Hepatitis A &amp; B, Typhoid, Malaria prevention and more for staff who travel.</p></div>
-        <div class="corporate-info-card"><div class="icon"><i class="fas fa-shield-virus"></i></div><h3>COVID-19 Boosters</h3><p>Keep teams up to date with COVID-19 vaccinations and boosters.</p></div>
+        <div class="corporate-info-card"><div class="icon"><i class="fas fa-syringe"></i></div><h3>Seasonal Flu Jabs</h3><p>Ask which flu vaccinations are suitable for your staff this season.</p></div>
+        <div class="corporate-info-card"><div class="icon"><i class="fas fa-plane"></i></div><h3>Travel Vaccinations</h3><p>Yellow Fever vaccination requires a designated centre. Ask about hepatitis A, hepatitis B, typhoid and malaria prevention.</p></div>
+        <div class="corporate-info-card"><div class="icon"><i class="fas fa-shield-virus"></i></div><h3>COVID-19 Boosters</h3><p>COVID-19 vaccinations require a check of age, previous doses and suitability.</p></div>
         <div class="corporate-info-card"><div class="icon"><i class="fas fa-vial"></i></div><h3>Health Screening</h3><p>Blood testing and health checks to support workplace wellbeing.</p></div>
       </div>
     </div>
 
     <div class="corporate-about-callout">
       <div class="badge"><?php echo esc_html(dp_field('vaccine_callout_badge', 'THE BUSINESS CASE')); ?></div>
-      <h3><?php echo esc_html(dp_field('vaccine_callout_title', 'Fewer Sick Days, Healthier Teams')); ?></h3>
-      <p><?php echo esc_html(dp_field('vaccine_callout_text', 'Preventive vaccination reduces absenteeism and keeps your business running smoothly. We offer transparent pricing and written group quotes, plus full vaccination records for HR and compliance.')); ?></p>
+      <h3><?php echo esc_html(dp_field('vaccine_callout_title', 'Planning your clinic')); ?></h3>
+      <p><?php echo esc_html(dp_field('vaccine_callout_text', 'We agree the practical arrangements with you and provide a written quote. We discuss personal health information directly with each employee.')); ?></p>
     </div>
   </div>
 </section>
@@ -234,11 +234,11 @@ $vaccine_name = dp_field('vaccine_name', 'Corporate Vaccinations');
           </div>
           <span class="nhs-card-badge">Option 1</span>
           <h3 class="nhs-card-title">On-Site at Your Workplace</h3>
-          <p class="nhs-card-desc">A qualified nurse comes to you, vaccinating your team with minimal time away from work.</p>
+          <p class="nhs-card-desc">We first assess the premises and confirm which vaccinations an authorised member of our pharmacy team can offer there.</p>
           <ul class="nhs-card-list">
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Minimal disruption to your day</span></li>
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Ideal for larger teams</span></li>
-            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Records provided for HR</span></li>
+            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Individual vaccination records</span></li>
           </ul>
           <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="nhs-card-btn">Request a Quote</a>
         </div>
@@ -289,7 +289,7 @@ $vaccine_name = dp_field('vaccine_name', 'Corporate Vaccinations');
           <li><i class="fas fa-check"></i> Bespoke pricing for your team size</li>
           <li><i class="fas fa-check"></i> Any discount agreed in your written quote</li>
           <li><i class="fas fa-check"></i> On-site or in-clinic delivery</li>
-          <li><i class="fas fa-check"></i> Records &amp; certificates for HR</li>
+          <li><i class="fas fa-check"></i> Personal vaccination records</li>
         </ul>
         <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="cta-button primary-cta">Request a Quote</a>
       </div>
@@ -308,15 +308,15 @@ $vaccine_name = dp_field('vaccine_name', 'Corporate Vaccinations');
         <span class="section-badge-text"><?php echo esc_html(dp_field('vaccine_details_badge', 'SIMPLE PROCESS')); ?></span>
       </div>
       <h2 class="corporate-details-title"><?php echo esc_html(dp_field('vaccine_details_title', 'How it works')); ?></h2>
-      <p class="corporate-details-desc"><?php echo esc_html(dp_field('vaccine_details_desc', 'From first call to fully vaccinated team')); ?></p>
+      <p class="corporate-details-desc"><?php echo esc_html(dp_field('vaccine_details_desc', 'From your first call to individual appointments')); ?></p>
     </div>
 
     <div class="corporate-details-grid">
       <div class="corporate-detail-card"><div class="icon"><i class="fas fa-phone"></i></div><h3>1. Get in Touch</h3><p>Tell us your team size, the vaccines you need and your preferred delivery method.</p></div>
       <div class="corporate-detail-card"><div class="icon"><i class="fas fa-file-signature"></i></div><h3>2. Tailored Quote</h3><p>We send a written quote. Any discount is agreed in that quote, and we confirm the full price before we start.</p></div>
       <div class="corporate-detail-card"><div class="icon"><i class="fas fa-calendar-check"></i></div><h3>3. We Schedule</h3><p>We agree dates that work around your operations — on-site or at our clinic.</p></div>
-      <div class="corporate-detail-card"><div class="icon"><i class="fas fa-syringe"></i></div><h3>4. We Vaccinate</h3><p>Our GPhC-registered team vaccinates your staff quickly and professionally.</p></div>
-      <div class="corporate-detail-card"><div class="icon"><i class="fas fa-file-medical"></i></div><h3>5. Records for HR</h3><p>Every employee gets a certificate, and you receive full records for compliance.</p></div>
+      <div class="corporate-detail-card"><div class="icon"><i class="fas fa-syringe"></i></div><h3>4. We Vaccinate</h3><p>An authorised member of the pharmacy team checks suitability and consent before each vaccination.</p></div>
+      <div class="corporate-detail-card"><div class="icon"><i class="fas fa-file-medical"></i></div><h3>5. Vaccination records</h3><p>We give each employee their own vaccination record. A group booking does not give an employer access to individual health records.</p></div>
       <div class="corporate-detail-card"><div class="icon"><i class="fas fa-people-group"></i></div><h3>Any Team Size</h3><p>From a handful of staff to hundreds — we scale the programme to fit.</p></div>
     </div>
   </div>
@@ -334,10 +334,10 @@ $vaccine_name = dp_field('vaccine_name', 'Corporate Vaccinations');
     </div>
 
     <div class="corporate-faq-list">
-      <div class="corporate-faq-item"><button class="corporate-faq-btn" onclick="toggleFAQ(this)"><span class="num">01</span><span class="text">Do you come to our workplace?</span><i class="fas fa-plus icon"></i></button><div class="corporate-faq-content"><p>Yes. A qualified nurse can run an on-site clinic at your premises. Alternatively, your team can attend our Denton pharmacy at flexible times.</p></div></div>
+      <div class="corporate-faq-item"><button class="corporate-faq-btn" onclick="toggleFAQ(this)"><span class="num">01</span><span class="text">Do you come to our workplace?</span><i class="fas fa-plus icon"></i></button><div class="corporate-faq-content"><p>We can consider a workplace clinic after assessing your premises. Some services require a visit to a designated centre. Staff can also attend our Denton pharmacy.</p></div></div>
       <div class="corporate-faq-item"><button class="corporate-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">What size teams do you cover?</span><i class="fas fa-plus icon"></i></button><div class="corporate-faq-content"><p>Any size, from a handful of staff to several hundred. Contact us for a written group quote; any discount is agreed in that quote.</p></div></div>
-      <div class="corporate-faq-item"><button class="corporate-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">Which vaccines can you provide?</span><i class="fas fa-plus icon"></i></button><div class="corporate-faq-content"><p>Over 50, including seasonal flu, COVID-19 boosters, travel vaccinations and occupational hepatitis B, plus blood testing and health screening.</p></div></div>
-      <div class="corporate-faq-item"><button class="corporate-faq-btn" onclick="toggleFAQ(this)"><span class="num">04</span><span class="text">Do you provide records for HR?</span><i class="fas fa-plus icon"></i></button><div class="corporate-faq-content"><p>Yes. Every employee receives a certificate, and we provide full vaccination records for HR and compliance.</p></div></div>
+      <div class="corporate-faq-item"><button class="corporate-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">Which vaccines can you provide?</span><i class="fas fa-plus icon"></i></button><div class="corporate-faq-content"><p>We can discuss seasonal flu, COVID vaccination, travel vaccinations and occupational hepatitis B. We confirm the options and location after assessment.</p></div></div>
+      <div class="corporate-faq-item"><button class="corporate-faq-btn" onclick="toggleFAQ(this)"><span class="num">04</span><span class="text">Do you provide records for HR?</span><i class="fas fa-plus icon"></i></button><div class="corporate-faq-content"><p>Each employee can request their own vaccination record. We do not automatically share individual medical records with employers.</p></div></div>
       <div class="corporate-faq-item"><button class="corporate-faq-btn" onclick="toggleFAQ(this)"><span class="num">05</span><span class="text">How do we get started?</span><i class="fas fa-plus icon"></i></button><div class="corporate-faq-content"><p>Request a quote with your team size, the vaccines you need and your preferred delivery method — we'll respond quickly with a tailored proposal.</p></div></div>
       <div class="corporate-faq-item"><button class="corporate-faq-btn" onclick="toggleFAQ(this)"><span class="num">06</span><span class="text">Do you offer group or team discounts?</span><i class="fas fa-plus icon"></i></button><div class="corporate-faq-content"><p>Contact us for a written group quote; any discount is agreed in that quote. Tell us how many people need vaccinating, which vaccines or services you need, and whether you would prefer us on site or at our clinic. To start, call <a href="tel:01613362548">0161 336 2548</a> or send an enquiry through <a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">our contact page</a>.</p></div></div>
     </div>

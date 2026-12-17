@@ -113,7 +113,7 @@ get_header();
           array( 'icon' => 'fas fa-syringe', 'name' => 'Tetanus', 'badge_color' => 'purple', 'badge' => 'Advised for most travellers', 'short' => 'Routine booster', 'desc' => 'Ensure your routine UK schedule is up to date. A booster may be needed.' ),
           array( 'icon' => 'fas fa-notes-medical', 'name' => 'Hepatitis B', 'badge_color' => 'gray', 'badge' => 'Consider', 'short' => 'Blood/fluid contact', 'desc' => 'Consider for longer stays or if you might need medical treatment.' ),
           array( 'icon' => 'fas fa-dog', 'name' => 'Rabies', 'badge_color' => 'gray', 'badge' => 'Consider', 'short' => 'Animal contact risk', 'desc' => 'The rabies risk for most travellers is low. Bats may carry rabies-like viruses, so get medical advice straight away after any animal bite or scratch.' ),
-          array( 'icon' => 'fas fa-shield-virus', 'name' => 'Yellow Fever', 'badge_color' => 'gray', 'badge' => 'Certificate', 'short' => 'Entry requirement', 'desc' => 'Certificate required if arriving from a country with risk of Yellow Fever transmission.' ),
+          array( 'icon' => 'fas fa-shield-virus', 'name' => 'Yellow Fever', 'badge_color' => 'gray', 'badge' => 'Certificate', 'short' => 'Entry requirement', 'desc' => 'A certificate is required for travellers aged 1 year or over arriving from a country with a risk of yellow fever transmission.' ),
         );
         foreach ( $vaccines as $vax ) :
         ?>

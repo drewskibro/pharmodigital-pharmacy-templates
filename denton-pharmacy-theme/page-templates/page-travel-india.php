@@ -182,8 +182,8 @@ get_header();
             <div class="india-malaria-item">
               <div class="india-malaria-item-icon low-risk"><i class="fas fa-check-circle"></i></div>
               <div class="india-malaria-item-text">
-                <h4>Low Malaria Risk</h4>
-                <p>Areas above 2000m (Himachal Pradesh, Jammu &amp; Kashmir, Sikkim) are generally low risk.</p>
+                <h4>Where tablets are advised</h4>
+                <p>Malaria prevention tablets are recommended for Mizoram, Odisha and Tripura. Risk is low elsewhere in India, except in the Lakshadweep islands, where there is no malaria risk. Ask us about your route.</p>
               </div>
             </div>
             <div class="india-malaria-item">

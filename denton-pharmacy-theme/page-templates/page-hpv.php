@@ -74,7 +74,7 @@ $vaccine_name = dp_field('vaccine_name', 'HPV');
             <div class="hpv-trust-card-divider"></div>
             <ul class="hpv-trust-card-list">
               <li><i class="fas fa-check"></i> <span>HPV vaccine, covers 9 strains</span></li>
-              <li><i class="fas fa-check"></i> <span>2–3 doses depending on age</span></li>
+              <li><i class="fas fa-check"></i> <span>1, 2 or 3 doses depending on age and immune status</span></li>
               <li><i class="fas fa-check"></i> <span>For ages 9 to 45</span></li>
             </ul>
             <div class="hpv-trust-card-footer">
@@ -222,7 +222,7 @@ $vaccine_name = dp_field('vaccine_name', 'HPV');
           <ul class="nhs-card-list">
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Boys &amp; girls from age 9</span></li>
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Those who missed the school programme</span></li>
-            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>2-dose course at younger ages</span></li>
+            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Usually one dose for ages 9 to 24</span></li>
           </ul>
           <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="nhs-card-btn">Book Now</a>
         </div>
@@ -240,7 +240,7 @@ $vaccine_name = dp_field('vaccine_name', 'HPV');
           <ul class="nhs-card-list">
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Men &amp; women aged up to 45</span></li>
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Those not covered as teenagers</span></li>
-            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>3-dose course for older ages</span></li>
+            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Usually two doses for adults over 25</span></li>
           </ul>
           <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="nhs-card-btn">Book Now</a>
         </div>
@@ -272,7 +272,7 @@ $vaccine_name = dp_field('vaccine_name', 'HPV');
         </div>
         <ul class="hpv-pricing-includes">
           <li><i class="fas fa-check"></i> HPV vaccine (covers 9 strains)</li>
-          <li><i class="fas fa-check"></i> 2–3 doses depending on age</li>
+          <li><i class="fas fa-check"></i> 1, 2 or 3 doses depending on age and immune status</li>
           <li><i class="fas fa-check"></i> Administration by our pharmacist</li>
           <li><i class="fas fa-check"></i> For girls &amp; boys, ages 9–45</li>
         </ul>
@@ -280,7 +280,7 @@ $vaccine_name = dp_field('vaccine_name', 'HPV');
       </div>
     </div>
 
-    <p class="hpv-pricing-note"><?php echo esc_html(dp_field('vaccine_price_note', 'Pricing depends on age and the number of doses needed. Please contact us on 0161 336 2548 for current HPV vaccination pricing. Note: the NHS HPV vaccination programme covers eligible young people up to age 25 via school or GP. If you are over 25, or missed out and are no longer eligible on the NHS, our private service is available with no referral needed.')); ?></p>
+    <p class="hpv-pricing-note"><?php echo esc_html(dp_field('vaccine_price_note', 'Pricing depends on age and the number of doses needed. Please contact us on 0161 336 2548 for current HPV vaccination pricing. If you missed your school dose, ask your GP about free NHS vaccination before your 25th birthday. Other NHS routes are available for some adults. Our private service is for ages 9 to 45, after a suitability check.')); ?></p>
   </div>
 </section>
 
@@ -299,9 +299,9 @@ $vaccine_name = dp_field('vaccine_name', 'HPV');
     <div class="hpv-details-grid">
       <div class="hpv-detail-card"><div class="icon"><i class="fas fa-clipboard-check"></i></div><h3>Quick Check</h3><p>We confirm the right schedule for your age and answer any questions before we start.</p></div>
       <div class="hpv-detail-card"><div class="icon"><i class="fas fa-syringe"></i></div><h3>The Injection</h3><p>A quick, well-tolerated injection into the upper arm — the appointment takes under 10 minutes.</p></div>
-      <div class="hpv-detail-card"><div class="icon"><i class="fas fa-calendar-days"></i></div><h3>2 or 3 Doses</h3><p>Younger ages usually need 2 doses; older ages need 3. We book your follow-ups for you.</p></div>
+      <div class="hpv-detail-card"><div class="icon"><i class="fas fa-calendar-days"></i></div><h3>1, 2 or 3 Doses</h3><p>We check your age, immune status and previous doses before confirming your schedule.</p></div>
       <div class="hpv-detail-card"><div class="icon"><i class="fas fa-notes-medical"></i></div><h3>Mild Side Effects</h3><p>Soreness at the injection site, a mild fever or tiredness can occur and soon settle.</p></div>
-      <div class="hpv-detail-card"><div class="icon"><i class="fas fa-venus-mars"></i></div><h3>Girls &amp; Boys</h3><p>Suitable for all genders aged 9 to 45 — HPV affects everyone.</p></div>
+      <div class="hpv-detail-card"><div class="icon"><i class="fas fa-venus-mars"></i></div><h3>Girls &amp; Boys</h3><p>Anyone under 16 needs consent from a parent or legal guardian. We cannot vaccinate you privately during pregnancy or if you have already completed the course.</p></div>
       <div class="hpv-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private Service</h3><p>No referral needed. Contact us for current pricing and to book.</p></div>
     </div>
   </div>
@@ -321,7 +321,7 @@ $vaccine_name = dp_field('vaccine_name', 'HPV');
     <div class="hpv-faq-list">
       <div class="hpv-faq-item"><button class="hpv-faq-btn" onclick="toggleFAQ(this)"><span class="num">01</span><span class="text">When is the best time to have it?</span><i class="fas fa-plus icon"></i></button><div class="hpv-faq-content"><p>Before any exposure to HPV, ideally in the early teens. That said, it still offers benefits for people up to age 45.</p></div></div>
       <div class="hpv-faq-item"><button class="hpv-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">Do boys need it too?</span><i class="fas fa-plus icon"></i></button><div class="hpv-faq-content"><p>Yes. HPV affects all genders, so both boys and girls should be vaccinated for the best protection.</p></div></div>
-      <div class="hpv-faq-item"><button class="hpv-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">How many doses are needed?</span><i class="fas fa-plus icon"></i></button><div class="hpv-faq-content"><p>It depends on age at the first dose — usually 2 doses for younger ages and 3 for older ages. We'll confirm your schedule.</p></div></div>
+      <div class="hpv-faq-item"><button class="hpv-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">How many doses are needed?</span><i class="fas fa-plus icon"></i></button><div class="hpv-faq-content"><p>Most people need one dose from age 9 to 24 or two doses 6 to 24 months apart if they are over 25. If you are 25, please ask us to check your schedule. People living with HIV or with a severely weakened immune system need three doses. We also check any doses you have already had.</p></div></div>
       <div class="hpv-faq-item"><button class="hpv-faq-btn" onclick="toggleFAQ(this)"><span class="num">04</span><span class="text">How long does protection last?</span><i class="fas fa-plus icon"></i></button><div class="hpv-faq-content"><p>Protection has been demonstrated for over 12 years in clinical follow-up studies and is likely to be long-lasting. No booster is currently recommended.</p></div></div>
       <div class="hpv-faq-item"><button class="hpv-faq-btn" onclick="toggleFAQ(this)"><span class="num">05</span><span class="text">How much does it cost?</span><i class="fas fa-plus icon"></i></button><div class="hpv-faq-content"><p>Cost depends on your age and the number of doses needed. Please contact us on 0161 336 2548 for current pricing.</p></div></div>
     </div>

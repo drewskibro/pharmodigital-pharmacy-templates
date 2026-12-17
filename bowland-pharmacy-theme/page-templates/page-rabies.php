@@ -39,7 +39,7 @@ $vaccine_name = bp_field('vaccine_name', 'Rabies');
         </h1>
 
         <p class="rabies-hero-description">
-          <?php echo esc_html(bp_field('vaccine_hero_description', "Rabies is almost always fatal once symptoms show. Pre-exposure vaccination buys you time and simpler treatment if you're ever bitten. Most people have the standard three-dose course. If you are an adult aged 18 to 65 and there is not enough time for it before you fly (usually less than 3 weeks), an accelerated course gives the first 3 doses within one week.")); ?>
+          <?php echo esc_html(bp_field('vaccine_hero_description', 'Our private rabies vaccination service is for people at risk before travel, from age 1. Anyone under 16 needs consent from a parent or guardian. We cannot vaccinate during pregnancy or breastfeeding. Ask us early so we can check the dates of your trip.')); ?>
         </p>
 
         <p class="rabies-hero-description">These are pre-travel appointments. If you may have been exposed to rabies, get urgent medical advice where you are.</p>
@@ -90,7 +90,7 @@ $vaccine_name = bp_field('vaccine_name', 'Rabies');
             </div>
             <div class="rabies-trust-card-divider"></div>
             <ul class="rabies-trust-card-list">
-              <li><i class="fas fa-check"></i> <span>Standard course if you have 3 weeks or more. Accelerated course only if you do not, and only for adults aged 18 to 65.</span></li>
+              <li><i class="fas fa-check"></i> <span>Only adults aged 18 to 65 who cannot complete the standard course can be considered for the accelerated schedule. Please check your dates with us first.</span></li>
               <li><i class="fas fa-check"></i> <span>No routine booster for most travellers</span></li>
               <li><i class="fas fa-check"></i> <span>Simplifies post-bite treatment</span></li>
             </ul>
@@ -115,7 +115,7 @@ $vaccine_name = bp_field('vaccine_name', 'Rabies');
         <span class="section-badge-text"><?php echo esc_html(bp_field('vaccine_protect_badge', 'WHY VACCINATE')); ?></span>
       </div>
       <h2 class="rabies-protect-title"><?php echo esc_html(bp_field('vaccine_protect_title', 'About Pre-Exposure Vaccination')); ?></h2>
-      <p class="rabies-protect-desc"><?php echo esc_html(bp_field('vaccine_protect_desc', "It won't remove the need for care if you're bitten, but it buys you crucial time")); ?></p>
+      <p class="rabies-protect-desc"><?php echo esc_html(bp_field('vaccine_protect_desc', 'You still need urgent care after any bite or scratch')); ?></p>
     </div>
 
     <div class="rabies-protect-grid">
@@ -137,7 +137,7 @@ $vaccine_name = bp_field('vaccine_name', 'Rabies');
         </div>
 
         <h3 class="rabies-protect-subtitle"><?php echo esc_html(bp_field('vaccine_protect_subtitle', 'Why This One Is Worth Taking Seriously')); ?></h3>
-        <p class="rabies-protect-text"><?php echo esc_html(bp_field('vaccine_protect_text', "Once symptoms appear, rabies is close to universally fatal. It attacks the nervous system and spreads through bites, scratches or saliva, with dogs responsible for up to 99% of human cases worldwide. The pre-exposure course is three doses. Standard: days 0, 7 and 28 (the third dose can be from day 21 if time is short). Accelerated: days 0, 3 and 7. A fourth dose at one year completes the accelerated course if you will keep travelling to high-risk areas, and is extra. The accelerated course is only for adults aged 18 to 65 who cannot fit in the standard course. Most travellers do not need routine boosters. Ask us about a single booster if your course was over a year ago and you are travelling to a high-risk area again. It won't remove the need for care if you're bitten, but it cuts down what treatment you'll need and buys time in places where that care is harder to reach.")); ?></p>
+        <p class="rabies-protect-text"><?php echo esc_html(bp_field('vaccine_protect_text', 'Once symptoms appear, rabies is close to universally fatal. It attacks the nervous system and spreads through bites, scratches or saliva, with dogs responsible for up to 99% of human cases worldwide. The pre-exposure course is three doses. Standard: days 0, 7 and 28 (the third dose can be on day 21 if time is short). Accelerated: days 0, 3 and 7. A fourth dose at one year completes the accelerated course if you will keep travelling to high-risk areas, and is extra. The accelerated course is only for adults aged 18 to 65 who cannot fit in the standard course. Most travellers do not need routine boosters. Ask us about a single booster if your course was over a year ago and you are travelling to a high-risk area again. Vaccination can simplify treatment. Seek urgent medical help immediately after any bite or scratch, even if vaccinated.')); ?></p>
 
         <ul class="rabies-protect-features">
           <?php if (have_rows('vaccine_protect_features')) : while (have_rows('vaccine_protect_features')) : the_row(); ?>
@@ -151,7 +151,7 @@ $vaccine_name = bp_field('vaccine_name', 'Rabies');
           <?php endwhile; else : ?>
             <li class="rabies-protect-feature">
               <div class="icon"><i class="fas fa-syringe"></i></div>
-              <div class="text"><strong>Two Schedules to Pick From</strong><p><strong>Standard</strong>: 3 doses on days 0, 7 and 28, with the third dose from day 21 if time is short (£70 per dose), so book around 4 weeks out. <strong>Accelerated</strong>, for adults aged 18 to 65 who cannot fit in the standard course: 3 doses on days 0, 3 and 7 (£85 per dose), plus a 4th dose at one year if you keep travelling to high-risk areas.</p></div>
+              <div class="text"><strong>Two Schedules to Pick From</strong><p><strong>Standard</strong>: 3 doses on days 0, 7 and 28, with the third dose on day 21 if time is short (£70 per dose). Please ask us to check your dates early. <strong>Accelerated</strong>, for adults aged 18 to 65 who cannot fit in the standard course: 3 doses on days 0, 3 and 7 (£85 per dose), plus a 4th dose at one year if you keep travelling to high-risk areas.</p></div>
             </li>
             <li class="rabies-protect-feature">
               <div class="icon"><i class="fas fa-hand-holding-medical"></i></div>
@@ -312,7 +312,7 @@ $vaccine_name = bp_field('vaccine_name', 'Rabies');
         <span class="section-badge-text"><?php echo esc_html(bp_field('vaccine_pricing_badge', 'TRANSPARENT PRICING')); ?></span>
       </div>
       <h2 class="rabies-pricing-title"><?php echo esc_html(bp_field('vaccine_pricing_title', 'Pricing')); ?></h2>
-      <p class="rabies-pricing-desc"><?php echo esc_html(bp_field('vaccine_pricing_desc', "Both courses are 3 doses: £210 in total for the standard course (£70 per dose) or £255 for the accelerated course (£85 per dose). The accelerated course is only for adults aged 18 to 65. A fourth dose at one year completes the accelerated course if you will keep travelling to high-risk areas, and is extra. The travel health consultation is free. Our pharmacist will confirm which course is right for you at your first appointment.")); ?></p>
+      <p class="rabies-pricing-desc"><?php echo esc_html(bp_field('vaccine_pricing_desc', 'The first 3 doses cost £210 on the standard schedule (£70 per dose) or £255 on the accelerated schedule (£85 per dose). The accelerated course is only for adults aged 18 to 65. A fourth dose at one year completes the accelerated course if you will keep travelling to high-risk areas, and is extra. The travel health consultation is free. Our pharmacist will confirm which course is right for you at your first appointment.')); ?></p>
     </div>
 
     <div class="rabies-pricing-grid rabies-pricing-grid--dual">
@@ -327,13 +327,13 @@ $vaccine_name = bp_field('vaccine_name', 'Rabies');
         </div>
         <div class="rabies-pricing-schedule">
           <i class="fas fa-calendar-days"></i>
-          <span><?php echo esc_html(bp_field('vaccine_schedule_std', '3 doses: days 0, 7 and 28 (third dose from day 21 if time is short)')); ?></span>
+          <span><?php echo esc_html(bp_field('vaccine_schedule_std', '3 doses: days 0, 7 and 28 (third dose on day 21 if time is short)')); ?></span>
         </div>
         <ul class="rabies-pricing-includes">
           <li><i class="fas fa-check"></i> Given by our pharmacist</li>
           <li><i class="fas fa-check"></i> Advice tailored to your trip</li>
           <li><i class="fas fa-check"></i> Full course scheduled for you</li>
-          <li><i class="fas fa-check"></i> Best if you have 4+ weeks before you fly</li>
+          <li><i class="fas fa-check"></i> Ask us to check the timing before you book</li>
         </ul>
         <a href="<?php echo esc_url( at_travel_booking_url( 'v2s', 'service-price' ) ); ?>" class="cta-button primary-cta">Book standard pre-travel rabies vaccination</a>
       </div>
@@ -365,7 +365,7 @@ $vaccine_name = bp_field('vaccine_name', 'Rabies');
       <a href="<?php echo esc_url( at_travel_booking_url( 'v2', 'service-price' ) ); ?>" class="cta-button primary-cta">See pre-travel rabies appointments</a>
     </div>
 
-    <p class="rabies-pricing-note"><?php echo esc_html(bp_field('vaccine_price_note', "Prices are per dose. Both courses are 3 doses. The accelerated course also needs a 4th dose at one year if you keep travelling to high-risk areas. This isn't an NHS travel service. Our pharmacist will confirm which schedule suits you at your first visit.")); ?></p>
+    <p class="rabies-pricing-note"><?php echo esc_html(bp_field('vaccine_price_note', 'Prices are per dose. Both schedules start with 3 doses. The accelerated course also needs a 4th dose at one year if you keep travelling to high-risk areas. This isn\'t an NHS travel service. Our pharmacist will confirm which schedule suits you at your first visit.')); ?></p>
     <p class="rabies-pricing-note">If the vaccine is not suitable for you, we will not give it.</p>
   </div>
 </section>
@@ -390,11 +390,11 @@ $vaccine_name = bp_field('vaccine_name', 'Rabies');
           <p><?php echo esc_html(get_sub_field('description')); ?></p>
         </div>
       <?php endwhile; else : ?>
-        <div class="rabies-detail-card"><div class="icon"><i class="fas fa-clipboard-check"></i></div><h3>Trip Timing Check</h3><p>We confirm the course schedule fits comfortably before you fly.</p></div>
-        <div class="rabies-detail-card"><div class="icon"><i class="fas fa-syringe"></i></div><h3>Dose One, Same Day</h3><p>Given in the upper arm at your first appointment.</p></div>
+        <div class="rabies-detail-card"><div class="icon"><i class="fas fa-clipboard-check"></i></div><h3>Trip Timing Check</h3><p>We check how much time you have before possible exposure. You may not be fully protected by the time you travel.</p></div>
+        <div class="rabies-detail-card"><div class="icon"><i class="fas fa-syringe"></i></div><h3>Dose One, Same Day</h3><p>If suitable, the first dose is usually given in the upper arm. Young children may have it in the thigh.</p></div>
         <div class="rabies-detail-card"><div class="icon"><i class="fas fa-calendar-days"></i></div><h3>We Book the Rest</h3><p>Your remaining doses get scheduled around your trip: days 7 and 28 on the standard course (or day 21 if time is short), or days 3 and 7 on the accelerated one. A fourth dose at one year completes the accelerated course if you will keep travelling to high-risk areas, and is extra.</p></div>
         <div class="rabies-detail-card"><div class="icon"><i class="fas fa-notes-medical"></i></div><h3>Side Effects Are Usually Mild</h3><p>A sore arm, headache, nausea, muscle aches or a slight fever.</p></div>
-        <div class="rabies-detail-card"><div class="icon"><i class="fas fa-child-reaching"></i></div><h3>Children Included</h3><p>Children can have the standard course, which is worth considering given kids get bitten more often and mention it less.</p></div>
+        <div class="rabies-detail-card"><div class="icon"><i class="fas fa-child-reaching"></i></div><h3>Children Included</h3><p>Our standard schedule can be considered for children aged 1 and over after assessment. Anyone under 16 needs consent from a parent or guardian.</p></div>
         <div class="rabies-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private, No Referral</h3><p>Travel rabies vaccination sits outside the NHS, so book with us directly.</p></div>
       <?php endif; ?>
     </div>
@@ -443,9 +443,9 @@ $vaccine_name = bp_field('vaccine_name', 'Rabies');
         </div>
       <?php endwhile; else : $faq_num = 5; ?>
         <div class="rabies-faq-item"><button class="rabies-faq-btn" onclick="toggleFAQ(this)"><span class="num">01</span><span class="text">Does the vaccine mean I can skip treatment if I'm bitten?</span><i class="fas fa-plus icon"></i></button><div class="rabies-faq-content"><p>No. You'll still need medical attention. What the pre-exposure course changes is how much treatment you need: if you have completed a full course you will usually need 2 more doses and usually no immunoglobulin. People with a weakened immune system may need more. If you have not been vaccinated you usually need 4 doses, and sometimes immunoglobulin, which can be hard to get abroad.</p></div></div>
-        <div class="rabies-faq-item"><button class="rabies-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">When should I start the course?</span><i class="fas fa-plus icon"></i></button><div class="rabies-faq-content"><p>Ideally at least 4 weeks before you travel, to fit in all three doses of the standard course (days 0, 7 and 28, or day 21 for the third dose if time is short). Travelling in less than 3 weeks and aged 18 to 65? The accelerated course (days 0, 3 and 7) gives the first 3 doses within a week, so it's still worth calling us at short notice.</p></div></div>
+        <div class="rabies-faq-item"><button class="rabies-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">When should I start the course?</span><i class="fas fa-plus icon"></i></button><div class="rabies-faq-content"><p>Contact us as early as possible. The standard course is on days 0, 7 and 21 or 28. If you leave soon, call us before booking. We will check whether there is enough time before possible exposure, even with an accelerated schedule.</p></div></div>
         <div class="rabies-faq-item"><button class="rabies-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">What do I do if I'm bitten or scratched abroad?</span><i class="fas fa-plus icon"></i></button><div class="rabies-faq-content"><p>Wash the wound immediately for several minutes under running water with soap, apply antiseptic, and get to a doctor as fast as you can — vaccinated or not.</p></div></div>
-        <div class="rabies-faq-item"><button class="rabies-faq-btn" onclick="toggleFAQ(this)"><span class="num">04</span><span class="text">Is there a quicker option if I'm short on time?</span><i class="fas fa-plus icon"></i></button><div class="rabies-faq-content"><p>Yes, for adults aged 18 to 65 who cannot fit in the standard course. We run an accelerated course of 3 doses on days 0, 3 and 7 at £85 per dose, plus a further dose at one year if you will keep travelling to high-risk areas. The standard course is days 0, 7 and 28 at £70 per dose. Tell us your travel dates and our pharmacist will confirm which one suits you.</p></div></div>
+        <div class="rabies-faq-item"><button class="rabies-faq-btn" onclick="toggleFAQ(this)"><span class="num">04</span><span class="text">Is there a quicker option if I'm short on time?</span><i class="fas fa-plus icon"></i></button><div class="rabies-faq-content"><p>It may be possible for adults aged 18 to 65 who cannot fit in the standard course. Ask us to check your dates before booking. We run an accelerated course of 3 doses on days 0, 3 and 7 at £85 per dose, plus a further dose at one year if you will keep travelling to high-risk areas. The standard course is days 0, 7 and 28 at £70 per dose. Tell us your travel dates and our pharmacist will confirm which one suits you.</p></div></div>
         <div class="rabies-faq-item"><button class="rabies-faq-btn" onclick="toggleFAQ(this)"><span class="num">05</span><span class="text">What side effects might I get?</span><i class="fas fa-plus icon"></i></button><div class="rabies-faq-content"><p>Usually mild — a sore arm, headache, nausea, muscle aches or a slight fever. Serious reactions are rare.</p></div></div>
       <?php endif; ?>
       <?php

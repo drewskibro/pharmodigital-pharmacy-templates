@@ -279,7 +279,7 @@ $vaccine_name = bp_field('vaccine_name', 'Malaria Prevention');
           </div>
           <span class="nhs-card-badge">Extra Care Needed</span>
           <h3 class="nhs-card-title">Kids &amp; Health Conditions</h3>
-          <p class="nhs-card-desc">Not every tablet suits everyone, so we'll walk you through the safest choice for your situation. If you are pregnant or breastfeeding, we cannot supply malaria tablets through our private service, so speak to your GP or midwife.</p>
+          <p class="nhs-card-desc">We check your age, weight, medical history and travel plans. Our private service can only supply tablets for travel to areas classified as high risk. If you are pregnant or breastfeeding, we cannot supply malaria tablets through our private service, so speak to your GP or midwife.</p>
           <ul class="nhs-card-list">
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Children and older travellers</span></li>
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Immunocompromised individuals</span></li>

@@ -147,7 +147,7 @@ $hero_image_url = $hero_image_id ? wp_get_attachment_image_url( $hero_image_id, 
             <span class="badge"><?php echo esc_html( bp_field( 'yf_cert_callout_badge', 'IMPORTANT' ) ); ?></span>
             <h4><?php echo esc_html( bp_field( 'yf_cert_callout_title', '10-Day Validity Rule' ) ); ?></h4>
           </div>
-          <p><?php echo esc_html( bp_field( 'yf_cert_callout_text', 'Your yellow fever certificate becomes valid 10 days after vaccination. Please ensure you are vaccinated at least 10 days before entering a country that requires proof of vaccination.' ) ); ?></p>
+          <p><?php echo esc_html( bp_field( 'yf_cert_callout_text', 'Your first yellow fever certificate becomes valid 10 days after vaccination. Please ensure you are vaccinated at least 10 days before entering a country that requires proof of vaccination.' ) ); ?></p>
           <p class="note"><?php echo esc_html( bp_field( 'yf_cert_callout_note', 'Once valid, the certificate provides lifelong proof of vaccination.' ) ); ?></p>
         </div>
       </div>
@@ -455,7 +455,7 @@ $hero_image_url = $hero_image_id ? wp_get_attachment_image_url( $hero_image_id, 
         <div class="yellowfever-detail-card"><div class="icon"><i class="fas fa-syringe"></i></div><h3>Single Dose</h3><p>Yellow Fever vaccination requires just one injection. No need for multiple appointments or a course of doses.</p></div>
         <div class="yellowfever-detail-card"><div class="icon"><i class="fas fa-shield-halved"></i></div><h3>Long-Lasting Protection</h3><p>One dose gives long-lasting protection for most people. A small number of travellers who stay at risk may be offered a booster, and the pharmacist will tell you if you need one.</p></div>
         <div class="yellowfever-detail-card"><div class="icon"><i class="fas fa-passport"></i></div><h3>ICVP Certificate</h3><p>We issue the International Certificate of Vaccination or Prophylaxis on the day of your appointment.</p></div>
-        <div class="yellowfever-detail-card"><div class="icon"><i class="fas fa-calendar-check"></i></div><h3>10-Day Rule</h3><p>Your certificate becomes valid 10 days after vaccination. Book at least 10 days before travel.</p></div>
+        <div class="yellowfever-detail-card"><div class="icon"><i class="fas fa-calendar-check"></i></div><h3>10-Day Rule</h3><p>Your first certificate becomes valid 10 days after vaccination. Book at least 10 days before travel.</p></div>
         <div class="yellowfever-detail-card"><div class="icon"><i class="fas fa-notes-medical"></i></div><h3>Mild Side Effects</h3><p>Some people may experience mild headache, muscle aches, or low-grade fever. Serious side effects are very rare.</p></div>
         <div class="yellowfever-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private Service</h3><p>Yellow Fever vaccination is a private service. The fee includes the vaccine, administration, and ICVP certificate.</p></div>
       <?php endif; ?>
@@ -496,7 +496,7 @@ $hero_image_url = $hero_image_id ? wp_get_attachment_image_url( $hero_image_id, 
         </div>
         <div class="yellowfever-faq-item">
           <button class="yellowfever-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">How many doses do I need?</span><i class="fas fa-plus icon"></i></button>
-          <div class="yellowfever-faq-content"><p>Just one dose provides lifelong protection for most people. The certificate becomes valid 10 days after vaccination.</p></div>
+          <div class="yellowfever-faq-content"><p>Just one dose provides lifelong protection for most people. A first certificate becomes valid 10 days after vaccination.</p></div>
         </div>
         <div class="yellowfever-faq-item">
           <button class="yellowfever-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">Are there any side effects?</span><i class="fas fa-plus icon"></i></button>
@@ -504,7 +504,7 @@ $hero_image_url = $hero_image_id ? wp_get_attachment_image_url( $hero_image_id, 
         </div>
         <div class="yellowfever-faq-item">
           <button class="yellowfever-faq-btn" onclick="toggleFAQ(this)"><span class="num">04</span><span class="text">Who should NOT have the Yellow Fever vaccine?</span><i class="fas fa-plus icon"></i></button>
-          <div class="yellowfever-faq-content"><p>The vaccine is not suitable for infants under 6 months, people with severe egg allergies, those with weakened immune systems, or people with thymus disorders. The vaccine is usually given from 9 months of age. Some people, including anyone aged 60 or over, pregnant or breastfeeding, or with a weakened immune system, are at higher risk of serious side effects or may not be able to have it. The pharmacist will go through this with you. We can issue an exemption letter if needed.</p></div>
+          <div class="yellowfever-faq-content"><p>Our private service covers ages 9 months to 85 years after assessment. Anyone under 16 needs consent from a parent or guardian. From age 60, we only consider vaccination if your trip involves a significant, unavoidable risk of yellow fever transmission. A certificate requirement alone is not enough. We cannot vaccinate you if you are pregnant, breastfeeding a baby under 9 months or have had MMR in the past 28 days. If you are breastfeeding an older baby, please ask us for advice before booking. We also check your immune system, allergies including egg and chicken protein, and any problems with your thymus or surgery to remove it. Ask us about a medical exemption if you cannot be vaccinated.</p></div>
         </div>
       <?php endif; ?>
     </div>
@@ -529,7 +529,7 @@ $hero_image_url = $hero_image_id ? wp_get_attachment_image_url( $hero_image_id, 
       </div>
 
       <h2 class="yellowfever-cta-title"><?php echo esc_html( bp_field( 'yf_cta_title', 'Get your Yellow Fever vaccination and certificate' ) ); ?></h2>
-      <p class="yellowfever-cta-desc"><?php echo esc_html( bp_field( 'yf_cta_desc', 'Book your yellow fever vaccination at our designated centre in Wythenshawe. We issue your certificate on the day. It becomes valid 10 days after your vaccination.' ) ); ?></p>
+      <p class="yellowfever-cta-desc"><?php echo esc_html( bp_field( 'yf_cta_desc', 'Book your yellow fever vaccination at our designated centre in Wythenshawe. We issue your certificate on the day. Your first certificate becomes valid 10 days after vaccination.' ) ); ?></p>
 
       <div class="yellowfever-cta-actions">
         <a href="<?php echo esc_url( $yellow_fever_booking_label ? bp_yellow_fever_booking_url( 'service-footer' ) : ( bp_field( 'yf_cta_url', '' ) ?: bp_booking_url() ) ); ?>" class="cta-button primary-cta white-btn"><?php echo esc_html( $yellow_fever_booking_label ?? bp_field( 'yf_cta_button_text', 'Book Vaccination' ) ); ?></a>

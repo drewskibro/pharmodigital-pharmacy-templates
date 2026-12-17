@@ -126,7 +126,7 @@ $vaccine_name = bp_field('vaccine_name', 'Tick-Borne Encephalitis');
         </div>
 
         <h3 class="tbe-protect-subtitle"><?php echo esc_html(bp_field('vaccine_protect_subtitle', 'Worth It If Your Itinerary Is Outdoorsy')); ?></h3>
-        <p class="tbe-protect-text"><?php echo esc_html(bp_field('vaccine_protect_text', "TBE is a serious viral infection targeting the brain and nervous system, passed on through bites from infected Ixodes ticks across forested and rural Europe, Russia and parts of Asia. There's no specific antiviral for it, which is exactly why prevention matters. The standard course is 3 doses over 9 to 12 months, covering you for around 3 years — or there's an accelerated 2-dose option if your trip's sooner, with the third dose following later.")); ?></p>
+        <p class="tbe-protect-text"><?php echo esc_html(bp_field('vaccine_protect_text', 'TBE is a serious viral infection targeting the brain and nervous system, passed on through bites from infected Ixodes ticks across forested and rural Europe, Russia and parts of Asia. There\'s no specific antiviral for it, which is exactly why prevention matters. Both schedules need 3 doses. The second is usually given 1 to 3 months after the first, or 14 days later on the accelerated schedule. The third is due 5 to 12 months after the second.')); ?></p>
 
         <ul class="tbe-protect-features">
           <?php if (have_rows('vaccine_protect_features')) : while (have_rows('vaccine_protect_features')) : the_row(); ?>
@@ -140,7 +140,7 @@ $vaccine_name = bp_field('vaccine_name', 'Tick-Borne Encephalitis');
           <?php endwhile; else : ?>
             <li class="tbe-protect-feature">
               <div class="icon"><i class="fas fa-syringe"></i></div>
-              <div class="text"><strong>Two Schedules to Choose From</strong><p>3 doses over 9–12 months, or an accelerated 2-dose option before travel with the third later.</p></div>
+              <div class="text"><strong>Two Schedules to Choose From</strong><p>Both schedules need 3 doses. The accelerated schedule brings the second dose forward to day 14.</p></div>
             </li>
             <li class="tbe-protect-feature">
               <div class="icon"><i class="fas fa-clock"></i></div>
@@ -322,7 +322,7 @@ $vaccine_name = bp_field('vaccine_name', 'Tick-Borne Encephalitis');
       </div>
     </div>
 
-    <p class="tbe-pricing-note"><?php echo esc_html(bp_field('vaccine_price_note', "Child: £50 per dose. Adult: £55 per dose. Standard course is 3 doses over 9–12 months; accelerated 2-dose option available before travel, third dose later. Not an NHS travel service.")); ?></p>
+    <p class="tbe-pricing-note"><?php echo esc_html(bp_field('vaccine_price_note', 'Child: £50 per dose. Adult: £55 per dose. Both schedules require 3 doses. The third is due 5 to 12 months after the second. Not an NHS travel service.')); ?></p>
   </div>
 </section>
 
@@ -347,7 +347,7 @@ $vaccine_name = bp_field('vaccine_name', 'Tick-Borne Encephalitis');
         </div>
       <?php endwhile; else : ?>
         <div class="tbe-detail-card"><div class="icon"><i class="fas fa-clipboard-check"></i></div><h3>Trip Timing Check</h3><p>We confirm which schedule, standard or accelerated, fits your travel dates.</p></div>
-        <div class="tbe-detail-card"><div class="icon"><i class="fas fa-syringe"></i></div><h3>Dose One, Same Day</h3><p>Given in the upper arm at your first appointment.</p></div>
+        <div class="tbe-detail-card"><div class="icon"><i class="fas fa-syringe"></i></div><h3>Dose One, Same Day</h3><p>If suitable, the first dose is usually given in the upper arm. Young children may have it in the thigh.</p></div>
         <div class="tbe-detail-card"><div class="icon"><i class="fas fa-calendar-days"></i></div><h3>We Book the Rest</h3><p>Your remaining doses get scheduled to complete the course you're on.</p></div>
         <div class="tbe-detail-card"><div class="icon"><i class="fas fa-notes-medical"></i></div><h3>Side Effects Are Usually Mild</h3><p>A sore arm, headache, tiredness or a slight fever.</p></div>
         <div class="tbe-detail-card"><div class="icon"><i class="fas fa-child-reaching"></i></div><h3>Adult or Child Booking</h3><p>Pick the calendar that matches your appointment.</p></div>
@@ -381,9 +381,9 @@ $vaccine_name = bp_field('vaccine_name', 'Tick-Borne Encephalitis');
           </div>
         </div>
       <?php endwhile; else : ?>
-        <div class="tbe-faq-item"><button class="tbe-faq-btn" onclick="toggleFAQ(this)"><span class="num">01</span><span class="text">Standard or accelerated — what's the actual difference?</span><i class="fas fa-plus icon"></i></button><div class="tbe-faq-content"><p>Standard is 3 doses spread over 9 to 12 months. Accelerated gets 2 doses in before you travel (day 0 and day 14), with the third following at 5 to 12 months — handy if time's tight.</p></div></div>
+        <div class="tbe-faq-item"><button class="tbe-faq-btn" onclick="toggleFAQ(this)"><span class="num">01</span><span class="text">Standard or accelerated — what's the actual difference?</span><i class="fas fa-plus icon"></i></button><div class="tbe-faq-content"><p>The second dose is given 1 to 3 months after the first on the standard schedule, or after 14 days on the accelerated schedule. Both need a third dose 5 to 12 months after the second. You may not be fully protected if you have not completed the course at least 14 days before exposure.</p></div></div>
         <div class="tbe-faq-item"><button class="tbe-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">When should I get started?</span><i class="fas fa-plus icon"></i></button><div class="tbe-faq-content"><p>At least 6 weeks before you fly, particularly if you're on the accelerated schedule — that gives time for both pre-travel doses.</p></div></div>
-        <div class="tbe-faq-item"><button class="tbe-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">Should my child have this too?</span><i class="fas fa-plus icon"></i></button><div class="tbe-faq-content"><p>Depends on where you're headed — kids travelling to the same forested or rural regions can be vaccinated too. Use the "Child" option on the calendar below.</p></div></div>
+        <div class="tbe-faq-item"><button class="tbe-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">Should my child have this too?</span><i class="fas fa-plus icon"></i></button><div class="tbe-faq-content"><p>We can assess children from age 1 if their trip puts them at risk. Anyone under 16 needs consent from a parent or guardian. We cannot offer this vaccine during pregnancy or breastfeeding.</p></div></div>
         <div class="tbe-faq-item"><button class="tbe-faq-btn" onclick="toggleFAQ(this)"><span class="num">04</span><span class="text">Can I stop worrying about tick bites once vaccinated?</span><i class="fas fa-plus icon"></i></button><div class="tbe-faq-content"><p>No — the vaccine only covers TBE, and ticks can carry other things too, like Lyme disease. Keep covering up, using repellent, and checking yourself after time outdoors.</p></div></div>
         <div class="tbe-faq-item"><button class="tbe-faq-btn" onclick="toggleFAQ(this)"><span class="num">05</span><span class="text">What side effects come up?</span><i class="fas fa-plus icon"></i></button><div class="tbe-faq-content"><p>Usually mild — soreness where the needle went in, headache, tiredness, muscle aches, or a slight fever, most often after the first dose.</p></div></div>
       <?php endif; ?>
@@ -453,7 +453,7 @@ $acuity_url_child = bp_field( 'vaccine_acuity_url_child', 'https://app.acuitysch
       </div>
 
       <h2 class="tbe-cta-title"><?php echo esc_html(bp_field('vaccine_cta_title', 'Get Covered Before You Head Into the Forest')); ?></h2>
-      <p class="tbe-cta-desc"><?php echo esc_html(bp_field('vaccine_cta_desc', "Book your TBE vaccine with our Wythenshawe team — standard or accelerated, your call.")); ?></p>
+      <p class="tbe-cta-desc"><?php echo esc_html(bp_field('vaccine_cta_desc', 'Ask our Wythenshawe team which schedule fits your trip.')); ?></p>
 
       <div class="tbe-cta-actions">
         <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="cta-button primary-cta white-btn">Book Vaccination</a>

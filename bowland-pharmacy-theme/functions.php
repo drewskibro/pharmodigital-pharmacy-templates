@@ -18,6 +18,7 @@ const AT_TRAVEL_ARTICLE_ROUTES = array(
     'travel-health-consultation-wythenshawe' => 't1',
 );
 require_once __DIR__ . '/inc/travel-booking.php';
+require_once __DIR__ . '/inc/service-copy.php';
 
 define( 'BOWLAND_PHARMACY_VERSION', filemtime( get_theme_file_path( 'assets/css/globals.css' ) ) );
 define( 'BOWLAND_PHARMACY_DIR', get_template_directory() );

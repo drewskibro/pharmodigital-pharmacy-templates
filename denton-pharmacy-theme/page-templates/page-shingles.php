@@ -39,7 +39,7 @@ $vaccine_name = dp_field('vaccine_name', 'Shingles');
         </h1>
 
         <p class="shingles-hero-description">
-          <?php echo esc_html(dp_field('vaccine_hero_description', 'Protect yourself against shingles with our private vaccination service in Denton, Manchester. A two-dose vaccination course, recommended for adults from the age of 50, that reduces the risk of shingles and the painful nerve problems it can cause.')); ?>
+          <?php echo esc_html(dp_field('vaccine_hero_description', 'Protect yourself against shingles with our private vaccination service in Denton, Manchester. Two doses help reduce the risk of shingles and lasting nerve pain. We offer vaccination from age 50 and to some younger adults after a suitability check.')); ?>
         </p>
 
         <div class="shingles-hero-actions">
@@ -54,7 +54,7 @@ $vaccine_name = dp_field('vaccine_name', 'Shingles');
         </div>
 
         <div class="shingles-hero-trust">
-          <div class="shingles-hero-trust-item"><i class="fas fa-user-shield"></i><span>Recommended 50+</span></div>
+          <div class="shingles-hero-trust-item"><i class="fas fa-user-shield"></i><span>Usually from age 50</span></div>
           <div class="shingles-hero-trust-item"><i class="fas fa-syringe"></i><span>Two-Dose Course</span></div>
           <div class="shingles-hero-trust-item"><i class="fas fa-user-doctor"></i><span>No GP Referral Needed</span></div>
         </div>
@@ -80,7 +80,7 @@ $vaccine_name = dp_field('vaccine_name', 'Shingles');
             <div class="shingles-trust-card-divider"></div>
             <ul class="shingles-trust-card-list">
               <li><i class="fas fa-check"></i> <span>Shingles vaccine &amp; administration</span></li>
-              <li><i class="fas fa-check"></i> <span>Two-dose course for full protection</span></li>
+              <li><i class="fas fa-check"></i> <span>Two doses to complete the course</span></li>
               <li><i class="fas fa-check"></i> <span>Suitability check &amp; advice</span></li>
             </ul>
             <div class="shingles-trust-card-footer">
@@ -135,7 +135,7 @@ $vaccine_name = dp_field('vaccine_name', 'Shingles');
         <ul class="shingles-protect-features">
           <li class="shingles-protect-feature">
             <div class="icon"><i class="fas fa-syringe"></i></div>
-            <div class="text"><strong>Two-Dose Course</strong><p>Given as two injections 8 weeks to 6 months apart for full protection.</p></div>
+            <div class="text"><strong>Two-Dose Course</strong><p>We usually give the second dose two months after the first. If needed, we can give it two to six months after the first.</p></div>
           </li>
           <li class="shingles-protect-feature">
             <div class="icon"><i class="fas fa-shield-halved"></i></div>
@@ -143,7 +143,7 @@ $vaccine_name = dp_field('vaccine_name', 'Shingles');
           </li>
           <li class="shingles-protect-feature">
             <div class="icon"><i class="fas fa-user-clock"></i></div>
-            <div class="text"><strong>Risk Rises With Age</strong><p>Shingles is more common and more severe as you get older, which is why it's recommended from age 50.</p></div>
+            <div class="text"><strong>Risk Rises With Age</strong><p>The risk of shingles and its complications increases with age.</p></div>
           </li>
         </ul>
 
@@ -237,7 +237,7 @@ $vaccine_name = dp_field('vaccine_name', 'Shingles');
           <p class="nhs-card-desc">Shingles risk climbs with age, so vaccination is recommended for older adults who want to avoid it.</p>
           <ul class="nhs-card-list">
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Adults aged 50 and over</span></li>
-            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Anyone who has had chickenpox</span></li>
+            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>We check previous vaccination and illness</span></li>
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Private service ideal for adults aged 50–64 wanting protection before NHS eligibility</span></li>
           </ul>
           <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="nhs-card-btn">Book Now</a>
@@ -253,11 +253,11 @@ $vaccine_name = dp_field('vaccine_name', 'Shingles');
           </div>
           <span class="nhs-card-badge">Especially Useful</span>
           <h3 class="nhs-card-title">Higher-Risk Adults</h3>
-          <p class="nhs-card-desc">Particularly worth considering if you are more likely to get shingles or to have complications.</p>
+          <p class="nhs-card-desc">If you are 18 to 49, we can only consider vaccination if illness or treatment has weakened or will weaken your immune system.</p>
           <ul class="nhs-card-list">
-            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Weakened immune system</span></li>
-            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Had shingles before</span></li>
-            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Immunosuppressed adults who want a convenient private appointment</span></li>
+            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Tell us about your condition and treatment</span></li>
+            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Tell us if you have had shingles before</span></li>
+            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>If your immune system is severely weakened, ask your GP about NHS vaccination.</span></li>
           </ul>
           <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="nhs-card-btn">Book Now</a>
         </div>
@@ -267,7 +267,7 @@ $vaccine_name = dp_field('vaccine_name', 'Shingles');
 
     <div class="shingles-about-callout">
       <div class="badge">NHS Eligibility</div>
-      <p>The shingles vaccine is available free on the NHS for adults turning 65 or 70, adults aged 70–79 who have not yet been vaccinated, and all severely immunosuppressed adults aged 18 and over. Our private service is ideal for adults aged 50–64 who want protection sooner, or anyone who prefers the convenience of a same-day appointment at our Denton clinic.</p>
+      <p>Ask your GP about free NHS vaccination if you turned 65 on or after 1 September 2023, are aged 70 to 79, or are 18 or over with a severely weakened immune system. We cannot vaccinate you privately if your immune system is severely weakened, you are pregnant or you are breastfeeding.</p>
     </div>
   </div>
 </section>
@@ -301,7 +301,7 @@ $vaccine_name = dp_field('vaccine_name', 'Shingles');
       </div>
     </div>
 
-    <p class="shingles-pricing-note"><?php echo esc_html(dp_field('vaccine_price_note', 'Price is £199 per dose, so the full two-dose course is £398. Both doses are required for maximum protection and are given 8 weeks to 6 months apart. No booster is currently recommended after completing the course. Please ask our team if you have any questions about suitability.')); ?></p>
+    <p class="shingles-pricing-note"><?php echo esc_html(dp_field('vaccine_price_note', 'Price is £199 per dose, so the full two-dose course is £398. We usually give the doses two months apart, or two to six months apart if needed. No booster is currently recommended after completing the course. Please ask our team if you have any questions about suitability.')); ?></p>
   </div>
 </section>
 
@@ -320,9 +320,9 @@ $vaccine_name = dp_field('vaccine_name', 'Shingles');
     <div class="shingles-details-grid">
       <div class="shingles-detail-card"><div class="icon"><i class="fas fa-clipboard-check"></i></div><h3>Quick Check</h3><p>We confirm you're suitable for the shingles vaccine and answer any questions before we start.</p></div>
       <div class="shingles-detail-card"><div class="icon"><i class="fas fa-syringe"></i></div><h3>First Dose</h3><p>The injection takes just a moment and is given in the upper arm.</p></div>
-      <div class="shingles-detail-card"><div class="icon"><i class="fas fa-calendar-check"></i></div><h3>Two Visits</h3><p>The second dose is given 8 weeks to 6 months after the first to complete the course.</p></div>
+      <div class="shingles-detail-card"><div class="icon"><i class="fas fa-calendar-check"></i></div><h3>Two Visits</h3><p>We usually give the second dose two months after the first, or up to six months later if needed to complete the course.</p></div>
       <div class="shingles-detail-card"><div class="icon"><i class="fas fa-notes-medical"></i></div><h3>Mild Side Effects</h3><p>A sore arm, tiredness or aches for a day or two are common and pass quickly.</p></div>
-      <div class="shingles-detail-card"><div class="icon"><i class="fas fa-user-shield"></i></div><h3>Recommended 50+</h3><p>Most suitable for adults from 50, and for at-risk adults from 18. We'll advise on timing.</p></div>
+      <div class="shingles-detail-card"><div class="icon"><i class="fas fa-user-shield"></i></div><h3>Usually from age 50</h3><p>We check your age, health and treatment before vaccination.</p></div>
       <div class="shingles-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private Service</h3><p>For those outside NHS eligibility, or who want it sooner — no referral needed.</p></div>
     </div>
   </div>
@@ -340,9 +340,9 @@ $vaccine_name = dp_field('vaccine_name', 'Shingles');
     </div>
 
     <div class="shingles-faq-list">
-      <div class="shingles-faq-item"><button class="shingles-faq-btn" onclick="toggleFAQ(this)"><span class="num">01</span><span class="text">How many doses do I need?</span><i class="fas fa-plus icon"></i></button><div class="shingles-faq-content"><p>The shingles vaccine is given as a two-dose course. The second dose is given 8 weeks to 6 months after the first. Protection lasts for several years.</p></div></div>
-      <div class="shingles-faq-item"><button class="shingles-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">Who should have the shingles vaccine?</span><i class="fas fa-plus icon"></i></button><div class="shingles-faq-content"><p>It's recommended for adults from age 50, and for at-risk adults from 18 (for example, those with a weakened immune system). We can check your suitability at your appointment.</p></div></div>
-      <div class="shingles-faq-item"><button class="shingles-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">I've had shingles before — can I still be vaccinated?</span><i class="fas fa-plus icon"></i></button><div class="shingles-faq-content"><p>Yes. You can have shingles more than once, so vaccination is recommended even if you've had it before. We'd usually wait until the episode has fully settled.</p></div></div>
+      <div class="shingles-faq-item"><button class="shingles-faq-btn" onclick="toggleFAQ(this)"><span class="num">01</span><span class="text">How many doses do I need?</span><i class="fas fa-plus icon"></i></button><div class="shingles-faq-content"><p>The shingles vaccine is given as a two-dose course. We usually give the second dose two months after the first, or up to six months later if needed. Protection lasts for several years.</p></div></div>
+      <div class="shingles-faq-item"><button class="shingles-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">Who should have the shingles vaccine?</span><i class="fas fa-plus icon"></i></button><div class="shingles-faq-content"><p>We offer private vaccination from age 50. At 18 to 49, you may qualify if illness or treatment has weakened or will weaken your immune system. We cannot vaccinate you privately if your immune system is severely weakened, you are pregnant or you are breastfeeding. Ask your GP about your options.</p></div></div>
+      <div class="shingles-faq-item"><button class="shingles-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">I've had shingles before — can I still be vaccinated?</span><i class="fas fa-plus icon"></i></button><div class="shingles-faq-content"><p>You may still be eligible once you have recovered. We cannot vaccinate you privately while you have shingles or continuing nerve pain from it. Please tell us about any symptoms before booking.</p></div></div>
       <div class="shingles-faq-item"><button class="shingles-faq-btn" onclick="toggleFAQ(this)"><span class="num">04</span><span class="text">Are there any side effects?</span><i class="fas fa-plus icon"></i></button><div class="shingles-faq-content"><p>Side effects are usually mild and short-lived — a sore arm, tiredness, headache or aches for a day or two. Serious reactions are very rare.</p></div></div>
       <div class="shingles-faq-item"><button class="shingles-faq-btn" onclick="toggleFAQ(this)"><span class="num">05</span><span class="text">Is the shingles vaccine the same as the chickenpox one?</span><i class="fas fa-plus icon"></i></button><div class="shingles-faq-content"><p>No. They protect against the same family of virus but are different vaccines. The shingles vaccine is specifically designed to prevent shingles and its complications in adults.</p></div></div>
     </div>
@@ -395,7 +395,7 @@ $acuity_url = dp_field( 'vaccine_acuity_url', 'https://app.acuityscheduling.com/
     <div class="shingles-cta-content">
       <div class="shingles-cta-badges">
         <span class="badge">Same Day Appointments</span>
-        <span class="badge">Recommended 50+</span>
+        <span class="badge">Usually from age 50</span>
         <span class="badge">No Referral Needed</span>
       </div>
 

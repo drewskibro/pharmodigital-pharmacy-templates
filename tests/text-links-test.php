@@ -216,9 +216,9 @@ $links = array(
     'bowland/typhoid' => array( 'B08' => array( 'free on the NHS', '/health-hub/the-ultimate-pre-travel-health-checklist/', 'Typhoid vaccine for travel can be free on the NHS from your GP surgery.' ) ),
     'bowland/flu-vaccination' => array( 'B10' => array( 'COVID Vaccination page', '/covid-vaccination/', 'See our COVID Vaccination page for details.' ) ),
     'bowland/corporate' => array(
-        'B11' => array( 'COVID-19 vaccinations', '/covid-vaccination/', 'Keep teams up to date with COVID-19 vaccinations and boosters.' ),
-        'B16' => array( 'travel vaccinations', '/travel-clinic/', 'Over 50, including seasonal flu, COVID-19 boosters, travel vaccinations and occupational hepatitis B' ),
-        'B20' => array( 'Yellow Fever', '/yellow-fever-manchester/', 'Yellow Fever, Hepatitis A & B, Typhoid, Malaria prevention and more for staff who travel.' ),
+        'B11' => array( 'COVID-19 vaccinations', '/covid-vaccination/', 'COVID-19 vaccinations require a check of age, previous doses and suitability.' ),
+        'B16' => array( 'travel vaccinations', '/travel-clinic/', 'We can discuss seasonal flu, COVID vaccination, travel vaccinations and occupational hepatitis B. We confirm the options and location after assessment.' ),
+        'B20' => array( 'Yellow Fever', '/yellow-fever-manchester/', 'Yellow Fever vaccination requires a designated centre. Ask about hepatitis A, hepatitis B, typhoid and malaria prevention.' ),
         'B23' => array( 'seasonal flu', '/flu-vaccination/', 'From seasonal flu to travel health — all in one place' ),
     ),
     'bowland/chickenpox' => array( 'B13' => array( 'shingles', '/shingles-vaccination/', $shingles ) ),

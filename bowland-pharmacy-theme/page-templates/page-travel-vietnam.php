@@ -203,14 +203,14 @@ get_header();
               <div class="vietnam-malaria-item-icon high-risk"><i class="fas fa-exclamation-triangle"></i></div>
               <div class="vietnam-malaria-item-text">
                 <h4>Rural &amp; Forest Areas</h4>
-                <p>Highland and forested areas, especially border regions, have higher malaria risk.</p>
+                <p>In rural areas with low risk, avoid bites. Tablets may be considered in exceptional cases after specialist advice.</p>
               </div>
             </div>
             <div class="vietnam-malaria-item">
               <div class="vietnam-malaria-item-icon low-risk"><i class="fas fa-check-circle"></i></div>
               <div class="vietnam-malaria-item-text">
                 <h4>Cities &amp; Coast</h4>
-                <p>Hanoi, Ho Chi Minh City, and popular coastal resorts have minimal risk.</p>
+                <p>There is no malaria risk in Hanoi, Ho Chi Minh City, on the coast north of Nha Trang or on Phu Quoc Island.</p>
               </div>
             </div>
           <?php endif; ?>

@@ -39,7 +39,7 @@ $vaccine_name = dp_field('vaccine_name', 'Typhoid');
         </h1>
 
         <p class="typhoid-hero-description">
-          <?php echo esc_html(dp_field('vaccine_hero_description', "Protect yourself before travelling with our typhoid vaccination service in Denton, Manchester. Choose between a single injection or oral capsules — both give around 3 years' protection for travel to South Asia, Southeast Asia, Africa and beyond.")); ?>
+          <?php echo esc_html(dp_field('vaccine_hero_description', 'Protect yourself before travelling with our typhoid vaccination service in Denton, Manchester. Our pharmacist checks suitability for the injection from age 2 or capsules from age 5.')); ?>
         </p>
 
         <div class="typhoid-hero-actions travel-appointment-actions">
@@ -102,7 +102,7 @@ $vaccine_name = dp_field('vaccine_name', 'Typhoid');
         <span class="section-badge-text"><?php echo esc_html(dp_field('vaccine_protect_badge', 'WHY VACCINATE')); ?></span>
       </div>
       <h2 class="typhoid-protect-title"><?php echo esc_html(dp_field('vaccine_protect_title', 'The Typhoid Vaccine')); ?></h2>
-      <p class="typhoid-protect-desc"><?php echo esc_html(dp_field('vaccine_protect_desc', 'Two formats, similar protection — pick whichever suits you better')); ?></p>
+      <p class="typhoid-protect-desc"><?php echo esc_html(dp_field('vaccine_protect_desc', 'Your age, medicines and health affect which option is suitable')); ?></p>
     </div>
 
     <div class="typhoid-protect-grid">
@@ -120,7 +120,7 @@ $vaccine_name = dp_field('vaccine_name', 'Typhoid');
       <div class="typhoid-protect-content">
         <div class="typhoid-protect-badge-box">
           <i class="fas fa-shield-virus"></i>
-          <span><?php echo esc_html(dp_field('vaccine_protect_highlight', 'Choose Injection or Oral Capsules')); ?></span>
+          <span><?php echo esc_html(dp_field('vaccine_protect_highlight', 'Injection or oral capsules')); ?></span>
         </div>
 
         <h3 class="typhoid-protect-subtitle"><?php echo esc_html(dp_field('vaccine_protect_subtitle', 'Two Ways to Protect Yourself')); ?></h3>
@@ -243,7 +243,7 @@ $vaccine_name = dp_field('vaccine_name', 'Typhoid');
         <span class="section-badge-text"><?php echo esc_html(dp_field('vaccine_needs_badge', 'WHO IS IT FOR')); ?></span>
       </div>
       <h2 class="typhoid-needs-title"><?php echo esc_html(dp_field('vaccine_needs_title', 'Which option suits you?')); ?></h2>
-      <p class="typhoid-needs-desc"><?php echo esc_html(dp_field('vaccine_needs_desc', 'Both give similar protection — the right choice comes down to personal preference')); ?></p>
+      <p class="typhoid-needs-desc"><?php echo esc_html(dp_field('vaccine_needs_desc', 'The injection is for ages 2 and over and the capsules for ages 5 and over. Anyone under 16 needs consent from a parent or guardian. We cannot give either vaccine during pregnancy.')); ?></p>
     </div>
 
     <div class="typhoid-needs-grid">
@@ -276,7 +276,7 @@ $vaccine_name = dp_field('vaccine_name', 'Typhoid');
           </div>
           <span class="nhs-card-badge">Prefer the Capsules</span>
           <h3 class="nhs-card-title">No Needles</h3>
-          <p class="nhs-card-desc">A good option if you'd rather avoid an injection, and you're comfortable following a short capsule schedule.</p>
+          <p class="nhs-card-desc">We cannot offer capsules if your immune system is weakened or you are taking antibiotics or have taken them in the past 3 days. Tell us if you need malaria tablets too.</p>
           <ul class="nhs-card-list">
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Needle-free option</span></li>
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Three capsules on alternate days</span></li>
@@ -311,7 +311,7 @@ $vaccine_name = dp_field('vaccine_name', 'Typhoid');
           <span class="per"><?php echo esc_html(dp_field('vaccine_price_unit', 'injection or capsule course')); ?></span>
         </div>
         <ul class="typhoid-pricing-includes">
-          <li><i class="fas fa-check"></i> Your choice of injection or capsules</li>
+          <li><i class="fas fa-check"></i> Options depend on suitability</li>
           <li><i class="fas fa-check"></i> Administration by our pharmacist</li>
           <li><i class="fas fa-check"></i> Travel risk assessment &amp; advice</li>
           <li><i class="fas fa-check"></i> Can combine with other travel vaccines</li>
@@ -397,8 +397,8 @@ $vaccine_name = dp_field('vaccine_name', 'Typhoid');
           </div>
         </div>
       <?php endwhile; else : $faq_num = 5; ?>
-        <div class="typhoid-faq-item"><button class="typhoid-faq-btn" onclick="toggleFAQ(this)"><span class="num">01</span><span class="text">Which option should I choose — injection or capsules?</span><i class="fas fa-plus icon"></i></button><div class="typhoid-faq-content"><p>Both give similar protection for around 3 years, so it largely comes down to preference. The injection is quicker (one visit, done), while the capsules avoid a needle but need three doses taken on alternate days.</p></div></div>
-        <div class="typhoid-faq-item"><button class="typhoid-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">How soon before travel should I have it?</span><i class="fas fa-plus icon"></i></button><div class="typhoid-faq-content"><p>The injection should ideally be given at least 2 weeks before you travel. The capsule course should be completed at least a week before travel. Earlier is always better to give full immunity time to develop.</p></div></div>
+        <div class="typhoid-faq-item"><button class="typhoid-faq-btn" onclick="toggleFAQ(this)"><span class="num">01</span><span class="text">Which option should I choose — injection or capsules?</span><i class="fas fa-plus icon"></i></button><div class="typhoid-faq-content"><p>The injection is an option from age 2 and capsules from age 5. Our pharmacist checks your health, medicines and travel dates. If both are suitable, we can discuss your preference.</p></div></div>
+        <div class="typhoid-faq-item"><button class="typhoid-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">How soon before travel should I have it?</span><i class="fas fa-plus icon"></i></button><div class="typhoid-faq-content"><p>The injection should ideally be given at least 2 weeks before you travel. The capsule course should be completed at least a week before travel. Neither option gives complete protection.</p></div></div>
         <div class="typhoid-faq-item"><button class="typhoid-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">Can I have this alongside other travel vaccines?</span><i class="fas fa-plus icon"></i></button><div class="typhoid-faq-content"><p>Yes — typhoid vaccination (either option) can be given at the same appointment as most other travel vaccines, including Hepatitis A.</p></div></div>
         <div class="typhoid-faq-item"><button class="typhoid-faq-btn" onclick="toggleFAQ(this)"><span class="num">04</span><span class="text">Does vaccination mean I don't need to worry about food and water?</span><i class="fas fa-plus icon"></i></button><div class="typhoid-faq-content"><p>No — both options give roughly 50 to 80% protection, not complete protection. It's still worth being careful with food and water hygiene while you travel.</p></div></div>
         <div class="typhoid-faq-item"><button class="typhoid-faq-btn" onclick="toggleFAQ(this)"><span class="num">05</span><span class="text">Are there any side effects?</span><i class="fas fa-plus icon"></i></button><div class="typhoid-faq-content"><p>The injection can cause temporary soreness, redness or swelling at the injection site. The capsules can occasionally cause mild stomach upset. Serious side effects are rare and most people experience no issues.</p></div></div>
@@ -436,7 +436,7 @@ $acuity_url_capsules  = dp_field( 'vaccine_acuity_url_capsules', 'https://app.ac
   <div class="section-container">
     <div class="typhoid-booking-header">
       <h2 class="typhoid-booking-title"><?php echo esc_html(dp_field('vaccine_booking_title', 'Book Your Typhoid Vaccination')); ?></h2>
-      <p class="typhoid-booking-desc"><?php echo esc_html(dp_field('vaccine_booking_desc', 'Choose injection or capsules, then pick a time that suits you at our Denton clinic')); ?></p>
+      <p class="typhoid-booking-desc"><?php echo esc_html(dp_field('vaccine_booking_desc', 'Check which option is suitable, then pick a time that suits you at our Denton clinic')); ?></p>
     </div>
 
     <?php if ( $acuity_url_injection && $acuity_url_capsules ) : ?>
