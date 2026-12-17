@@ -18,6 +18,7 @@ const AT_TRAVEL_ARTICLE_ROUTES = array(
     'cape-verde-injections-malaria-tablets' => 't1',
 );
 require_once __DIR__ . '/inc/travel-booking.php';
+require_once __DIR__ . '/inc/service-copy.php';
 
 define( 'DENTON_PHARMACY_VERSION', filemtime( get_theme_file_path( 'assets/css/globals.css' ) ) );
 define( 'DENTON_PHARMACY_DIR', get_template_directory() );

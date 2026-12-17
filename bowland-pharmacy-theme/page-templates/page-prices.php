@@ -148,7 +148,7 @@ $phone_link       = bp_phone_link();
     <div class="prices-tab-panel" role="tabpanel" id="prices-panel-travel" aria-labelledby="prices-tab-travel" data-panel="travel" hidden>
       <div class="prices-panel-header">
         <h2 class="prices-panel-title">Travel Vaccinations</h2>
-        <p class="prices-panel-subtitle">Travel vaccines and malaria prevention, given by our trained pharmacist. Prescription-only medicines are supplied only after a consultation. The pharmacist or prescriber decides with you what is suitable; a preferred option will not be supplied if it is not right for you.</p>
+        <p class="prices-panel-subtitle">Our pharmacist will check suitability and availability. We are taking enquiries only for cholera and dengue vaccination. Prescription-only medicines are supplied only after a consultation. The pharmacist or prescriber decides with you what is suitable; a preferred option will not be supplied if it is not right for you.</p>
       </div>
 
       <?php
@@ -167,6 +167,19 @@ $phone_link       = bp_phone_link();
                   'course'  => get_sub_field( 'travel_course_price' ),
                   'note'    => get_sub_field( 'travel_notes' ),
               );
+              if ( 'Hepatitis A+B Combined' === $row['name'] ) {
+                  $row['note'] = trim( $row['note'] . ' The course price shown is for three doses. Please ask us to check the vaccine, schedule and availability before booking for a child.' );
+              } elseif ( 'Dengue Fever' === $row['name'] ) {
+                  $row['note'] = trim( $row['note'] . ' Two doses, three months apart. Enquiries only.' );
+              } elseif ( 'Cholera (two-dose oral vaccine)' === $row['name'] ) {
+                  $row['name'] = 'Cholera (2 or 3 oral doses)';
+                  if ( '£70 (2 doses)' === $row['course'] ) {
+                      $row['course'] = '£70 for 2 doses from age 6';
+                  }
+                  $row['note'] = trim( $row['note'] . ' Enquiries only. Ages 2 to 5 need 3 doses, each charged at the price per dose.' );
+              } elseif ( 'Cholera (single-dose oral vaccine)' === $row['name'] ) {
+                  $row['note'] = trim( $row['note'] . ' Enquiries only. Suitability depends on age and travel plans.' );
+              }
               if ( get_sub_field( 'travel_category' ) === 'antimalarial' ) {
                   $tv_malaria[] = $row;
               } elseif ( isset( $certificate_routes[ $row['name'] ] ) ) {
@@ -228,7 +241,7 @@ $phone_link       = bp_phone_link();
       <?php if ( $tv_malaria ) : ?>
         <div class="prices-subsection prices-subsection--malaria">
           <div class="prices-panel-header">
-            <h3 class="prices-panel-title">Malaria Treatment</h3>
+            <h3 class="prices-panel-title">Malaria prevention</h3>
             <p class="prices-panel-subtitle">Malaria prevention: the right option depends on your destination. We'll advise at your consultation. Prescription-only medicines are supplied only after a consultation. The pharmacist or prescriber decides with you what is suitable; a preferred option will not be supplied if it is not right for you.</p>
           </div>
           <div class="prices-table-wrap">

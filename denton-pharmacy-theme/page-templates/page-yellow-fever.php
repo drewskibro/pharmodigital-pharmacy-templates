@@ -500,7 +500,7 @@ if ( "Denton's OfficialYellow Fever Centre" === $hero_title ) {
         </div>
         <div class="yellowfever-faq-item">
           <button class="yellowfever-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">How many doses do I need?</span><i class="fas fa-plus icon"></i></button>
-          <div class="yellowfever-faq-content"><p>Just one dose provides lifelong protection for most people. The certificate becomes valid 10 days after vaccination.</p></div>
+          <div class="yellowfever-faq-content"><p>Just one dose provides lifelong protection for most people. A first certificate becomes valid 10 days after vaccination.</p></div>
         </div>
         <div class="yellowfever-faq-item">
           <button class="yellowfever-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">Are there any side effects?</span><i class="fas fa-plus icon"></i></button>

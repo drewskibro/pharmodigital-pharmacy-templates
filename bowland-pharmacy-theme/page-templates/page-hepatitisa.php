@@ -39,7 +39,7 @@ $vaccine_name = bp_field('vaccine_name', 'Hepatitis A');
         </h1>
 
         <p class="hepatitisa-hero-description">
-          <?php echo esc_html(bp_field('vaccine_hero_description', "Street food, local water, close contact with people — hepatitis A travels through all of them. Our Wythenshawe pharmacy runs the two-dose course for adults and children aged 1 and over, protecting you for up to 25 years.")); ?>
+          <?php echo esc_html(bp_field('vaccine_hero_description', 'We assess adults and children from age 1 for hepatitis A vaccination in Wythenshawe. Please check with us before booking for a child aged 1. A full course of two doses can protect you for up to 25 years.')); ?>
         </p>
 
         <p class="hepatitisa-hero-description">Flying soon? Call <a href="tel:01619987114">0161 998 7114</a> to discuss the earliest suitable appointment.</p>
@@ -125,7 +125,7 @@ $vaccine_name = bp_field('vaccine_name', 'Hepatitis A');
         </div>
 
         <h3 class="hepatitisa-protect-subtitle"><?php echo esc_html(bp_field('vaccine_protect_subtitle', 'A Common-Sense Precaution')); ?></h3>
-        <p class="hepatitisa-protect-text"><?php echo esc_html(bp_field('vaccine_protect_text', "Hepatitis A attacks the liver and spreads easily — through contaminated food or water, or just close contact with an infected person. It shows up more often across South Asia, Southeast Asia, Africa, and Central and South America. The jab goes into the upper arm: one dose to start, then a booster 6 to 12 months on that stretches your protection out to 25 years.")); ?></p>
+        <p class="hepatitisa-protect-text"><?php echo esc_html(bp_field('vaccine_protect_text', 'Hepatitis A attacks the liver and spreads easily — through contaminated food or water, or just close contact with an infected person. It shows up more often across South Asia, Southeast Asia, Africa, and Central and South America. The jab usually goes into the upper arm: one dose to start, then a booster 6 to 12 months on that stretches your protection out to 25 years.')); ?></p>
 
         <ul class="hepatitisa-protect-features">
           <?php if (have_rows('vaccine_protect_features')) : while (have_rows('vaccine_protect_features')) : the_row(); ?>
@@ -148,7 +148,7 @@ $vaccine_name = bp_field('vaccine_name', 'Hepatitis A');
             </li>
             <li class="hepatitisa-protect-feature">
               <div class="icon"><i class="fas fa-child-reaching"></i></div>
-              <div class="text"><strong>Adult and Child Bookings</strong><p>We run age-appropriate calendars for both — pick whichever suits below.</p></div>
+              <div class="text"><strong>Adult and Child Bookings</strong><p>For children under 16, a parent or legal guardian must attend and give consent.</p></div>
             </li>
           <?php endif; ?>
         </ul>
@@ -245,7 +245,7 @@ $vaccine_name = bp_field('vaccine_name', 'Hepatitis A');
         <span class="section-badge-text"><?php echo esc_html(bp_field('vaccine_needs_badge', 'WHO IS IT FOR')); ?></span>
       </div>
       <h2 class="hepatitisa-needs-title"><?php echo esc_html(bp_field('vaccine_needs_title', 'Who Tends to Need This')); ?></h2>
-      <p class="hepatitisa-needs-desc"><?php echo esc_html(bp_field('vaccine_needs_desc', 'Aged 1 and over, especially these two groups')); ?></p>
+      <p class="hepatitisa-needs-desc"><?php echo esc_html(bp_field('vaccine_needs_desc', 'Assessment from age 1 for travellers at risk')); ?></p>
     </div>
 
     <div class="hepatitisa-needs-grid">
@@ -259,7 +259,7 @@ $vaccine_name = bp_field('vaccine_name', 'Hepatitis A');
           </div>
           <span class="nhs-card-badge">Recommended For</span>
           <h3 class="nhs-card-title">The Whole Family, Together</h3>
-          <p class="nhs-card-desc">Adults and children aged 1 and over can both be vaccinated here, so there's no need for separate appointments elsewhere. If you are pregnant, we cannot give this vaccine through our private service, so speak to your GP or midwife.</p>
+          <p class="nhs-card-desc">We assess adults and children from age 1. If your child is 1, please check with us before booking. If you are pregnant, we cannot give this vaccine through our private service, so speak to your GP or midwife.</p>
           <ul class="nhs-card-list">
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Trips to South or Southeast Asia</span></li>
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Africa, Central or South America</span></li>
@@ -347,7 +347,7 @@ $vaccine_name = bp_field('vaccine_name', 'Hepatitis A');
         </div>
       <?php endwhile; else : ?>
         <div class="hepatitisa-detail-card"><div class="icon"><i class="fas fa-clipboard-check"></i></div><h3>We Talk Through Your Trip</h3><p>Itinerary, ages, any allergies — we confirm the right dose for you or your child.</p></div>
-        <div class="hepatitisa-detail-card"><div class="icon"><i class="fas fa-syringe"></i></div><h3>Dose One</h3><p>A quick jab in the upper arm — most people barely notice it.</p></div>
+        <div class="hepatitisa-detail-card"><div class="icon"><i class="fas fa-syringe"></i></div><h3>Dose One</h3><p>The injection is usually given in the upper arm. Young children may have it in the thigh.</p></div>
         <div class="hepatitisa-detail-card"><div class="icon"><i class="fas fa-calendar-days"></i></div><h3>Booster Booked In</h3><p>Your second dose gets scheduled for 6 to 12 months later, completing the course.</p></div>
         <div class="hepatitisa-detail-card"><div class="icon"><i class="fas fa-notes-medical"></i></div><h3>Side Effects Are Usually Mild</h3><p>A sore arm, or occasionally a slight fever or tiredness for a day.</p></div>
         <div class="hepatitisa-detail-card"><div class="icon"><i class="fas fa-child-reaching"></i></div><h3>Adult or Child Booking</h3><p>Pick the right calendar below and we'll take it from there.</p></div>

@@ -118,7 +118,7 @@ function check_sentences( $page, $html, $sentences, $mode ) {
         if ( 'B04' === $id || 'B46' === $id ) {
             $previous = $xpath->query( 'preceding-sibling::*[1][self::p]', $paragraph )->item( 0 );
             $reference = 'B04' === $id
-                ? 'Certificate required if arriving from a country with risk of Yellow Fever transmission.'
+                ? 'A certificate is required for travellers aged 1 year or over arriving from a country with a risk of yellow fever transmission.'
                 : 'The first dose covers you for about a year; the booster stretches that out to 25 years.';
             check( $previous && $reference === trim( $previous->textContent ), "$label is not after its repeater description" );
         }
@@ -136,7 +136,7 @@ $vaccine = array( 'icon' => 'fas fa-shield-virus', 'badge_color' => 'gray', 'bad
 $rows_by_page = array(
     'denton/pneumonia' => $faq_rows,
     'bowland/travel-cape-verde' => array( 'cv_vaccinations' => array(
-        array( 'name' => 'Yellow Fever', 'description' => 'Certificate required if arriving from a country with risk of Yellow Fever transmission.' ) + $vaccine,
+        array( 'name' => 'Yellow Fever', 'description' => 'A certificate is required for travellers aged 1 year or over arriving from a country with a risk of yellow fever transmission.' ) + $vaccine,
         array( 'name' => 'Other advice', 'description' => 'Other saved travel advice.' ) + $vaccine,
     ) ),
     'bowland/travel-kenya' => array( 'ke_stats' => array( array( 'icon' => 'fas fa-check', 'number' => 'Saved', 'label' => 'Itinerary' ) ) ),

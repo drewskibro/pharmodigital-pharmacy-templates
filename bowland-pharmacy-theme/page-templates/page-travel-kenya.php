@@ -201,8 +201,8 @@ get_header();
             <div class="kenya-malaria-item">
               <div class="kenya-malaria-item-icon low-risk"><i class="fas fa-check-circle"></i></div>
               <div class="kenya-malaria-item-text">
-                <h4>Low Risk Areas</h4>
-                <p>Nairobi and areas above 2500m have lower risk, but awareness is still key.</p>
+                <h4>Very low risk areas</h4>
+                <p>Malaria risk is very low in the city of Nairobi and the highlands above 2,500 metres. Avoid mosquito bites.</p>
               </div>
             </div>
           <?php endif; ?>

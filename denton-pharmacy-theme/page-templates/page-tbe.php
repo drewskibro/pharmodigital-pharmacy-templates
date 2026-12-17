@@ -104,7 +104,7 @@ $vaccine_name = dp_field('vaccine_name', 'Tick-Borne Encephalitis');
         <span class="section-badge-text"><?php echo esc_html(dp_field('vaccine_protect_badge', 'WHY VACCINATE')); ?></span>
       </div>
       <h2 class="tbe-protect-title"><?php echo esc_html(dp_field('vaccine_protect_title', 'The Tick-Borne Encephalitis Vaccine')); ?></h2>
-      <p class="tbe-protect-desc"><?php echo esc_html(dp_field('vaccine_protect_desc', 'A vaccine course for anyone spending time outdoors in forested, tick-active regions')); ?></p>
+      <p class="tbe-protect-desc"><?php echo esc_html(dp_field('vaccine_protect_desc', 'For travellers at risk of tick bites in affected areas')); ?></p>
     </div>
 
     <div class="tbe-protect-grid">
@@ -126,7 +126,7 @@ $vaccine_name = dp_field('vaccine_name', 'Tick-Borne Encephalitis');
         </div>
 
         <h3 class="tbe-protect-subtitle"><?php echo esc_html(dp_field('vaccine_protect_subtitle', 'Protection for Forest &amp; Rural Travel')); ?></h3>
-        <p class="tbe-protect-text"><?php echo esc_html(dp_field('vaccine_protect_text', "Tick-borne encephalitis (TBE) is a serious viral infection of the brain and central nervous system, spread through the bite of infected Ixodes ticks in forested and rural areas across Europe, Russia and parts of Asia. There's no specific antiviral treatment, so prevention matters. The standard course is 3 doses over 9 to 12 months, giving around 3 years' protection. An accelerated 2-dose course is also available if you're travelling sooner, with the third dose given later.")); ?></p>
+        <p class="tbe-protect-text"><?php echo esc_html(dp_field('vaccine_protect_text', 'Tick-borne encephalitis (TBE) is a serious viral infection of the brain and central nervous system, spread through the bite of infected Ixodes ticks in forested and rural areas across Europe, Russia and parts of Asia. There\'s no specific antiviral treatment, so prevention matters. Both schedules need 3 doses. The second is usually given 1 to 3 months after the first, or 14 days later on the accelerated schedule. The third is due 5 to 12 months after the second.')); ?></p>
 
         <ul class="tbe-protect-features">
           <?php if (have_rows('vaccine_protect_features')) : while (have_rows('vaccine_protect_features')) : the_row(); ?>
@@ -140,7 +140,7 @@ $vaccine_name = dp_field('vaccine_name', 'Tick-Borne Encephalitis');
           <?php endwhile; else : ?>
             <li class="tbe-protect-feature">
               <div class="icon"><i class="fas fa-syringe"></i></div>
-              <div class="text"><strong>Standard or Accelerated Course</strong><p>3 doses over 9–12 months, or an accelerated 2-dose schedule before travel with a third dose later.</p></div>
+              <div class="text"><strong>Standard or Accelerated Course</strong><p>Both schedules need 3 doses. The accelerated schedule brings the second dose forward to day 14.</p></div>
             </li>
             <li class="tbe-protect-feature">
               <div class="icon"><i class="fas fa-clock"></i></div>
@@ -322,7 +322,7 @@ $vaccine_name = dp_field('vaccine_name', 'Tick-Borne Encephalitis');
       </div>
     </div>
 
-    <p class="tbe-pricing-note"><?php echo esc_html(dp_field('vaccine_price_note', 'Child: £50 per dose. Adult: £55 per dose. Standard course is 3 doses over 9–12 months; an accelerated 2-dose schedule is available before travel, with a third dose later. Not routinely available on the NHS for travel purposes.')); ?></p>
+    <p class="tbe-pricing-note"><?php echo esc_html(dp_field('vaccine_price_note', 'Child: £50 per dose. Adult: £55 per dose. Both schedules require 3 doses. The third is due 5 to 12 months after the second. Not routinely available on the NHS for travel purposes.')); ?></p>
   </div>
 </section>
 
@@ -347,7 +347,7 @@ $vaccine_name = dp_field('vaccine_name', 'Tick-Borne Encephalitis');
         </div>
       <?php endwhile; else : ?>
         <div class="tbe-detail-card"><div class="icon"><i class="fas fa-clipboard-check"></i></div><h3>Travel Risk Check</h3><p>We talk through your itinerary and confirm the right schedule for your trip.</p></div>
-        <div class="tbe-detail-card"><div class="icon"><i class="fas fa-syringe"></i></div><h3>First Dose</h3><p>Given the same day at your first appointment, in the upper arm.</p></div>
+        <div class="tbe-detail-card"><div class="icon"><i class="fas fa-syringe"></i></div><h3>First Dose</h3><p>If suitable, the first dose is usually given in the upper arm. Young children may have it in the thigh.</p></div>
         <div class="tbe-detail-card"><div class="icon"><i class="fas fa-calendar-days"></i></div><h3>Course Scheduling</h3><p>We book your remaining doses to complete the course, standard or accelerated.</p></div>
         <div class="tbe-detail-card"><div class="icon"><i class="fas fa-notes-medical"></i></div><h3>Mild Side Effects</h3><p>Usually mild — soreness at the injection site, headache, tiredness or a slight fever.</p></div>
         <div class="tbe-detail-card"><div class="icon"><i class="fas fa-child-reaching"></i></div><h3>Adult &amp; Child Options</h3><p>Choose the age-appropriate booking calendar when you're ready to book.</p></div>
@@ -381,9 +381,9 @@ $vaccine_name = dp_field('vaccine_name', 'Tick-Borne Encephalitis');
           </div>
         </div>
       <?php endwhile; else : ?>
-        <div class="tbe-faq-item"><button class="tbe-faq-btn" onclick="toggleFAQ(this)"><span class="num">01</span><span class="text">What's the difference between the standard and accelerated course?</span><i class="fas fa-plus icon"></i></button><div class="tbe-faq-content"><p>The standard course is 3 doses over 9 to 12 months. The accelerated course gives 2 doses before you travel (day 0 and day 14), with a third dose later at 5 to 12 months — useful if you don't have as much time before your trip.</p></div></div>
+        <div class="tbe-faq-item"><button class="tbe-faq-btn" onclick="toggleFAQ(this)"><span class="num">01</span><span class="text">What's the difference between the standard and accelerated course?</span><i class="fas fa-plus icon"></i></button><div class="tbe-faq-content"><p>The second dose is given 1 to 3 months after the first on the standard schedule, or after 14 days on the accelerated schedule. Both need a third dose 5 to 12 months after the second. You may not be fully protected if you have not completed the course at least 14 days before exposure.</p></div></div>
         <div class="tbe-faq-item"><button class="tbe-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">How soon before travel should I start?</span><i class="fas fa-plus icon"></i></button><div class="tbe-faq-content"><p>Book at least 6 weeks before you travel, especially if you need the accelerated schedule, so you have time to complete both pre-travel doses.</p></div></div>
-        <div class="tbe-faq-item"><button class="tbe-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">Does my child need this vaccine too?</span><i class="fas fa-plus icon"></i></button><div class="tbe-faq-content"><p>It depends on your itinerary — children travelling to the same forested or rural regions can be vaccinated too. Use the "Child" option on the booking calendar below.</p></div></div>
+        <div class="tbe-faq-item"><button class="tbe-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">Does my child need this vaccine too?</span><i class="fas fa-plus icon"></i></button><div class="tbe-faq-content"><p>We can assess children from age 1 if their trip puts them at risk. Anyone under 16 needs consent from a parent or guardian. We cannot offer this vaccine during pregnancy or breastfeeding.</p></div></div>
         <div class="tbe-faq-item"><button class="tbe-faq-btn" onclick="toggleFAQ(this)"><span class="num">04</span><span class="text">Do I still need to worry about tick bites if I'm vaccinated?</span><i class="fas fa-plus icon"></i></button><div class="tbe-faq-content"><p>Yes — the vaccine protects against TBE specifically, but ticks can carry other infections too (such as Lyme disease). Keep up tick bite avoidance: cover up, use repellent, and check your body after time outdoors.</p></div></div>
         <div class="tbe-faq-item"><button class="tbe-faq-btn" onclick="toggleFAQ(this)"><span class="num">05</span><span class="text">Are there any side effects?</span><i class="fas fa-plus icon"></i></button><div class="tbe-faq-content"><p>Usually mild — soreness at the injection site, headache, tiredness, muscle aches, or a slight fever (particularly after the first dose).</p></div></div>
       <?php endif; ?>

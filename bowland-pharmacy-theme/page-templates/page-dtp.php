@@ -40,7 +40,7 @@ $vaccine_name = bp_field('vaccine_name', 'DTP');
 
         <p class="dtp-hero-description">
           <?php
-              $description_html = esc_html(bp_field('vaccine_hero_description', "Not sure when you last had a DTP booster? If it has been over 10 years and your trip takes you somewhere medical help may be hard to reach, or where TravelHealthPro advises polio or diphtheria protection, our Wythenshawe pharmacy can give a single combined diphtheria, tetanus and polio booster before you travel."));
+              $description_html = esc_html(bp_field('vaccine_hero_description', 'Our private travel booster is for people aged 6 or over who have completed all five doses and had their last dose more than 10 years ago. We check for reports of wild polio or a need for tetanus protection on your route. We cannot give this booster during pregnancy. Anyone under 16 needs consent from a parent or guardian.'));
               if ( function_exists( 'bp_text_link' ) ) {
                   $description_html = bp_text_link( $description_html, 'polio booster before you travel', '/health-hub/polio-booster-before-travel/' );
               }
@@ -130,7 +130,7 @@ $vaccine_name = bp_field('vaccine_name', 'DTP');
         </div>
 
         <h3 class="dtp-protect-subtitle"><?php echo esc_html(bp_field('vaccine_protect_subtitle', 'Check if you need a booster before you travel')); ?></h3>
-        <p class="dtp-protect-text"><?php echo esc_html(bp_field('vaccine_protect_text', "Most people in the UK had diphtheria, tetanus and polio vaccines as children, with the last dose usually at around 13 or 14. One booster covers all three diseases. For travel, a booster may be recommended if your last dose was more than 10 years ago and you are going somewhere medical help may be hard to reach, or where polio or diphtheria is a risk.")); ?></p>
+        <p class="dtp-protect-text"><?php echo esc_html(bp_field('vaccine_protect_text', 'Most people in the UK had diphtheria, tetanus and polio vaccines as children, with the last dose usually at around 13 or 14. One booster covers all three diseases. For travel, a booster may be recommended if your last dose was more than 10 years ago and you are going somewhere medical help may be hard to reach, or where there are reports of wild polio.')); ?></p>
 
         <ul class="dtp-protect-features">
           <?php if (have_rows('vaccine_protect_features')) : while (have_rows('vaccine_protect_features')) : the_row(); ?>
@@ -280,7 +280,7 @@ $vaccine_name = bp_field('vaccine_name', 'DTP');
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
           </div>
           <span class="nhs-card-badge">Especially Useful</span>
-          <h3 class="nhs-card-title">Travel where medical help is hard to reach, or polio or diphtheria is a risk</h3>
+          <h3 class="nhs-card-title">Travel where medical help is hard to reach or wild polio has been reported</h3>
           <p class="nhs-card-desc">If either applies to your trip, this booster matters more. We check your destination at the appointment.</p>
           <ul class="nhs-card-list">
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Remote or rural trips</span></li>
@@ -384,10 +384,10 @@ $vaccine_name = bp_field('vaccine_name', 'DTP');
           </div>
         </div>
       <?php endwhile; else : ?>
-        <div class="dtp-faq-item"><button class="dtp-faq-btn" onclick="toggleFAQ(this)"><span class="num">01</span><span class="text">How do I know if I'm due one?</span><i class="fas fa-plus icon"></i></button><div class="dtp-faq-content"><p>For travel, a booster may be recommended if your last dose was more than 10 years ago and you are going somewhere medical help may be hard to reach, or where TravelHealthPro advises polio or diphtheria protection. For most adults the last dose was at school. Talk it through with our pharmacist if you are unsure.</p></div></div>
+        <div class="dtp-faq-item"><button class="dtp-faq-btn" onclick="toggleFAQ(this)"><span class="num">01</span><span class="text">How do I know if I'm due one?</span><i class="fas fa-plus icon"></i></button><div class="dtp-faq-content"><p>For travel, a booster may be recommended if your last dose was more than 10 years ago and you are going somewhere medical help may be hard to reach, or where there are reports of wild polio. For most adults the last dose was at school. Talk it through with our pharmacist if you are unsure.</p></div></div>
         <div class="dtp-faq-item"><button class="dtp-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">How far ahead of travel should I book?</span><i class="fas fa-plus icon"></i></button><div class="dtp-faq-content"><p>Get travel health advice 4 to 6 weeks before you travel if you can, as some other travel vaccines need more than one dose. If your trip is sooner, it is still worth booking.</p></div></div>
         <div class="dtp-faq-item"><button class="dtp-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">Can I get it with my other travel jabs?</span><i class="fas fa-plus icon"></i></button><div class="dtp-faq-content"><p>It can often be given at the same visit as other travel vaccines. Our pharmacist will check what is appropriate for you and advise on any follow-up.</p></div></div>
-        <div class="dtp-faq-item"><button class="dtp-faq-btn" onclick="toggleFAQ(this)"><span class="num">04</span><span class="text">Where does this matter most?</span><i class="fas fa-plus icon"></i></button><div class="dtp-faq-content"><p>Anywhere it may be difficult to get medical help quickly, such as remote or rural areas, and countries where TravelHealthPro advises polio or diphtheria protection. We also check whether your destination asks for proof of polio vaccination.</p></div></div>
+        <div class="dtp-faq-item"><button class="dtp-faq-btn" onclick="toggleFAQ(this)"><span class="num">04</span><span class="text">Where does this matter most?</span><i class="fas fa-plus icon"></i></button><div class="dtp-faq-content"><p>Anywhere it may be difficult to get medical help quickly, such as remote or rural areas, and areas with reports of wild polio. We also check whether your destination asks for proof of polio vaccination.</p></div></div>
         <div class="dtp-faq-item"><button class="dtp-faq-btn" onclick="toggleFAQ(this)"><span class="num">05</span><span class="text">What side effects should I watch for?</span><i class="fas fa-plus icon"></i></button><div class="dtp-faq-content"><p>Most side effects are mild and short-lived: pain or swelling where the injection was given, a high temperature, a headache, dizziness or feeling sick. A severe allergic reaction is very rare, and our pharmacist is trained to deal with it. Read the leaflet or ask the pharmacist.</p></div></div>
       <?php endif; ?>
     </div>

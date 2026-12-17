@@ -5,7 +5,7 @@
  *
  * Private vaccination service page. Structure: hero (H1 w/ location + badge + CTA),
  * what is / understanding, stats, who it's for, pricing, what to expect, FAQ,
- * embedded Acuity booking calendar, final CTA.
+ * pharmacy contact and availability.
  */
 
 get_header();
@@ -39,12 +39,12 @@ $vaccine_name = dp_field('vaccine_name', 'Dengue Fever');
         </h1>
 
         <p class="dengue-hero-description">
-          <?php echo esc_html(dp_field('vaccine_hero_description', "Dengue vaccination may be considered for people aged 4 and over who have had dengue before. Our pharmacist checks your history and travel plans first.")); ?>
+          <?php echo esc_html(dp_field('vaccine_hero_description', 'Dengue vaccination may be considered for people aged 4 and over who have had dengue before. We are taking enquiries only. Please contact us for advice on your trip and where to get vaccinated.')); ?>
         </p>
 
         <div class="dengue-hero-actions">
-          <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="cta-button primary-cta">
-            <?php echo esc_html(dp_field('vaccine_cta_text', 'Book Dengue Vaccination')); ?>
+          <a href="#booking-widget" class="cta-button primary-cta">
+            Check availability
             <i class="fas fa-arrow-right"></i>
           </a>
           <a href="tel:<?php echo esc_attr(dp_field('vaccine_phone', '01613362548')); ?>" class="cta-button secondary-cta">
@@ -66,13 +66,13 @@ $vaccine_name = dp_field('vaccine_name', 'Dengue Fever');
           <div class="dengue-trust-card-inner">
             <div class="dengue-trust-card-header">
               <div class="dengue-trust-card-icon"><i class="fas fa-syringe"></i></div>
-              <span class="dengue-trust-card-label">Dengue Vaccination Appointment</span>
+              <span class="dengue-trust-card-label">Dengue vaccination enquiries</span>
             </div>
             <div class="dengue-trust-card-divider"></div>
             <ul class="dengue-trust-card-list">
               <li><i class="fas fa-check"></i> <span>From age 4, if you have had dengue before</span></li>
               <li><i class="fas fa-check"></i> <span>Our pharmacist checks suitability first</span></li>
-              <li><i class="fas fa-check"></i> <span>Same-day appointments</span></li>
+              <li><i class="fas fa-check"></i> <span>Enquiries only</span></li>
             </ul>
             <div class="dengue-trust-card-footer">
               <i class="fas fa-shield-halved"></i>
@@ -112,7 +112,7 @@ $vaccine_name = dp_field('vaccine_name', 'Dengue Fever');
 
       <div class="dengue-protect-content">
         <h3 class="dengue-protect-subtitle"><?php echo esc_html(dp_field('vaccine_protect_subtitle', 'A 2 Dose Course, 3 Months Apart')); ?></h3>
-        <p class="dengue-protect-text"><?php echo esc_html(dp_field('vaccine_protect_text', "Dengue fever is a viral infection spread by mosquitoes in many tropical and subtropical areas, including Asia, Africa, the Caribbean, Central and South America and the Pacific Islands. The dengue vaccine is a live attenuated vaccine, given as 2 doses, 3 months apart. To have both doses before you travel, book your first dose at least 3 months before you go. If your trip is sooner, you may not be able to have both doses before you leave. Our pharmacist can talk this through with you.")); ?></p>
+        <p class="dengue-protect-text"><?php echo esc_html(dp_field('vaccine_protect_text', 'Dengue fever is a viral infection spread by mosquitoes in many tropical and subtropical areas, including Asia, Africa, the Caribbean, Central and South America and the Pacific Islands. The dengue vaccine is a live attenuated vaccine, given as 2 doses, 3 months apart. Allow at least 3 months for both doses before travel. If your trip is sooner, you may not be able to have both doses before you leave. Our pharmacist can talk this through with you.')); ?></p>
 
         <ul class="dengue-protect-features">
           <?php if (have_rows('vaccine_protect_features')) : while (have_rows('vaccine_protect_features')) : the_row(); ?>
@@ -130,7 +130,7 @@ $vaccine_name = dp_field('vaccine_name', 'Dengue Fever');
             </li>
             <li class="dengue-protect-feature">
               <div class="icon"><i class="fas fa-clock"></i></div>
-              <div class="text"><strong>Start Early</strong><p>The 2 doses are 3 months apart, so book early.</p></div>
+              <div class="text"><strong>Start Early</strong><p>The 2 doses are 3 months apart, so seek advice early.</p></div>
             </li>
             <li class="dengue-protect-feature">
               <div class="icon"><i class="fas fa-earth-asia"></i></div>
@@ -140,7 +140,7 @@ $vaccine_name = dp_field('vaccine_name', 'Dengue Fever');
         </ul>
 
         <div class="dengue-protect-actions">
-          <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="cta-button primary-cta">Book Appointment</a>
+          <a href="#booking-widget" class="cta-button primary-cta">Check availability</a>
           <a href="tel:<?php echo esc_attr(dp_field('vaccine_phone', '01613362548')); ?>" class="cta-button secondary-cta">Call 0161 336 2548</a>
         </div>
       </div>
@@ -166,7 +166,7 @@ $vaccine_name = dp_field('vaccine_name', 'Dengue Fever');
         <div class="dengue-stat-divider"></div>
         <div class="dengue-stat-item"><div class="icon"><i class="fas fa-child-reaching"></i></div><div class="content"><span class="number">Age 4+</span><span class="label">With Previous Dengue</span></div></div>
         <div class="dengue-stat-divider"></div>
-        <div class="dengue-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Same Day</span><span class="label">Appointments</span></div></div>
+        <div class="dengue-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Travel</span><span class="label">Advice</span></div></div>
       <?php endif; ?>
     </div>
   </div>
@@ -249,7 +249,7 @@ $vaccine_name = dp_field('vaccine_name', 'Dengue Fever');
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Aged 4 and over (under 16s need a parent or guardian's consent)</span></li>
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Travelling to an area with dengue, or exposed through work</span></li>
           </ul>
-          <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="nhs-card-btn">Book Now</a>
+          <a href="#booking-widget" class="nhs-card-btn">Check availability</a>
         </div>
       </div>
 
@@ -300,12 +300,12 @@ $vaccine_name = dp_field('vaccine_name', 'Dengue Fever');
         </div>
         <?php endif; ?>
         <ul class="dengue-pricing-includes">
-          <li><i class="fas fa-check"></i> Administration by our pharmacist</li>
+          <li><i class="fas fa-check"></i> Pharmacist advice</li>
           <li><i class="fas fa-check"></i> Travel risk assessment &amp; advice</li>
           <li><i class="fas fa-check"></i> Second dose due 3 months after the first</li>
           <li><i class="fas fa-check"></i> From age 4, if you have had dengue before</li>
         </ul>
-        <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="cta-button primary-cta">Book Appointment</a>
+        <a href="#booking-widget" class="cta-button primary-cta">Check availability</a>
       </div>
     </div>
 
@@ -321,7 +321,7 @@ $vaccine_name = dp_field('vaccine_name', 'Dengue Fever');
         <svg class="section-badge-icon" width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
         <span class="section-badge-text"><?php echo esc_html(dp_field('vaccine_details_badge', 'WHAT TO EXPECT')); ?></span>
       </div>
-      <h2 class="dengue-details-title"><?php echo esc_html(dp_field('vaccine_details_title', 'What to expect at your appointment')); ?></h2>
+      <h2 class="dengue-details-title"><?php echo esc_html(dp_field('vaccine_details_title', 'What to discuss with our pharmacist')); ?></h2>
       <p class="dengue-details-desc"><?php echo esc_html(dp_field('vaccine_details_desc', 'A simple, friendly visit to our Denton clinic')); ?></p>
     </div>
 
@@ -338,7 +338,7 @@ $vaccine_name = dp_field('vaccine_name', 'Dengue Fever');
         <div class="dengue-detail-card"><div class="icon"><i class="fas fa-calendar-days"></i></div><h3>Second Dose</h3><p>Your second dose is due 3 months after the first.</p></div>
         <div class="dengue-detail-card"><div class="icon"><i class="fas fa-notes-medical"></i></div><h3>Possible Side Effects</h3><p>The most common are pain or redness where the injection was given, headache, muscle aches, tiredness and fever. These are usually mild to moderate and last 1 to 3 days.</p></div>
         <div class="dengue-detail-card"><div class="icon"><i class="fas fa-child-reaching"></i></div><h3>Suitable from Age 4</h3><p>Given to children aged 4 and over and adults, if they have had dengue before and our pharmacist confirms the vaccine is suitable. Under 16s need a parent or guardian's consent. If you are over 60, our pharmacist will talk this through with you first, as there is no information yet on how the vaccine works in people over 60.</p></div>
-        <div class="dengue-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private Service</h3><p>Dengue vaccination is not on the NHS list of free travel vaccinations, so for travel we offer it privately. You do not need a GP referral.</p></div>
+        <div class="dengue-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private Service</h3><p>Dengue vaccination is not on the NHS list of free travel vaccinations, and we are currently taking enquiries only.</p></div>
       <?php endif; ?>
     </div>
   </div>
@@ -369,7 +369,7 @@ $vaccine_name = dp_field('vaccine_name', 'Dengue Fever');
         </div>
       <?php endwhile; else : ?>
         <div class="dengue-faq-item"><button class="dengue-faq-btn" onclick="toggleFAQ(this)"><span class="num">01</span><span class="text">How many doses does the dengue vaccine need?</span><i class="fas fa-plus icon"></i></button><div class="dengue-faq-content"><p>2 doses, given 3 months apart.</p></div></div>
-        <div class="dengue-faq-item"><button class="dengue-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">How soon before travel should I start the course?</span><i class="fas fa-plus icon"></i></button><div class="dengue-faq-content"><p>To have both doses before you travel, book your first dose at least 3 months before you go. If your trip is sooner, you may not be able to have both doses before you leave. Our pharmacist can talk this through with you.</p></div></div>
+        <div class="dengue-faq-item"><button class="dengue-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">How soon before travel should I start the course?</span><i class="fas fa-plus icon"></i></button><div class="dengue-faq-content"><p>Allow at least 3 months for both doses before travel. If your trip is sooner, you may not be able to have both doses before you leave. Our pharmacist can talk this through with you.</p></div></div>
         <div class="dengue-faq-item"><button class="dengue-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">Can I have the dengue vaccine?</span><i class="fas fa-plus icon"></i></button><div class="dengue-faq-content"><p>We can only give it if you are aged 4 or over and have had dengue before, and our pharmacist can confirm it. Dengue is found in many tropical and subtropical areas, including Asia, Africa, the Caribbean, Central and South America and the Pacific. Tell us your travel plans and our pharmacist will check whether the vaccine is suitable for you.</p></div></div>
         <div class="dengue-faq-item"><button class="dengue-faq-btn" onclick="toggleFAQ(this)"><span class="num">04</span><span class="text">Will I need a booster?</span><i class="fas fa-plus icon"></i></button><div class="dengue-faq-content"><p>It is not yet known whether a booster dose will be needed. Our pharmacist can talk this through with you at your appointment.</p></div></div>
         <div class="dengue-faq-item"><button class="dengue-faq-btn" onclick="toggleFAQ(this)"><span class="num">05</span><span class="text">Are there any side effects?</span><i class="fas fa-plus icon"></i></button><div class="dengue-faq-content"><p>Common side effects include soreness, redness or swelling at the injection site, and sometimes a mild fever, headache, tiredness or muscle aches for 1 to 3 days. If side effects are severe or do not settle, contact your GP or NHS 111.</p></div></div>
@@ -378,65 +378,16 @@ $vaccine_name = dp_field('vaccine_name', 'Dengue Fever');
   </div>
 </section>
 
-<!-- ============================================
-     BOOKING SECTION — Acuity embed
-     ============================================
-     Acuity account: owner=29286426 (shared PharmoDigital/MNC account)
-     This page:      appointmentType=57489648  (Dengue Fever Vaccination)
-     Location:       calendarID=10903457       (Denton Pharmacy)
-                     Bowland uses calendarID=8436365
-     To change service/location, edit the appointmentType / calendarID in the
-     default URL below, or override per-page via the ACF field 'vaccine_acuity_url'. -->
-<?php
-$acuity_url = dp_field( 'vaccine_acuity_url', 'https://app.acuityscheduling.com/schedule.php?owner=29286426&appointmentType=57489648&calendarID=10903457&ref=embedded_csp' );
-?>
-<section class="dengue-booking-section" id="booking-widget">
-  <div class="dengue-booking-blob-1"></div>
-  <div class="dengue-booking-blob-2"></div>
-  <div class="section-container">
-    <div class="dengue-booking-header">
-      <h2 class="dengue-booking-title"><?php echo esc_html(dp_field('vaccine_booking_title', 'Book Your Dengue Fever Vaccination')); ?></h2>
-      <p class="dengue-booking-desc"><?php echo esc_html(dp_field('vaccine_booking_desc', 'Choose a time that suits you at our Denton clinic')); ?></p>
-    </div>
-
-    <div class="dengue-booking-embed">
-      <?php if ( $acuity_url ) : ?>
-        <iframe src="<?php echo esc_url( $acuity_url ); ?>" title="Book your Dengue Fever vaccination appointment in Denton" width="100%" height="800" frameborder="0" allow="payment"></iframe>
-        <script src="https://embed.acuityscheduling.com/js/embed.js" type="text/javascript"></script>
-      <?php else : ?>
-        <div class="dengue-booking-placeholder">
-          <i class="fas fa-calendar-day"></i>
-          <p>Online booking coming soon — call us to book your appointment on <a href="tel:01613362548">0161 336 2548</a>.</p>
-        </div>
-      <?php endif; ?>
-    </div>
-
-    <div class="dengue-booking-footer">
-      <p>Can't find a suitable time? Call us on <a href="tel:<?php echo esc_attr(dp_field('vaccine_phone', '01613362548')); ?>"><?php echo esc_html(dp_field('vaccine_phone_display', '0161 336 2548')); ?></a></p>
-    </div>
-  </div>
-</section>
-
-<!-- CTA Section -->
-<section class="dengue-cta-section">
+<!-- Enquiries only until the pharmacy confirms service availability. -->
+<section class="dengue-cta-section" id="booking-widget">
   <div class="dengue-cta-bg"></div>
-  <div class="section-container">
+  <div class="container">
     <div class="dengue-cta-content">
-      <div class="dengue-cta-badges">
-        <?php if (have_rows('vaccine_cta_badges')) : while (have_rows('vaccine_cta_badges')) : the_row(); ?>
-          <span class="badge"><?php echo esc_html(get_sub_field('text')); ?></span>
-        <?php endwhile; else : ?>
-          <span class="badge">Same Day Appointments</span>
-          <span class="badge">No Referral Needed</span>
-        <?php endif; ?>
-      </div>
-
-      <h2 class="dengue-cta-title"><?php echo esc_html(dp_field('vaccine_cta_title', 'Had Dengue Before and Travelling Again?')); ?></h2>
-      <p class="dengue-cta-desc"><?php echo esc_html(dp_field('vaccine_cta_desc', 'Book a dengue vaccination appointment with our team in Denton. Our pharmacist checks whether it is suitable for you first.')); ?></p>
-
+      <h2 class="dengue-cta-title">Check dengue vaccination availability</h2>
+      <p class="dengue-cta-desc">Please contact us before making travel plans. We cannot currently confirm a dengue vaccination appointment. If you are travelling soon, ask another travel clinic about availability too.</p>
       <div class="dengue-cta-actions">
-        <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="cta-button primary-cta white-btn">Book Vaccination</a>
-        <a href="tel:<?php echo esc_attr(dp_field('vaccine_phone', '01613362548')); ?>" class="cta-button secondary-cta outline-btn"><?php echo esc_html(dp_field('vaccine_phone_display', 'Call 0161 336 2548')); ?></a>
+        <a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="cta-button primary-cta white-btn">Contact the pharmacy</a>
+        <a href="tel:<?php echo esc_attr( dp_field( 'vaccine_phone', '01613362548' ) ); ?>" class="cta-button secondary-cta outline-btn">Call 0161 336 2548</a>
       </div>
     </div>
   </div>

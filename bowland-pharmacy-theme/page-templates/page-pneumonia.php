@@ -39,7 +39,7 @@ $vaccine_name = bp_field('vaccine_name', 'Pneumonia');
         </h1>
 
         <p class="pneumonia-hero-description">
-          <?php echo esc_html(bp_field('vaccine_hero_description', "One jab, potentially years of protection. Our Wythenshawe pharmacy offers the pneumococcal vaccine privately — especially worth having from 65, with certain health conditions, or simply if you'd rather not wait.")); ?>
+          <?php echo esc_html(bp_field('vaccine_hero_description', 'We assess adults and children from age 2 for private pneumococcal vaccination in Wythenshawe. Our pharmacist checks your health and vaccination history. If you are 65 or over or have certain health conditions, ask your GP about free NHS vaccination first.')); ?>
         </p>
 
         <div class="pneumonia-hero-actions">
@@ -64,7 +64,7 @@ $vaccine_name = bp_field('vaccine_name', 'Pneumonia');
       <div class="pneumonia-hero-visual">
         <div class="pneumonia-hero-float-badge">
           <span class="pneumonia-hero-float-number"><?php echo esc_html(bp_field('vaccine_float_number', '1')); ?></span>
-          <span class="pneumonia-hero-float-label"><?php echo esc_html(bp_field('vaccine_float_label', 'dose needed')); ?></span>
+          <span class="pneumonia-hero-float-label"><?php echo esc_html(bp_field('vaccine_float_label', 'dose for most adults')); ?></span>
         </div>
         <div class="pneumonia-trust-card">
           <div class="pneumonia-trust-card-glow"></div>
@@ -126,7 +126,7 @@ $vaccine_name = bp_field('vaccine_name', 'Pneumonia');
         </div>
 
         <h3 class="pneumonia-protect-subtitle"><?php echo esc_html(bp_field('vaccine_protect_subtitle', 'One Jab Does the Job')); ?></h3>
-        <p class="pneumonia-protect-text"><?php echo esc_html(bp_field('vaccine_protect_text', "This vaccine targets Streptococcus pneumoniae, a bacteria behind pneumonia and other serious infections. It's a single injection in the upper arm, and for most adults that's the whole story — though a second dose is sometimes advised for those at higher risk. Protection typically runs for years.")); ?></p>
+        <p class="pneumonia-protect-text"><?php echo esc_html(bp_field('vaccine_protect_text', 'Pneumococcal bacteria can cause pneumonia and other serious infections. Most adults need one injection. Your vaccination history and health conditions help us check which vaccine is suitable and whether you need another dose.')); ?></p>
 
         <ul class="pneumonia-protect-features">
           <?php if (have_rows('vaccine_protect_features')) : while (have_rows('vaccine_protect_features')) : the_row(); ?>
@@ -144,7 +144,7 @@ $vaccine_name = bp_field('vaccine_name', 'Pneumonia');
             </li>
             <li class="pneumonia-protect-feature">
               <div class="icon"><i class="fas fa-user-clock"></i></div>
-              <div class="text"><strong>Matters Most From 65</strong><p>Worth having for adults 65+ and anyone with certain chronic conditions.</p></div>
+              <div class="text"><strong>NHS vaccination</strong><p>People aged 65 and over and some people with health conditions can get vaccinated free on the NHS.</p></div>
             </li>
             <li class="pneumonia-protect-feature">
               <div class="icon"><i class="fas fa-syringe"></i></div>
@@ -180,7 +180,7 @@ $vaccine_name = bp_field('vaccine_name', 'Pneumonia');
         <div class="pneumonia-stat-divider"></div>
         <div class="pneumonia-stat-item"><div class="icon"><i class="fas fa-shield-halved"></i></div><div class="content"><span class="number">Many Years</span><span class="label">Protection</span></div></div>
         <div class="pneumonia-stat-divider"></div>
-        <div class="pneumonia-stat-item"><div class="icon"><i class="fas fa-user-clock"></i></div><div class="content"><span class="number">65+</span><span class="label">Key Age Group</span></div></div>
+        <div class="pneumonia-stat-item"><div class="icon"><i class="fas fa-user-clock"></i></div><div class="content"><span class="number">2+</span><span class="label">Private assessment</span></div></div>
         <div class="pneumonia-stat-divider"></div>
         <div class="pneumonia-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Same Day</span><span class="label">Appointments</span></div></div>
       <?php endif; ?>
@@ -231,7 +231,7 @@ $vaccine_name = bp_field('vaccine_name', 'Pneumonia');
     <div class="pneumonia-about-callout">
       <div class="badge"><?php echo esc_html(bp_field('vaccine_callout_badge', 'GOOD TO KNOW')); ?></div>
       <h3><?php echo esc_html(bp_field('vaccine_callout_title', 'A Faster Private Route')); ?></h3>
-      <p><?php echo esc_html(bp_field('vaccine_callout_text', "Would rather not wait? We offer the pneumococcal vaccine privately here — no GP appointment, no referral, just book and come in.")); ?></p>
+      <p><?php echo esc_html(bp_field('vaccine_callout_text', 'You do not need a GP referral for a private assessment. Please bring your vaccination record if you have it.')); ?></p>
     </div>
   </div>
 </section>
@@ -245,7 +245,7 @@ $vaccine_name = bp_field('vaccine_name', 'Pneumonia');
         <span class="section-badge-text"><?php echo esc_html(bp_field('vaccine_needs_badge', 'WHO IS IT FOR')); ?></span>
       </div>
       <h2 class="pneumonia-needs-title"><?php echo esc_html(bp_field('vaccine_needs_title', 'Two Groups Where It Matters Most')); ?></h2>
-      <p class="pneumonia-needs-desc"><?php echo esc_html(bp_field('vaccine_needs_desc', 'Older adults and anyone managing a chronic condition')); ?></p>
+      <p class="pneumonia-needs-desc"><?php echo esc_html(bp_field('vaccine_needs_desc', 'The private service starts with an assessment from age 2. Being eligible for an assessment does not mean you need another dose.')); ?></p>
     </div>
 
     <div class="pneumonia-needs-grid">
@@ -257,13 +257,13 @@ $vaccine_name = bp_field('vaccine_name', 'Pneumonia');
           <div class="nhs-card-icon">
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
           </div>
-          <span class="nhs-card-badge">Recommended For</span>
-          <h3 class="nhs-card-title">Adults 65 and Over</h3>
-          <p class="nhs-card-desc">Serious infection risk climbs with age, which is why it's especially worthwhile from 65 on.</p>
+          <span class="nhs-card-badge">Private service</span>
+          <h3 class="nhs-card-title">Adults and children from age 2</h3>
+          <p class="nhs-card-desc">Our pharmacist will check previous vaccinations, medical conditions and current treatment.</p>
           <ul class="nhs-card-list">
-            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Adults aged 65 and over</span></li>
-            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Current or former smokers</span></li>
-            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Healthcare workers and carers</span></li>
+            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Tell us about any previous doses</span></li>
+            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Bring your child’s vaccination record if possible</span></li>
+            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Under 16s need consent from a parent or legal guardian</span></li>
           </ul>
           <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="nhs-card-btn">Book Now</a>
         </div>
@@ -276,9 +276,9 @@ $vaccine_name = bp_field('vaccine_name', 'Pneumonia');
           <div class="nhs-card-icon">
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
           </div>
-          <span class="nhs-card-badge">Especially Useful</span>
+          <span class="nhs-card-badge">Check with your GP first</span>
           <h3 class="nhs-card-title">Chronic Health Conditions</h3>
-          <p class="nhs-card-desc">If you're managing something that raises your infection risk, this deserves priority.</p>
+          <p class="nhs-card-desc">You may qualify for free NHS vaccination if you have a condition that increases your risk of serious illness.</p>
           <ul class="nhs-card-list">
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Lung disease (COPD, asthma)</span></li>
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Heart, kidney or liver disease, diabetes</span></li>
@@ -322,7 +322,7 @@ $vaccine_name = bp_field('vaccine_name', 'Pneumonia');
       </div>
     </div>
 
-    <p class="pneumonia-pricing-note"><?php echo esc_html(bp_field('vaccine_price_note', "This is a private service — this vaccine is also available free on the NHS for some people, so it's worth asking your GP about that route first if it applies to you.")); ?></p>
+    <p class="pneumonia-pricing-note"><?php echo esc_html(bp_field('vaccine_price_note', 'Please tell us about any previous pneumococcal vaccines. We cannot vaccinate you privately during pregnancy, while breastfeeding, during chemotherapy or radiotherapy, or within three months of finishing either treatment.')); ?></p>
   </div>
 </section>
 
@@ -350,7 +350,7 @@ $vaccine_name = bp_field('vaccine_name', 'Pneumonia');
         <div class="pneumonia-detail-card"><div class="icon"><i class="fas fa-syringe"></i></div><h3>One Injection</h3><p>In the upper arm — over before you know it.</p></div>
         <div class="pneumonia-detail-card"><div class="icon"><i class="fas fa-syringe"></i></div><h3>Bring Your Flu Jab Along</h3><p>Due for that too? We can give both in the same visit.</p></div>
         <div class="pneumonia-detail-card"><div class="icon"><i class="fas fa-notes-medical"></i></div><h3>Side Effects Are Usually Mild</h3><p>A sore arm, maybe a slight fever, tiredness or headache for a day or two.</p></div>
-        <div class="pneumonia-detail-card"><div class="icon"><i class="fas fa-user-clock"></i></div><h3>Suits Most Adults</h3><p>Especially relevant from 65 or with certain chronic conditions — we'll talk it through.</p></div>
+        <div class="pneumonia-detail-card"><div class="icon"><i class="fas fa-user-clock"></i></div><h3>Who can be assessed?</h3><p>We assess adults and children from age 2. Children under 16 need consent from a parent or legal guardian.</p></div>
         <div class="pneumonia-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private, No Referral</h3><p>Book with us directly, no GP letter required.</p></div>
       <?php endif; ?>
     </div>
@@ -381,7 +381,7 @@ $vaccine_name = bp_field('vaccine_name', 'Pneumonia');
           </div>
         </div>
       <?php endwhile; else : ?>
-        <div class="pneumonia-faq-item"><button class="pneumonia-faq-btn" onclick="toggleFAQ(this)"><span class="num">01</span><span class="text">Can I get this free on the NHS instead?</span><i class="fas fa-plus icon"></i></button><div class="pneumonia-faq-content"><p>Some people qualify depending on their circumstances — worth asking your GP practice about that route. Or book with us for a straightforward private appointment, no referral needed.</p></div></div>
+        <div class="pneumonia-faq-item"><button class="pneumonia-faq-btn" onclick="toggleFAQ(this)"><span class="num">01</span><span class="text">Can I get this free on the NHS instead?</span><i class="fas fa-plus icon"></i></button><div class="pneumonia-faq-content"><p>Yes, if you are aged 65 or over or have certain health conditions. Children are also offered pneumococcal vaccination as part of their routine NHS vaccinations. Ask your GP surgery which doses you need.</p></div></div>
         <div class="pneumonia-faq-item"><button class="pneumonia-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">Will I need more than one dose?</span><i class="fas fa-plus icon"></i></button><div class="pneumonia-faq-content"><p>Usually not — one dose covers most adults. If you're at higher risk, your pharmacist might suggest a second, and they'll talk you through why.</p></div></div>
         <div class="pneumonia-faq-item"><button class="pneumonia-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">Can I pair this with my flu jab?</span><i class="fas fa-plus icon"></i></button><div class="pneumonia-faq-content"><p>Yes — same appointment, different arms if you'd rather keep them separate.</p></div></div>
         <div class="pneumonia-faq-item"><button class="pneumonia-faq-btn" onclick="toggleFAQ(this)"><span class="num">04</span><span class="text">How long am I covered for?</span><i class="fas fa-plus icon"></i></button><div class="pneumonia-faq-content"><p>Often many years from one dose. Your pharmacist will flag it if your circumstances ever call for a repeat.</p></div></div>

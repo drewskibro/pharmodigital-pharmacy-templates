@@ -213,7 +213,7 @@ get_header();
               <div class="brazil-malaria-item-icon low-risk"><i class="fas fa-check-circle"></i></div>
               <div class="brazil-malaria-item-text">
                 <h4>Major Cities</h4>
-                <p>Rio de Janeiro, Sao Paulo, and coastal cities are generally malaria-free.</p>
+                <p>Malaria risk is very low in Rio de Janeiro and São Paulo and low in the Amazon basin. Avoid mosquito bites throughout your trip.</p>
               </div>
             </div>
           <?php endif; ?>

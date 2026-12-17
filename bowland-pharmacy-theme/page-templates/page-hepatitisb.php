@@ -230,7 +230,7 @@ $vaccine_name = bp_field('vaccine_name', 'Hepatitis B');
     <div class="hepatitisb-about-callout">
       <div class="badge"><?php echo esc_html(bp_field('vaccine_callout_badge', 'GOOD TO KNOW')); ?></div>
       <h3><?php echo esc_html(bp_field('vaccine_callout_title', "It's Not Only About Travel")); ?></h3>
-      <p><?php echo esc_html(bp_field('vaccine_callout_text', "Beyond travel, this vaccine's often recommended for people facing medical or dental treatment abroad, healthcare and lab workers, and anyone whose personal circumstances put them at higher risk.")); ?></p>
+      <p><?php echo esc_html(bp_field('vaccine_callout_text', 'Our private service is for people at risk through travel to areas of intermediate or high risk, or through work. We cannot give this vaccine during pregnancy or after a possible exposure. Seek urgent medical advice after possible exposure.')); ?></p>
     </div>
   </div>
 </section>
@@ -244,7 +244,7 @@ $vaccine_name = bp_field('vaccine_name', 'Hepatitis B');
         <span class="section-badge-text"><?php echo esc_html(bp_field('vaccine_needs_badge', 'WHO IS IT FOR')); ?></span>
       </div>
       <h2 class="hepatitisb-needs-title"><?php echo esc_html(bp_field('vaccine_needs_title', 'Who Should Consider It')); ?></h2>
-      <p class="hepatitisb-needs-desc"><?php echo esc_html(bp_field('vaccine_needs_desc', "Not just travellers — anyone with an increased personal risk too")); ?></p>
+      <p class="hepatitisb-needs-desc"><?php echo esc_html(bp_field('vaccine_needs_desc', 'For people at risk through travel or work')); ?></p>
     </div>
 
     <div class="hepatitisb-needs-grid">
@@ -281,7 +281,7 @@ $vaccine_name = bp_field('vaccine_name', 'Hepatitis B');
           <ul class="nhs-card-list">
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Medical or dental treatment abroad</span></li>
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Healthcare &amp; laboratory workers</span></li>
-            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Chronic liver or kidney conditions</span></li>
+            <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>If you have liver or kidney disease, speak to your GP before booking. We cannot vaccinate people with chronic kidney failure, those on haemodialysis or those on a kidney transplant programme.</span></li>
           </ul>
           <a href="<?php echo esc_url( at_travel_booking_url( 'v5', 'service-body' ) ); ?>" class="nhs-card-btn">Book travel hepatitis B vaccination</a>
           <a href="<?php echo esc_url( at_travel_booking_url( 'c2', 'service-body' ) ); ?>" class="nhs-card-btn">Book occupational hepatitis B vaccination</a>
@@ -348,11 +348,11 @@ $vaccine_name = bp_field('vaccine_name', 'Hepatitis B');
         </div>
       <?php endwhile; else : ?>
         <div class="hepatitisb-detail-card"><div class="icon"><i class="fas fa-clipboard-check"></i></div><h3>Timeline Check</h3><p>We talk through your travel dates to work out the right dosing schedule.</p></div>
-        <div class="hepatitisb-detail-card"><div class="icon"><i class="fas fa-syringe"></i></div><h3>Dose One, Same Day</h3><p>Given in the upper arm at your first appointment — no waiting around.</p></div>
-        <div class="hepatitisb-detail-card"><div class="icon"><i class="fas fa-calendar-days"></i></div><h3>We Handle the Schedule</h3><p>Remaining doses get booked in so the full course lands before you fly.</p></div>
+        <div class="hepatitisb-detail-card"><div class="icon"><i class="fas fa-syringe"></i></div><h3>Dose One, Same Day</h3><p>If suitable, the first dose is usually given in the upper arm. Young children may have it in the thigh.</p></div>
+        <div class="hepatitisb-detail-card"><div class="icon"><i class="fas fa-calendar-days"></i></div><h3>We Handle the Schedule</h3><p>We plan your remaining doses, including any you need after you return.</p></div>
         <div class="hepatitisb-detail-card"><div class="icon"><i class="fas fa-notes-medical"></i></div><h3>Side Effects Are Usually Mild</h3><p>A sore arm, headache, tiredness, or occasionally a slight fever.</p></div>
         <div class="hepatitisb-detail-card"><div class="icon"><i class="fas fa-child-reaching"></i></div><h3>Adult or Child Booking</h3><p>Pick the calendar that matches your appointment below.</p></div>
-        <div class="hepatitisb-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private, No Referral</h3><p>Travel hepatitis B vaccination sits outside the NHS, so book with us directly.</p></div>
+        <div class="hepatitisb-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private, No Referral</h3><p>If you may be eligible for NHS vaccination, ask your GP before booking privately.</p></div>
       <?php endif; ?>
     </div>
   </div>
@@ -399,9 +399,9 @@ $vaccine_name = bp_field('vaccine_name', 'Hepatitis B');
           </div>
         </div>
       <?php endwhile; else : $faq_num = 5; ?>
-        <div class="hepatitisb-faq-item"><button class="hepatitisb-faq-btn" onclick="toggleFAQ(this)"><span class="num">01</span><span class="text">Does my child's schedule differ?</span><i class="fas fa-plus icon"></i></button><div class="hepatitisb-faq-content"><p>No — same three doses. Just pick "Child" on the booking calendar and we'll take it from there.</p></div></div>
-        <div class="hepatitisb-faq-item"><button class="hepatitisb-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">I'm travelling soon — can I speed this up?</span><i class="fas fa-plus icon"></i></button><div class="hepatitisb-faq-content"><p>Yes. The accelerated course is 4 doses: at 0, 1 and 2 months, with the fourth dose at 12 months completing the course. For adults, a very rapid course of 3 doses over 3 weeks (days 0, 7 and 21), with a fourth dose at 12 months, may be possible. Tell us your travel dates and the pharmacist will advise which course suits you.</p></div></div>
-        <div class="hepatitisb-faq-item"><button class="hepatitisb-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">What if I only manage one or two doses?</span><i class="fas fa-plus icon"></i></button><div class="hepatitisb-faq-content"><p>You'll only get partial cover. Try to get all three in — if time's tight before you travel, ask about the accelerated schedule instead.</p></div></div>
+        <div class="hepatitisb-faq-item"><button class="hepatitisb-faq-btn" onclick="toggleFAQ(this)"><span class="num">01</span><span class="text">Does my child's schedule differ?</span><i class="fas fa-plus icon"></i></button><div class="hepatitisb-faq-content"><p>Children must be at least 6 months old. Anyone under 16 needs consent from a parent or guardian. The standard course is 3 doses. An accelerated course needs 4 doses, including the last one at 12 months.</p></div></div>
+        <div class="hepatitisb-faq-item"><button class="hepatitisb-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">I'm travelling soon — can I speed this up?</span><i class="fas fa-plus icon"></i></button><div class="hepatitisb-faq-content"><p>Yes. The accelerated course is 4 doses: at 0, 1 and 2 months, with the fourth dose at 12 months completing the course. For adults aged 18 or over, a very rapid course of 3 doses over 3 weeks (days 0, 7 and 21), with a fourth dose at 12 months, may be possible. Tell us your travel dates and the pharmacist will advise which course suits you.</p></div></div>
+        <div class="hepatitisb-faq-item"><button class="hepatitisb-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">What if I only manage one or two doses?</span><i class="fas fa-plus icon"></i></button><div class="hepatitisb-faq-content"><p>One or two doses may leave you at risk. Ask our pharmacist how to complete the course.</p></div></div>
         <div class="hepatitisb-faq-item"><button class="hepatitisb-faq-btn" onclick="toggleFAQ(this)"><span class="num">04</span><span class="text">Will I need a top-up down the line?</span><i class="fas fa-plus icon"></i></button><div class="hepatitisb-faq-content"><p>Generally not. A full course gives long-lasting protection for most people, and most do not need a booster.</p></div></div>
         <div class="hepatitisb-faq-item"><button class="hepatitisb-faq-btn" onclick="toggleFAQ(this)"><span class="num">05</span><span class="text">What side effects should I expect?</span><i class="fas fa-plus icon"></i></button><div class="hepatitisb-faq-content"><p>Usually just soreness, redness or swelling at the injection site, sometimes with a mild headache, tiredness or fever.</p></div></div>
       <?php endif; ?>

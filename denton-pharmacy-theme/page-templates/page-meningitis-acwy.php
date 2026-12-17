@@ -286,7 +286,7 @@ $vaccine_name = dp_field('vaccine_name', 'Meningitis ACWY');
       </div>
     </div>
 
-    <p class="meningitis-acwy-pricing-note"><?php echo esc_html(dp_field('vaccine_price_note', 'Price is £39 per dose. For Hajj or Umrah, the vaccine must be given at least 10 days before you arrive in Saudi Arabia, so book in good time. We cannot give this vaccine privately during pregnancy or while breastfeeding. For our private service, anyone under 16 needs consent from a parent or legal guardian. Booking for a child under 2, or do you take blood thinners? Please call us before booking so we can check whether we can help.')); ?></p>
+    <p class="meningitis-acwy-pricing-note"><?php echo esc_html(dp_field('vaccine_price_note', 'Price is £39 per dose. For Hajj or Umrah, the vaccine must be given at least 10 days before you arrive in Saudi Arabia, so book in good time. We cannot give this vaccine privately during pregnancy or while breastfeeding. For our private service, anyone under 16 needs consent from a parent or legal guardian. We cannot give this vaccine privately to babies under 6 months. Please call before booking for a child under 2 or if you take blood thinners, so we can check the vaccine and timing.')); ?></p>
   </div>
 </section>
 

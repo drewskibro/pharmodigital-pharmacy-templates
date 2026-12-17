@@ -124,7 +124,7 @@ $vaccine_name = bp_field('vaccine_name', 'Japanese Encephalitis');
         </div>
 
         <h3 class="japaneseencephalitis-protect-subtitle"><?php echo esc_html(bp_field('vaccine_protect_subtitle', 'Who should ask about vaccination?')); ?></h3>
-        <p class="japaneseencephalitis-protect-text"><?php echo esc_html(bp_field('vaccine_protect_text', "Culex mosquitoes carry Japanese encephalitis around rural and farming areas of Asia, and severe cases can cause serious brain inflammation. The standard primary course is two doses 28 days apart. A shorter schedule may be suitable after assessment. Aim to finish both doses at least one week before possible exposure.")); ?></p>
+        <p class="japaneseencephalitis-protect-text"><?php echo esc_html(bp_field('vaccine_protect_text', 'Culex mosquitoes carry Japanese encephalitis around rural and farming areas of Asia, and severe cases can cause serious brain inflammation. The standard primary course is two doses 28 days apart. A shorter schedule may be suitable for adults aged 18 to 65 after assessment. Aim to finish both doses at least one week before possible exposure.')); ?></p>
 
         <ul class="japaneseencephalitis-protect-features">
           <?php if (have_rows('vaccine_protect_features')) : while (have_rows('vaccine_protect_features')) : the_row(); ?>
@@ -138,7 +138,7 @@ $vaccine_name = bp_field('vaccine_name', 'Japanese Encephalitis');
           <?php endwhile; else : ?>
             <li class="japaneseencephalitis-protect-feature">
               <div class="icon"><i class="fas fa-syringe"></i></div>
-              <div class="text"><strong>The standard course</strong><p>The standard primary course is two doses 28 days apart. A shorter schedule may be suitable after assessment.</p></div>
+              <div class="text"><strong>The standard course</strong><p>The standard primary course is two doses 28 days apart. A shorter schedule may be suitable for adults aged 18 to 65 after assessment.</p></div>
             </li>
             <li class="japaneseencephalitis-protect-feature">
               <div class="icon"><i class="fas fa-clock"></i></div>
@@ -321,7 +321,7 @@ $vaccine_name = bp_field('vaccine_name', 'Japanese Encephalitis');
       </div>
     </div>
 
-    <p class="japaneseencephalitis-pricing-note"><?php echo esc_html(bp_field('vaccine_price_note', "Price is per dose. This is a private travel vaccination. Ask our pharmacist about course timing if you are travelling soon.")); ?></p>
+    <p class="japaneseencephalitis-pricing-note"><?php echo esc_html(bp_field('vaccine_price_note', 'Price is per dose. Our private service starts at age 1. Anyone under 16 needs consent from a parent or guardian. We cannot offer this vaccine during pregnancy or breastfeeding. Ask our pharmacist about timing if you are travelling soon.')); ?></p>
     <p class="japaneseencephalitis-pricing-note">The pharmacist decides at your consultation whether the vaccine is right for you. If it is not suitable for you, we will not give it.</p>
   </div>
 </section>
@@ -347,7 +347,7 @@ $vaccine_name = bp_field('vaccine_name', 'Japanese Encephalitis');
         </div>
       <?php endwhile; else : ?>
         <div class="japaneseencephalitis-detail-card"><div class="icon"><i class="fas fa-clipboard-check"></i></div><h3>We Talk Through Your Trip</h3><p>Itinerary, timing, how rural you're going — we confirm whether this vaccine fits.</p></div>
-        <div class="japaneseencephalitis-detail-card"><div class="icon"><i class="fas fa-syringe"></i></div><h3>Dose One, Same Day</h3><p>Given in the upper arm at your first appointment.</p></div>
+        <div class="japaneseencephalitis-detail-card"><div class="icon"><i class="fas fa-syringe"></i></div><h3>Dose One, Same Day</h3><p>If suitable, the first dose is usually given in the upper arm. Young children may have it in the thigh.</p></div>
         <div class="japaneseencephalitis-detail-card"><div class="icon"><i class="fas fa-calendar-days"></i></div><h3>Second dose</h3><p>Our pharmacist will advise when to have your second dose.</p></div>
         <div class="japaneseencephalitis-detail-card"><div class="icon"><i class="fas fa-notes-medical"></i></div><h3>Side Effects Are Usually Mild</h3><p>Soreness at the injection site, a headache, muscle aches or a slight fever.</p></div>
         <div class="japaneseencephalitis-detail-card"><div class="icon"><i class="fas fa-spray-can-sparkles"></i></div><h3>Bite Avoidance Still Counts</h3><p>We'll go over repellent and other precautions too — no vaccine covers you 100%.</p></div>

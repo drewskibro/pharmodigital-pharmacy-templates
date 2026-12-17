@@ -39,7 +39,7 @@ $vaccine_name = dp_field('vaccine_name', 'Whooping Cough');
         </h1>
 
         <p class="whoopingcough-hero-description">
-          <?php echo esc_html(dp_field('vaccine_hero_description', "We offer private whooping cough vaccination at our pharmacy in Denton, Manchester. Speak to a pharmacist if you are unsure whether it is suitable for you.")); ?>
+          <?php echo esc_html(dp_field('vaccine_hero_description', 'We offer private whooping cough vaccination at our pharmacy in Denton, Manchester. Our private booster is for people aged 10 or over who need one and completed their primary course more than five years ago. Under 16s need consent from a parent or legal guardian. If you are pregnant, please see your NHS midwife or GP instead.')); ?>
         </p>
 
         <div class="whoopingcough-hero-actions">
@@ -347,7 +347,7 @@ $vaccine_name = dp_field('vaccine_name', 'Whooping Cough');
         <div class="whoopingcough-detail-card"><div class="icon"><i class="fas fa-notes-medical"></i></div><h3>Mild Side Effects</h3><p>Usually mild — soreness at the injection site, a slight fever or tiredness for a day or two.</p></div>
         <div class="whoopingcough-detail-card"><div class="icon"><i class="fas fa-person-pregnant"></i></div><h3>Pregnant?</h3><p>It is free on the NHS: ask your midwife or GP.</p></div>
         <div class="whoopingcough-detail-card"><div class="icon"><i class="fas fa-repeat"></i></div><h3>Questions about boosters</h3><p>Ask your pharmacist whether you need another dose.</p></div>
-        <div class="whoopingcough-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>NHS or Private</h3><p>Free on the NHS for pregnant women and as part of the childhood schedule; otherwise we offer it privately with no referral needed.</p></div>
+        <div class="whoopingcough-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>NHS or Private</h3><p>The NHS offers this vaccine in pregnancy and as part of the childhood schedule. We only give private boosters after checking your vaccination history and suitability.</p></div>
       <?php endif; ?>
     </div>
   </div>

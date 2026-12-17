@@ -92,7 +92,7 @@ $pharmacy_town     = dp_option( 'pharmacy_town', 'Denton' );
           </div>
           <div class="travel-hero-trust-item">
             <i class="<?php echo esc_attr( dp_fa_class( dp_field( 'th_trust_2_icon', 'fas fa-syringe' ) ) ); ?>"></i>
-            <span><?php echo esc_html( dp_field( 'th_trust_2', 'All Travel Vaccinations' ) ); ?></span>
+            <span><?php echo esc_html( dp_field( 'th_trust_2', 'Travel vaccination advice' ) ); ?></span>
           </div>
           <div class="travel-hero-trust-item">
             <i class="<?php echo esc_attr( dp_fa_class( dp_field( 'th_trust_3_icon', 'fas fa-user-doctor' ) ) ); ?>"></i>
@@ -194,7 +194,7 @@ $pharmacy_town     = dp_option( 'pharmacy_town', 'Denton' );
       <?php endwhile; else : ?>
         <?php
         $services = array(
-          array( 'icon' => 'fas fa-syringe', 'title' => 'Travel Vaccinations', 'desc' => 'Full range including yellow fever, rabies, and typhoid.' ),
+          array( 'icon' => 'fas fa-syringe', 'title' => 'Travel Vaccinations', 'desc' => 'Ask our pharmacist about yellow fever, rabies and typhoid vaccination.' ),
           array( 'icon' => 'fas fa-pills', 'title' => 'Malaria Prevention', 'desc' => 'Prescription medication and guidance for your trip.' ),
           array( 'icon' => 'fas fa-kit-medical', 'title' => 'Travel Health Kits', 'desc' => 'Personalised first aid kits tailored for your destination.' ),
           array( 'icon' => 'fas fa-certificate', 'title' => 'Health Certificates', 'desc' => 'Yellow fever certificates for countries that require one.' ),
@@ -228,10 +228,10 @@ $pharmacy_town     = dp_option( 'pharmacy_town', 'Denton' );
     <div class="travel-vaccines-header">
       <div class="section-badge">
         <svg class="section-badge-icon" width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
-        <span class="section-badge-text"><?php echo esc_html( dp_field( 'th_vaccines_badge', 'ALL VACCINATIONS' ) ); ?></span>
+        <span class="section-badge-text"><?php echo esc_html( dp_field( 'th_vaccines_badge', 'TRAVEL HEALTH' ) ); ?></span>
       </div>
       <h3 class="travel-vaccines-title">
-        <?php echo esc_html( dp_field( 'th_vaccines_title_highlight', 'Available' ) ); ?> <?php echo esc_html( dp_field( 'th_vaccines_title_rest', 'Vaccinations' ) ); ?>
+        <?php echo esc_html( dp_field( 'th_vaccines_title_highlight', 'Travel vaccines' ) ); ?> <?php echo esc_html( dp_field( 'th_vaccines_title_rest', 'and advice' ) ); ?>
       </h3>
     </div>
 
@@ -413,7 +413,7 @@ $pharmacy_town     = dp_option( 'pharmacy_town', 'Denton' );
       <?php
       $steps = array(
         array( 'title' => 'Book Consultation', 'desc' => 'Book your appointment online or call us. The NHS advises getting travel health advice at least 4 to 6 weeks before you go. If you travel sooner, we can still help.', 'icon' => 'fas fa-calendar-check', 'meta_icon' => 'fas fa-clock', 'meta_text' => 'Book online 24/7' ),
-        array( 'title' => 'Consultation & Vaccination', 'desc' => 'Meet with our pharmacist to discuss your itinerary and health history. We\'ll administer necessary vaccinations and provide health advice.', 'icon' => 'fas fa-user-doctor', 'meta_icon' => 'fas fa-check-circle', 'meta_text' => 'Professional and pharmacist led' ),
+        array( 'title' => 'Consultation & Vaccination', 'desc' => 'Our pharmacist will review your itinerary and health history and check which vaccines are suitable and available. We are taking enquiries only for cholera and dengue vaccination.', 'icon' => 'fas fa-user-doctor', 'meta_icon' => 'fas fa-check-circle', 'meta_text' => 'Professional and pharmacist led' ),
         array( 'title' => 'Travel with Confidence', 'desc' => 'Leave with your vaccination record card and any necessary medication (like antimalarials).', 'icon' => 'fas fa-plane-departure', 'meta_icon' => 'fas fa-passport', 'meta_text' => 'Yellow fever certificates' ),
       );
       foreach ( $steps as $i => $step ) :

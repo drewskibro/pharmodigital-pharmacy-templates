@@ -5,7 +5,7 @@
  *
  * Private vaccination service page. Structure: hero (H1 w/ location + badge + CTA),
  * what is / understanding, stats, who it's for, pricing, what to expect, FAQ,
- * embedded Acuity booking calendar, final CTA.
+ * pharmacy contact and availability.
  */
 
 get_header();
@@ -39,12 +39,12 @@ $vaccine_name = bp_field('vaccine_name', 'Cholera');
         </h1>
 
         <p class="cholera-hero-description">
-          <?php echo esc_html(bp_field('vaccine_hero_description', "Cholera vaccination may be advised for some travellers at higher risk. Our pharmacist can assess your travel plans and advise whether it is suitable.")); ?>
+          <?php echo esc_html(bp_field('vaccine_hero_description', 'Cholera vaccination may be advised for some travellers at higher risk. We are taking enquiries only. Please contact us for advice on your trip and where to get vaccinated.')); ?>
         </p>
 
         <div class="cholera-hero-actions">
-          <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="cta-button primary-cta">
-            <?php echo esc_html(bp_field('vaccine_cta_text', 'Book Cholera Vaccination')); ?>
+          <a href="#booking-widget" class="cta-button primary-cta">
+            Check availability
             <i class="fas fa-arrow-right"></i>
           </a>
           <a href="tel:<?php echo esc_attr(bp_field('vaccine_phone', '01619987114')); ?>" class="cta-button secondary-cta">
@@ -75,13 +75,13 @@ $vaccine_name = bp_field('vaccine_name', 'Cholera');
             </div>
             <div class="cholera-trust-card-price">
               <span class="cholera-trust-card-amount"><?php echo esc_html(bp_field('vaccine_price_amount', '£35')); ?></span>
-              <span class="cholera-trust-card-sub"><?php echo esc_html(bp_field('vaccine_price_unit', 'per dose (two-dose vaccine, £70 for 2 doses)')); ?></span>
+              <span class="cholera-trust-card-sub"><?php echo esc_html(bp_field('vaccine_price_unit', 'per dose. This vaccine needs two doses from age 6 or three for children aged 2 to 5.')); ?></span>
             </div>
             <div class="cholera-trust-card-divider"></div>
             <ul class="cholera-trust-card-list">
-              <li><i class="fas fa-check"></i> <span>Cholera vaccination appointment</span></li>
+              <li><i class="fas fa-check"></i> <span>Cholera vaccination enquiries</span></li>
               <li><i class="fas fa-check"></i> <span>Advice on your travel risk</span></li>
-              <li><i class="fas fa-check"></i> <span>Same-day appointments</span></li>
+              <li><i class="fas fa-check"></i> <span>Enquiries only</span></li>
             </ul>
             <div class="cholera-trust-card-footer">
               <i class="fas fa-shield-halved"></i>
@@ -140,7 +140,7 @@ $vaccine_name = bp_field('vaccine_name', 'Cholera');
           <?php endwhile; else : ?>
             <li class="cholera-protect-feature">
               <div class="icon"><i class="fas fa-glass-water"></i></div>
-              <div class="text"><strong>Sachet, Not Syringe</strong><p>Mixed with a little water and drunk on the spot — nothing to inject.</p></div>
+              <div class="text"><strong>Sachet, Not Syringe</strong><p>The vaccine is mixed with water and taken as a drink.</p></div>
             </li>
             <li class="cholera-protect-feature">
               <div class="icon"><i class="fas fa-calendar-week"></i></div>
@@ -154,7 +154,7 @@ $vaccine_name = bp_field('vaccine_name', 'Cholera');
         </ul>
 
         <div class="cholera-protect-actions">
-          <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="cta-button primary-cta">Book Appointment</a>
+          <a href="#booking-widget" class="cta-button primary-cta">Check availability</a>
           <a href="tel:<?php echo esc_attr(bp_field('vaccine_phone', '01619987114')); ?>" class="cta-button secondary-cta">Call 0161 998 7114</a>
         </div>
       </div>
@@ -182,7 +182,7 @@ $vaccine_name = bp_field('vaccine_name', 'Cholera');
         <div class="cholera-stat-divider"></div>
         <div class="cholera-stat-item"><div class="icon"><i class="fas fa-glass-water"></i></div><div class="content"><span class="number">Oral</span><span class="label">No Injection</span></div></div>
         <div class="cholera-stat-divider"></div>
-        <div class="cholera-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Same Day</span><span class="label">Appointments</span></div></div>
+        <div class="cholera-stat-item"><div class="icon"><i class="fas fa-calendar-check"></i></div><div class="content"><span class="number">Travel</span><span class="label">Advice</span></div></div>
       <?php endif; ?>
     </div>
   </div>
@@ -265,7 +265,7 @@ $vaccine_name = bp_field('vaccine_name', 'Cholera');
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Guesthouses, hostels or homestays</span></li>
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Extended or backpacking itineraries</span></li>
           </ul>
-          <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="nhs-card-btn">Book Now</a>
+          <a href="#booking-widget" class="nhs-card-btn">Check availability</a>
         </div>
       </div>
 
@@ -284,7 +284,7 @@ $vaccine_name = bp_field('vaccine_name', 'Cholera');
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Clinical or healthcare work abroad</span></li>
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Longer postings in higher-risk countries</span></li>
           </ul>
-          <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="nhs-card-btn">Book Now</a>
+          <a href="#booking-widget" class="nhs-card-btn">Check availability</a>
         </div>
       </div>
 
@@ -306,23 +306,23 @@ $vaccine_name = bp_field('vaccine_name', 'Cholera');
 
     <div class="cholera-pricing-grid">
       <div class="cholera-pricing-card featured">
-        <div class="cholera-pricing-ribbon">Two-Dose Vaccine</div>
+        <div class="cholera-pricing-ribbon">2 or 3 doses</div>
         <h3 class="cholera-pricing-name"><?php echo esc_html(bp_field('vaccine_price_name', 'Cholera Vaccine')); ?></h3>
         <div class="cholera-pricing-amount">
           <span class="price"><?php echo esc_html(bp_field('vaccine_price_amount', '£35')); ?></span>
-          <span class="per"><?php echo esc_html(bp_field('vaccine_price_unit', 'per dose (two-dose vaccine, £70 for 2 doses)')); ?></span>
+          <span class="per"><?php echo esc_html(bp_field('vaccine_price_unit', 'per dose. This vaccine needs two doses from age 6 or three for children aged 2 to 5.')); ?></span>
         </div>
         <ul class="cholera-pricing-includes">
           <li><i class="fas fa-check"></i> Two doses for adults and children aged 6 and over</li>
           <li><i class="fas fa-check"></i> Children aged 2 to 5 need three doses (£35 each)</li>
-          <li><i class="fas fa-check"></i> Single-dose oral vaccine also available: £70</li>
-          <li><i class="fas fa-check"></i> Given by our pharmacist, with travel advice</li>
+          <li><i class="fas fa-check"></i> Single oral dose £70</li>
+          <li><i class="fas fa-check"></i> Travel advice from our pharmacist</li>
         </ul>
-        <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="cta-button primary-cta">Book Now</a>
+        <a href="#booking-widget" class="cta-button primary-cta">Check availability</a>
       </div>
     </div>
 
-    <p class="cholera-pricing-note"><?php echo esc_html(bp_field('vaccine_price_note', 'Two-dose vaccine: £35 per dose, so £70 for 2 doses; children aged 2 to 5 need three doses. Single-dose vaccine: £70. Our pharmacist will tell you the full price, including any further doses, before any vaccine is given.')); ?></p>
+    <p class="cholera-pricing-note"><?php echo esc_html(bp_field('vaccine_price_note', 'For the course at £35 per dose, people aged 6 and over need two doses (£70). Children aged 2 to 5 need three doses. The separate single dose vaccine costs £70. Our pharmacist will tell you the full price, including any further doses, before any vaccine is given.')); ?></p>
   </div>
 </section>
 
@@ -334,8 +334,8 @@ $vaccine_name = bp_field('vaccine_name', 'Cholera');
         <svg class="section-badge-icon" width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
         <span class="section-badge-text"><?php echo esc_html(bp_field('vaccine_details_badge', 'WHAT TO EXPECT')); ?></span>
       </div>
-      <h2 class="cholera-details-title"><?php echo esc_html(bp_field('vaccine_details_title', 'How the Appointment Works')); ?></h2>
-      <p class="cholera-details-desc"><?php echo esc_html(bp_field('vaccine_details_desc', 'A quick visit to our Wythenshawe pharmacy — no fuss, no needles')); ?></p>
+      <h2 class="cholera-details-title"><?php echo esc_html(bp_field('vaccine_details_title', 'What to discuss with our pharmacist')); ?></h2>
+      <p class="cholera-details-desc"><?php echo esc_html(bp_field('vaccine_details_desc', 'Ask us about your destination and travel dates.')); ?></p>
     </div>
 
     <div class="cholera-details-grid">
@@ -351,7 +351,7 @@ $vaccine_name = bp_field('vaccine_name', 'Cholera');
         <div class="cholera-detail-card"><div class="icon"><i class="fas fa-calendar-days"></i></div><h3>Plan Any Further Doses</h3><p>The timing and number of doses depend on the vaccine and your age. Ask our pharmacist for advice well before you travel.</p></div>
         <div class="cholera-detail-card"><div class="icon"><i class="fas fa-notes-medical"></i></div><h3>Possible Side Effects</h3><p>Possible side effects depend on the vaccine. Our pharmacist can explain what to expect and where to find the patient leaflet.</p></div>
         <div class="cholera-detail-card"><div class="icon"><i class="fas fa-child-reaching"></i></div><h3>Children and Adults</h3><p>Tell our pharmacist the traveller’s age so they can advise whether vaccination is suitable and where it can be arranged.</p></div>
-        <div class="cholera-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private, No Referral</h3><p>We give it privately, with no GP referral needed. You may also be able to get cholera vaccination free on the NHS after a risk assessment at your GP surgery.</p></div>
+        <div class="cholera-detail-card"><div class="icon"><i class="fas fa-sterling-sign"></i></div><h3>Private, No Referral</h3><p>We are currently taking enquiries only. You may also be able to get cholera vaccination free on the NHS after a risk assessment at your GP surgery.</p></div>
       <?php endif; ?>
     </div>
   </div>
@@ -383,7 +383,7 @@ $vaccine_name = bp_field('vaccine_name', 'Cholera');
       <?php endwhile; else : ?>
         <div class="cholera-faq-item"><button class="cholera-faq-btn" onclick="toggleFAQ(this)"><span class="num">01</span><span class="text">Will I need an injection?</span><i class="fas fa-plus icon"></i></button><div class="cholera-faq-content"><p>Cholera vaccination is taken by mouth as a drink.</p></div></div>
         <div class="cholera-faq-item"><button class="cholera-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">When should I start the course?</span><i class="fas fa-plus icon"></i></button><div class="cholera-faq-content"><p>The timing and number of doses depend on the vaccine and your age. Ask our pharmacist for advice well before you travel.</p></div></div>
-        <div class="cholera-faq-item"><button class="cholera-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">Is it actually necessary for my trip?</span><i class="fas fa-plus icon"></i></button><div class="cholera-faq-content"><p>Cholera vaccination may be advised for some travellers at higher risk. Our pharmacist can assess your travel plans and advise whether it is suitable.</p></div></div>
+        <div class="cholera-faq-item"><button class="cholera-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">Is it actually necessary for my trip?</span><i class="fas fa-plus icon"></i></button><div class="cholera-faq-content"><p>Cholera vaccination may be advised for some travellers at higher risk. We are taking enquiries only. Please contact us for advice on your trip and where to get vaccinated.</p></div></div>
         <div class="cholera-faq-item"><button class="cholera-faq-btn" onclick="toggleFAQ(this)"><span class="num">04</span><span class="text">How can I reduce my risk of travellers’ diarrhoea?</span><i class="fas fa-plus icon"></i></button><div class="cholera-faq-content"><p>Take food, water and hand hygiene precautions during your trip, including if you have been vaccinated against cholera.</p></div></div>
         <div class="cholera-faq-item"><button class="cholera-faq-btn" onclick="toggleFAQ(this)"><span class="num">05</span><span class="text">What side effects should I expect?</span><i class="fas fa-plus icon"></i></button><div class="cholera-faq-content"><p>Possible side effects depend on the vaccine. Our pharmacist can explain what to expect and where to find the patient leaflet.</p></div></div>
       <?php endif; ?>
@@ -391,65 +391,16 @@ $vaccine_name = bp_field('vaccine_name', 'Cholera');
   </div>
 </section>
 
-<!-- ============================================
-     BOOKING SECTION — Acuity embed
-     ============================================
-     Acuity account: owner=29286426 (shared PharmoDigital/MNC account)
-     This page:      appointmentType=74401933  (Cholera Vaccination)
-     Location:       calendarID=8436365       (Bowland Pharmacy)
-     To change service/location, edit the appointmentType / calendarID in the
-     default URL below, or override per-page via the ACF field 'vaccine_acuity_url'. -->
-<?php
-$acuity_url = bp_field( 'vaccine_acuity_url', 'https://app.acuityscheduling.com/schedule.php?owner=29286426&appointmentType=74401933&calendarID=8436365&ref=embedded_csp' );
-?>
-<section class="cholera-booking-section" id="booking-widget">
-  <div class="cholera-booking-blob-1"></div>
-  <div class="cholera-booking-blob-2"></div>
-  <div class="section-container">
-    <div class="cholera-booking-header">
-      <h2 class="cholera-booking-title"><?php echo esc_html(bp_field('vaccine_booking_title', 'Book Your Cholera Vaccination')); ?></h2>
-      <p class="cholera-booking-desc"><?php echo esc_html(bp_field('vaccine_booking_desc', 'Choose a time that suits you at our Bowland clinic')); ?></p>
-    </div>
-
-    <div class="cholera-booking-embed">
-      <?php if ( $acuity_url ) : ?>
-        <iframe src="<?php echo esc_url( $acuity_url ); ?>" title="Book your Cholera vaccination appointment in Bowland" width="100%" height="800" frameborder="0" allow="payment"></iframe>
-        <script src="https://embed.acuityscheduling.com/js/embed.js" type="text/javascript"></script>
-      <?php else : ?>
-        <div class="cholera-booking-placeholder">
-          <i class="fas fa-calendar-day"></i>
-          <p>Online booking coming soon — call us to book your appointment on <a href="tel:01619987114">0161 998 7114</a>.</p>
-        </div>
-      <?php endif; ?>
-    </div>
-
-    <div class="cholera-booking-footer">
-      <p>Can't find a suitable time? Call us on <a href="tel:<?php echo esc_attr(bp_field('vaccine_phone', '01619987114')); ?>"><?php echo esc_html(bp_field('vaccine_phone_display', '0161 998 7114')); ?></a></p>
-    </div>
-  </div>
-</section>
-
-<!-- CTA Section -->
-<section class="cholera-cta-section">
+<!-- Enquiries only until the pharmacy confirms service availability. -->
+<section class="cholera-cta-section" id="booking-widget">
   <div class="cholera-cta-bg"></div>
-  <div class="section-container">
+  <div class="container">
     <div class="cholera-cta-content">
-      <div class="cholera-cta-badges">
-        <?php if (have_rows('vaccine_cta_badges')) : while (have_rows('vaccine_cta_badges')) : the_row(); ?>
-          <span class="badge"><?php echo esc_html(get_sub_field('text')); ?></span>
-        <?php endwhile; else : ?>
-          <span class="badge">Same Day Appointments</span>
-          <span class="badge">Oral Vaccine</span>
-          <span class="badge">No Referral Needed</span>
-        <?php endif; ?>
-      </div>
-
-      <h2 class="cholera-cta-title"><?php echo esc_html(bp_field('vaccine_cta_title', 'Sort Your Cholera Cover Before You Go')); ?></h2>
-      <p class="cholera-cta-desc"><?php echo esc_html(bp_field('vaccine_cta_desc', "Book with our Wythenshawe team and it's one less thing to think about before your trip.")); ?></p>
-
+      <h2 class="cholera-cta-title">Check cholera vaccination availability</h2>
+      <p class="cholera-cta-desc">Please contact us before making travel plans. We cannot currently confirm a cholera vaccination appointment. If you are travelling soon, ask another travel clinic about availability too.</p>
       <div class="cholera-cta-actions">
-        <a href="#booking-widget" onclick="scrollToBooking(); return false;" class="cta-button primary-cta white-btn">Book Vaccination</a>
-        <a href="tel:<?php echo esc_attr(bp_field('vaccine_phone', '01619987114')); ?>" class="cta-button secondary-cta outline-btn"><?php echo esc_html(bp_field('vaccine_phone_display', 'Call 0161 998 7114')); ?></a>
+        <a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="cta-button primary-cta white-btn">Contact the pharmacy</a>
+        <a href="tel:<?php echo esc_attr( bp_field( 'vaccine_phone', '01619987114' ) ); ?>" class="cta-button secondary-cta outline-btn">Call 0161 998 7114</a>
       </div>
     </div>
   </div>

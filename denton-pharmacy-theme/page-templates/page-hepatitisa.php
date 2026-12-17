@@ -39,7 +39,7 @@ $vaccine_name = dp_field('vaccine_name', 'Hepatitis A');
         </h1>
 
         <p class="hepatitisa-hero-description">
-          <?php echo esc_html(dp_field('vaccine_hero_description', "Protect your liver health before travelling with our hepatitis A vaccination service in Denton, Manchester. A two-dose course giving up to 25 years of protection, for both adults and children aged 1 and over.")); ?>
+          <?php echo esc_html(dp_field('vaccine_hero_description', 'We assess adults and children from age 1 for hepatitis A vaccination in Denton. Please check with us before booking for a child aged 1. A full course of two doses can protect you for up to 25 years.')); ?>
         </p>
 
         <p class="hepatitisa-hero-description">Flying soon? Call <a href="tel:01613362548">0161 336 2548</a> to discuss the earliest suitable appointment.</p>
@@ -125,7 +125,7 @@ $vaccine_name = dp_field('vaccine_name', 'Hepatitis A');
         </div>
 
         <h3 class="hepatitisa-protect-subtitle"><?php echo esc_html(dp_field('vaccine_protect_subtitle', 'Simple, Long-Lasting Cover')); ?></h3>
-        <p class="hepatitisa-protect-text"><?php echo esc_html(dp_field('vaccine_protect_text', "Hepatitis A is a contagious liver infection, spread through contaminated food or water, or close contact with someone who's infected. It's more common across South Asia, Southeast Asia, Africa, and Central and South America. The vaccine is given as an injection into the upper arm — one dose first, then a booster 6 to 12 months later for protection lasting up to 25 years.")); ?></p>
+        <p class="hepatitisa-protect-text"><?php echo esc_html(dp_field('vaccine_protect_text', 'Hepatitis A is a contagious liver infection, spread through contaminated food or water, or close contact with someone who\'s infected. It\'s more common across South Asia, Southeast Asia, Africa, and Central and South America. The vaccine is usually given as an injection into the upper arm — one dose first, then a booster 6 to 12 months later for protection lasting up to 25 years.')); ?></p>
 
         <ul class="hepatitisa-protect-features">
           <?php if (have_rows('vaccine_protect_features')) : while (have_rows('vaccine_protect_features')) : the_row(); ?>
@@ -147,7 +147,7 @@ $vaccine_name = dp_field('vaccine_name', 'Hepatitis A');
             </li>
             <li class="hepatitisa-protect-feature">
               <div class="icon"><i class="fas fa-child-reaching"></i></div>
-              <div class="text"><strong>Adult &amp; Child Appointments</strong><p>We can book the age-appropriate vaccine for both adults and children aged 1 and over. Choose the calendar that suits you below.</p></div>
+              <div class="text"><strong>Adult &amp; Child Appointments</strong><p>For children under 16, a parent or legal guardian must attend and give consent.</p></div>
             </li>
           <?php endif; ?>
         </ul>
@@ -230,7 +230,7 @@ $vaccine_name = dp_field('vaccine_name', 'Hepatitis A');
     <div class="hepatitisa-about-callout">
       <div class="badge"><?php echo esc_html(dp_field('vaccine_callout_badge', 'GOOD TO KNOW')); ?></div>
       <h3><?php echo esc_html(dp_field('vaccine_callout_title', 'Keep Up Food &amp; Water Precautions')); ?></h3>
-      <p><?php echo esc_html(dp_field('vaccine_callout_text', "Vaccination is one dose after your first jab lowers your risk substantially, but it's still worth being careful with food, water and hand hygiene while travelling — especially before your second dose.")); ?></p>
+      <p><?php echo esc_html(dp_field('vaccine_callout_text', 'Your first dose reduces your risk, but it\'s still worth being careful with food, water and hand hygiene while travelling — especially before your second dose.')); ?></p>
     </div>
   </div>
 </section>
@@ -244,7 +244,7 @@ $vaccine_name = dp_field('vaccine_name', 'Hepatitis A');
         <span class="section-badge-text"><?php echo esc_html(dp_field('vaccine_needs_badge', 'WHO IS IT FOR')); ?></span>
       </div>
       <h2 class="hepatitisa-needs-title"><?php echo esc_html(dp_field('vaccine_needs_title', 'Do you need this vaccine?')); ?></h2>
-      <p class="hepatitisa-needs-desc"><?php echo esc_html(dp_field('vaccine_needs_desc', 'Recommended for travellers to higher-risk regions, aged 1 and over')); ?></p>
+      <p class="hepatitisa-needs-desc"><?php echo esc_html(dp_field('vaccine_needs_desc', 'Assessment from age 1 for travellers at risk')); ?></p>
     </div>
 
     <div class="hepatitisa-needs-grid">
@@ -258,7 +258,7 @@ $vaccine_name = dp_field('vaccine_name', 'Hepatitis A');
           </div>
           <span class="nhs-card-badge">Recommended For</span>
           <h3 class="nhs-card-title">Families Travelling Together</h3>
-          <p class="nhs-card-desc">Suitable for both adults and children aged 1 and over, making it easy to protect the whole family before a trip. If you are pregnant, we cannot give this vaccine through our private service, so speak to your GP or midwife.</p>
+          <p class="nhs-card-desc">We assess adults and children from age 1. If your child is 1, please check with us before booking. If you are pregnant, we cannot give this vaccine through our private service, so speak to your GP or midwife.</p>
           <ul class="nhs-card-list">
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Travel to South or Southeast Asia</span></li>
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Africa, Central or South America</span></li>
@@ -346,7 +346,7 @@ $vaccine_name = dp_field('vaccine_name', 'Hepatitis A');
         </div>
       <?php endwhile; else : ?>
         <div class="hepatitisa-detail-card"><div class="icon"><i class="fas fa-clipboard-check"></i></div><h3>Travel Risk Check</h3><p>We talk through your itinerary and confirm the vaccine and dosing are right for you or your child.</p></div>
-        <div class="hepatitisa-detail-card"><div class="icon"><i class="fas fa-syringe"></i></div><h3>First Dose</h3><p>Given in the upper arm — most people feel only a brief scratch.</p></div>
+        <div class="hepatitisa-detail-card"><div class="icon"><i class="fas fa-syringe"></i></div><h3>First Dose</h3><p>The injection is usually given in the upper arm. Young children may have it in the thigh.</p></div>
         <div class="hepatitisa-detail-card"><div class="icon"><i class="fas fa-calendar-days"></i></div><h3>Booster Dose</h3><p>We book your second dose 6 to 12 months later to complete the course.</p></div>
         <div class="hepatitisa-detail-card"><div class="icon"><i class="fas fa-notes-medical"></i></div><h3>Mild Side Effects</h3><p>Usually mild — a sore arm, slight fever or tiredness for a day or so.</p></div>
         <div class="hepatitisa-detail-card"><div class="icon"><i class="fas fa-child-reaching"></i></div><h3>Adult &amp; Child Options</h3><p>Choose the age-appropriate booking calendar when you're ready to book.</p></div>

@@ -39,7 +39,7 @@ $vaccine_name = dp_field('vaccine_name', 'DTP');
         </h1>
 
         <p class="dtp-hero-description">
-          <?php echo esc_html(dp_field('vaccine_hero_description', "Denton Pharmacy offers the combined diphtheria, tetanus and polio travel booster. Our pharmacist can review your vaccination history and travel plans and advise whether a booster is needed.")); ?>
+          <?php echo esc_html(dp_field('vaccine_hero_description', 'Our private travel booster is for people aged 6 or over who have completed all five doses and had their last dose more than 10 years ago. We check for reports of wild polio or a need for tetanus protection on your route. We cannot give this booster during pregnancy. Anyone under 16 needs consent from a parent or guardian. Our pharmacist can review your vaccination history and travel plans and advise whether a booster is needed.')); ?>
         </p>
 
         <div class="dtp-hero-actions travel-appointment-actions">

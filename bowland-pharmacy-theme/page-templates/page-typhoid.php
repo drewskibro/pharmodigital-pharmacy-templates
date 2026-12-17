@@ -39,7 +39,7 @@ $vaccine_name = bp_field('vaccine_name', 'Typhoid');
         </h1>
 
         <p class="typhoid-hero-description">
-          <?php echo esc_html(bp_field('vaccine_hero_description', "Needle or no needle — your call. Our Wythenshawe pharmacy offers a single injection or a course of oral capsules, both giving around 3 years' protection for travel to South Asia, Southeast Asia, Africa and beyond.")); ?>
+          <?php echo esc_html(bp_field('vaccine_hero_description', 'Our pharmacist checks suitability for the injection from age 2 or capsules from age 5. Our Wythenshawe pharmacy offers a single injection or a course of oral capsules, both giving around 3 years\' protection for travel to South Asia, Southeast Asia, Africa and beyond.')); ?>
         </p>
 
         <div class="typhoid-hero-actions travel-appointment-actions">
@@ -102,7 +102,7 @@ $vaccine_name = bp_field('vaccine_name', 'Typhoid');
         <span class="section-badge-text"><?php echo esc_html(bp_field('vaccine_protect_badge', 'WHY VACCINATE')); ?></span>
       </div>
       <h2 class="typhoid-protect-title"><?php echo esc_html(bp_field('vaccine_protect_title', 'Two Ways to Get Protected')); ?></h2>
-      <p class="typhoid-protect-desc"><?php echo esc_html(bp_field('vaccine_protect_desc', 'Same protection either way — the choice is entirely down to you')); ?></p>
+      <p class="typhoid-protect-desc"><?php echo esc_html(bp_field('vaccine_protect_desc', 'Your age, medicines and health affect which option is suitable')); ?></p>
     </div>
 
     <div class="typhoid-protect-grid">
@@ -120,10 +120,10 @@ $vaccine_name = bp_field('vaccine_name', 'Typhoid');
       <div class="typhoid-protect-content">
         <div class="typhoid-protect-badge-box">
           <i class="fas fa-shield-virus"></i>
-          <span><?php echo esc_html(bp_field('vaccine_protect_highlight', 'Choose Injection or Oral Capsules')); ?></span>
+          <span><?php echo esc_html(bp_field('vaccine_protect_highlight', 'Injection or oral capsules')); ?></span>
         </div>
 
-        <h3 class="typhoid-protect-subtitle"><?php echo esc_html(bp_field('vaccine_protect_subtitle', 'Pick What Suits You')); ?></h3>
+        <h3 class="typhoid-protect-subtitle"><?php echo esc_html(bp_field('vaccine_protect_subtitle', 'How the two options work')); ?></h3>
         <p class="typhoid-protect-text"><?php echo esc_html(bp_field('vaccine_protect_text', "Typhoid spreads through contaminated food and water wherever sanitation is patchy. We offer two routes to roughly 3 years' protection: a single injection, or three oral capsules taken on alternate days. Neither gives full protection — expect somewhere around 50 to 80% — so food and water hygiene still matters while you travel.")); ?></p>
 
         <ul class="typhoid-protect-features">
@@ -243,7 +243,7 @@ $vaccine_name = bp_field('vaccine_name', 'Typhoid');
         <span class="section-badge-text"><?php echo esc_html(bp_field('vaccine_needs_badge', 'WHO IS IT FOR')); ?></span>
       </div>
       <h2 class="typhoid-needs-title"><?php echo esc_html(bp_field('vaccine_needs_title', 'Injection or Capsules?')); ?></h2>
-      <p class="typhoid-needs-desc"><?php echo esc_html(bp_field('vaccine_needs_desc', 'Same protection level — it really is just personal preference')); ?></p>
+      <p class="typhoid-needs-desc"><?php echo esc_html(bp_field('vaccine_needs_desc', 'The injection is for ages 2 and over and the capsules for ages 5 and over. Anyone under 16 needs consent from a parent or guardian. We cannot give either vaccine during pregnancy.')); ?></p>
     </div>
 
     <div class="typhoid-needs-grid">
@@ -276,7 +276,7 @@ $vaccine_name = bp_field('vaccine_name', 'Typhoid');
           </div>
           <span class="nhs-card-badge">Prefer the Capsules</span>
           <h3 class="nhs-card-title">No Needles</h3>
-          <p class="nhs-card-desc">Rather skip the jab? This works just as well if you can stick to a short capsule schedule.</p>
+          <p class="nhs-card-desc">We cannot offer capsules if your immune system is weakened or you are taking antibiotics or have taken them in the past 3 days. Tell us if you need malaria tablets too.</p>
           <ul class="nhs-card-list">
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Needle-free option</span></li>
             <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Three capsules on alternate days</span></li>
@@ -311,7 +311,7 @@ $vaccine_name = bp_field('vaccine_name', 'Typhoid');
           <span class="per"><?php echo esc_html(bp_field('vaccine_price_unit', 'injection or capsule course')); ?></span>
         </div>
         <ul class="typhoid-pricing-includes">
-          <li><i class="fas fa-check"></i> Your choice of format</li>
+          <li><i class="fas fa-check"></i> Options depend on suitability</li>
           <li><i class="fas fa-check"></i> Given by our pharmacist</li>
           <li><i class="fas fa-check"></i> Advice tailored to your trip</li>
           <li><i class="fas fa-check"></i> Can be combined with other travel vaccines</li>
@@ -398,8 +398,8 @@ $vaccine_name = bp_field('vaccine_name', 'Typhoid');
           </div>
         </div>
       <?php endwhile; else : $faq_num = 5; ?>
-        <div class="typhoid-faq-item"><button class="typhoid-faq-btn" onclick="toggleFAQ(this)"><span class="num">01</span><span class="text">Injection or capsules — which is better?</span><i class="fas fa-plus icon"></i></button><div class="typhoid-faq-content"><p>Protection-wise, they're about the same over 3 years, so it's really down to preference. Injection means one visit and you're done; capsules skip the needle but need three doses on alternate days.</p></div></div>
-        <div class="typhoid-faq-item"><button class="typhoid-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">When should I have it before travel?</span><i class="fas fa-plus icon"></i></button><div class="typhoid-faq-content"><p>Injection: at least 2 weeks out. Capsules: finished at least a week before you fly. Earlier is always better for immunity to fully develop.</p></div></div>
+        <div class="typhoid-faq-item"><button class="typhoid-faq-btn" onclick="toggleFAQ(this)"><span class="num">01</span><span class="text">Injection or capsules — which is better?</span><i class="fas fa-plus icon"></i></button><div class="typhoid-faq-content"><p>The injection is an option from age 2 and capsules from age 5. Our pharmacist checks your health, medicines and travel dates. If both are suitable, we can discuss your preference.</p></div></div>
+        <div class="typhoid-faq-item"><button class="typhoid-faq-btn" onclick="toggleFAQ(this)"><span class="num">02</span><span class="text">When should I have it before travel?</span><i class="fas fa-plus icon"></i></button><div class="typhoid-faq-content"><p>Injection: at least 2 weeks out. Capsules: finished at least a week before you fly. Neither option gives complete protection.</p></div></div>
         <div class="typhoid-faq-item"><button class="typhoid-faq-btn" onclick="toggleFAQ(this)"><span class="num">03</span><span class="text">Can this go with other travel vaccines?</span><i class="fas fa-plus icon"></i></button><div class="typhoid-faq-content"><p>Yes — either format can be booked alongside most other travel vaccines, Hepatitis A included.</p></div></div>
         <div class="typhoid-faq-item"><button class="typhoid-faq-btn" onclick="toggleFAQ(this)"><span class="num">04</span><span class="text">Can I relax about food and water once vaccinated?</span><i class="fas fa-plus icon"></i></button><div class="typhoid-faq-content"><p>Not quite — both options land around 50 to 80% protection, not 100%. Keep an eye on food and water hygiene regardless.</p></div></div>
         <div class="typhoid-faq-item"><button class="typhoid-faq-btn" onclick="toggleFAQ(this)"><span class="num">05</span><span class="text">What side effects come up?</span><i class="fas fa-plus icon"></i></button><div class="typhoid-faq-content"><p>Injection: temporary soreness, redness or swelling where the needle went in. Capsules: occasionally a mild stomach upset. Serious reactions are rare either way.</p></div></div>
@@ -437,7 +437,7 @@ $acuity_url_capsules  = bp_field( 'vaccine_acuity_url_capsules', 'https://app.ac
   <div class="section-container">
     <div class="typhoid-booking-header">
       <h2 class="typhoid-booking-title"><?php echo esc_html(bp_field('vaccine_booking_title', 'Book Your Typhoid Vaccination')); ?></h2>
-      <p class="typhoid-booking-desc"><?php echo esc_html(bp_field('vaccine_booking_desc', 'Choose injection or capsules, then pick a time that suits you at our Bowland clinic')); ?></p>
+      <p class="typhoid-booking-desc"><?php echo esc_html(bp_field('vaccine_booking_desc', 'Check which option is suitable, then pick a time that suits you at our Bowland clinic')); ?></p>
     </div>
 
     <?php if ( $acuity_url_injection && $acuity_url_capsules ) : ?>
@@ -481,7 +481,7 @@ $acuity_url_capsules  = bp_field( 'vaccine_acuity_url_capsules', 'https://app.ac
       </div>
 
       <h2 class="typhoid-cta-title"><?php echo esc_html(bp_field('vaccine_cta_title', "Sort Typhoid Cover Before You Travel")); ?></h2>
-      <p class="typhoid-cta-desc"><?php echo esc_html(bp_field('vaccine_cta_desc', "Book with our Wythenshawe team — injection or capsules, whichever you'd rather.")); ?></p>
+      <p class="typhoid-cta-desc"><?php echo esc_html(bp_field('vaccine_cta_desc', 'Ask our Wythenshawe team which option is suitable for you.')); ?></p>
 
       <div class="typhoid-cta-actions">
         <a href="<?php echo esc_url( at_travel_booking_url( 'v6', 'service-footer' ) ); ?>" class="cta-button primary-cta white-btn">See typhoid injection and capsule appointments</a>
