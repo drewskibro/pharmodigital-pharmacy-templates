@@ -89,7 +89,8 @@ get_header();
           </div>
           <div class="thailand-vaccine-content">
             <div class="thailand-vaccine-head">
-              <h3 class="thailand-vaccine-name"><?php echo esc_html( get_sub_field( 'name' ) ); ?></h3>
+              <?php // Let the long name break after each slash, so phones do not scroll sideways. ?>
+              <h3 class="thailand-vaccine-name"><?php echo str_replace( 'Tetanus/Diphtheria/Polio', 'Tetanus/<wbr>Diphtheria/<wbr>Polio', esc_html( get_sub_field( 'name' ) ) ); ?></h3>
               <span class="thailand-badge-<?php echo esc_attr( get_sub_field( 'badge_color' ) ); ?>"><?php echo esc_html( get_sub_field( 'badge_text' ) ); ?></span>
             </div>
             <p class="thailand-vaccine-short"><?php echo esc_html( get_sub_field( 'short_desc' ) ); ?></p>
@@ -112,7 +113,8 @@ get_header();
             <div class="thailand-vaccine-icon"><i class="<?php echo esc_attr( $vax['icon'] ); ?>"></i></div>
             <div class="thailand-vaccine-content">
               <div class="thailand-vaccine-head">
-                <h3 class="thailand-vaccine-name"><?php echo esc_html( $vax['name'] ); ?></h3>
+                <?php // Let the long name break after each slash, so phones do not scroll sideways. ?>
+                <h3 class="thailand-vaccine-name"><?php echo str_replace( 'Tetanus/Diphtheria/Polio', 'Tetanus/<wbr>Diphtheria/<wbr>Polio', esc_html( $vax['name'] ) ); ?></h3>
                 <span class="thailand-badge-<?php echo esc_attr( $vax['badge_color'] ); ?>"><?php echo esc_html( $vax['badge'] ); ?></span>
               </div>
               <?php if ( ! empty( $vax['short'] ) ) : ?><p class="thailand-vaccine-short"><?php echo esc_html( $vax['short'] ); ?></p><?php endif; ?>
