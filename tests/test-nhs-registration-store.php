@@ -14,11 +14,17 @@
  * that nobody else can do anything, and that a delete never uses the bin.
  */
 
+// The Bowland collection suite also uses the WordPress fakes below.
+if ( defined( 'BOWLAND_COLLECTION_TESTS' ) ) {
+    return;
+}
+
 $themes = array( 'denton' => 'dp', 'bowland' => 'bp' );
 
 if ( 3 === $argc && 'theme' === $argv[1] ) {
     define( 'ABSPATH', __DIR__ . '/' );
     define( 'DAY_IN_SECONDS', 86400 );
+    define( 'OBJECT', 'OBJECT' );
     define( 'HOUR_IN_SECONDS', 3600 );
     $GLOBALS['T_SLUG']   = $argv[2];
     $GLOBALS['T_PREFIX'] = $themes[ $argv[2] ];
@@ -151,7 +157,17 @@ function wp_insert_post( $args, $wp_error = false ) {
     $GLOBALS['T']['posts'][ $id ] = array_merge( $args, array( 'ID' => $id, 'post_date_gmt' => gmdate( 'Y-m-d H:i:s' ) ) );
     return $id;
 }
-function update_post_meta( $id, $key, $value ) { $GLOBALS['T']['meta'][ $id ][ $key ] = $value; }
+function update_post_meta( $id, $key, $value, $previous = '' ) {
+    $override = apply_filters( 'update_post_metadata', null, $id, $key, $value, $previous );
+    if ( null !== $override ) {
+        return (bool) $override;
+    }
+    if ( $key === ( $GLOBALS['T']['failed_key'] ?? null ) || ( ! empty( $previous ) && $previous !== get_post_meta( $id, $key, true ) ) ) {
+        return false;
+    }
+    $GLOBALS['T']['meta'][ $id ][ $key ] = $value;
+    return true;
+}
 function get_post_meta( $id, $key, $single = false ) { return isset( $GLOBALS['T']['meta'][ $id ][ $key ] ) ? $GLOBALS['T']['meta'][ $id ][ $key ] : ''; }
 /** A small WP_Query: post type, status ('any' leaves out the bin), an inclusive date_query on post_date_gmt and a NOT EXISTS meta_query. */
 function t_query_matches( $p, $q ) {
@@ -220,9 +236,22 @@ function wp_get_current_user() { return $GLOBALS['T']['user_obj']; }
 function wp_create_nonce( $action ) { return 'ok:' . $action; }
 class T_Die extends Exception {}
 function wp_die( $message ) { throw new T_Die( $message ); }
-function wp_mail( $to, $subject, $body, $headers ) { $GLOBALS['T']['mail'][] = compact( 'to', 'subject', 'body', 'headers' ); return true; }
+function wp_mail( $to, $subject, $body, $headers ) {
+    $mail = compact( 'to', 'subject', 'body', 'headers' );
+    if ( ! empty( $GLOBALS['T']['actions']['phpmailer_init'] ) ) {
+        $mailer = (object) array( 'Subject' => $subject, 'AltBody' => '' );
+        do_action_ref( 'phpmailer_init', $mailer );
+        $mail['text'] = $mailer->AltBody;
+        $GLOBALS['T']['mailer'] = $mailer;
+    }
+    $GLOBALS['T']['mail'][] = $mail;
+    return $GLOBALS['T']['mail_ok'] ?? true;
+}
 function admin_url( $path = '' ) { return 'https://example.test/wp-admin/' . $path; }
-function home_url( $path = '' ) { return 'https://example.test' . $path; }
+function home_url( $path = '' ) { return ( $GLOBALS['T']['home'] ?? 'https://example.test' ) . $path; }
+function get_page_by_path( $path, $output, $types ) {
+    return isset( $GLOBALS['T']['pages'][ $path ] ) ? (object) $GLOBALS['T']['pages'][ $path ] : null;
+}
 function wp_parse_url( $url, $component ) { return parse_url( $url, $component ); }
 function wp_next_scheduled( $hook ) { return isset( $GLOBALS['T']['events'][ $hook ] ) ? $GLOBALS['T']['events'][ $hook ]['ts'] : false; }
 function wp_schedule_event( $ts, $recurrence, $hook ) {
@@ -995,8 +1024,8 @@ function run_theme_cases( $slug, $P ) {
 
     $cases['legal pages render with no square bracket and the agreed wording'] = function () use ( $P, $root ) {
         $want = array(
-            'page-privacy-policy.php'   => array( 'privacy lead', 'Information Commission (the ICO)', 'Complaining to us first', 'id="nhs-registration-form"', 'We keep the website copy for 2 years, then review it and delete it.', 'NHS registration forms: we keep the website copy for 2 years, then review it and delete it. The email telling us a form is waiting is deleted once we have dealt with it, within 30 days.', "We use Deltera (Deltera HealthTech Ltd) to run our private clinical services. When you fill in a health questionnaire or have a private consultation, your answers and record are stored on Deltera's system, on UK servers. Only authorised staff can see them. AT Health Ltd remains responsible for your information.", '<h2>AI Website Assistant</h2>
-    <p>We switched this assistant off in November 2026. While it is off, it collects nothing.', 'Your data protection rights, and how to complain to us or to the Information Commission (the ICO), are described elsewhere in this policy.', 'Website statistics: Google Analytics keeps them for up to 14 months. Clarity keeps recordings for 30 days, and a small sample for up to 9 months.', 'Unsplash provides some of our photographs.', 'Registered office: Wilmslow Pharmacy', t_phone() ),
+            'page-privacy-policy.php'   => array( 'privacy lead', 'Information Commission (the ICO)', 'Complaining to us first', 'id="nhs-registration-form"', 'We keep the website copy for 2 years, then review it and delete it.', 'NHS registration forms: we keep the website copy for 2 years, then review it and delete it. The email telling us a form is waiting is deleted once we have dealt with it, within 30 days.', "We use Deltera (Deltera HealthTech Ltd) to run our private clinical services. When you fill in a health questionnaire or have a private consultation, your answers and record are stored on Deltera's system, on UK servers. Only authorised staff can see them. AT Health Ltd remains responsible for your information.", '<h3 id="previous-ai-assistant">Previous AI website assistant</h3>
+    <p>We switched our previous AI assistant off in November 2026. The following notice applied when it was available. If you used it and have a question about information held from that time, contact <a href="mailto:info@at-health.co.uk">info@at-health.co.uk</a>.</p>', 'Your data protection rights, and how to complain to us or to the Information Commission (the ICO), are described elsewhere in this policy.', 'Website statistics: Google Analytics keeps them for up to 14 months. Clarity keeps recordings for 30 days, and a small sample for up to 9 months.', 'Unsplash provides some of our photographs.', 'Registered office: Wilmslow Pharmacy', t_phone() ),
             'page-cookie-policy.php'    => array( $P . '_consent', 'Kept for 30 minutes.', '"Essential only" is just as easy', 'Google Maps' ),
             'page-terms-conditions.php' => array( 'id="appointments"', 'id="complaints"', 'There is no charge for cancelling or moving.', 'For private services, you pay after your appointment, at the pharmacy, for the service you receive. Nothing is paid in advance. NHS services are free, apart from any NHS prescription charge for medicines you take away, unless you are exempt.', 'If it has changed since you booked, we will tell you before your appointment starts, and you can cancel free.', 'NHS Greater Manchester Integrated Care Board', 'GB 429880260' ),
         );

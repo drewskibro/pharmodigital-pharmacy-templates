@@ -1,0 +1,69 @@
+/* The collection template loads only Bowland's local fonts and this stylesheet. */
+.collect {
+  --blue: #2a507a;
+  --green: #79bc2e;
+  --ink: #182e46;
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background: #f2f6f9;
+  font: 1rem/1.5 'DM Sans', sans-serif;
+}
+.collect *, .collect *::before, .collect *::after { box-sizing: border-box; }
+.collect [hidden] { display: none; }
+.collect h1, .collect h2, .collect p, .collect fieldset { margin: 0; }
+.collect h1, .collect h2 { font-family: 'Playfair Display', Georgia, serif; line-height: 1.15; }
+.collect h1 { font-size: clamp(2rem, 4.2vw, 3.55rem); letter-spacing: -.025em; text-wrap: balance; }
+.collect h1 span { white-space: nowrap; color: var(--blue); }
+.collect h2 { font-size: 1.65rem; }
+.collect a { color: var(--blue); text-underline-offset: .15em; font-weight: 700; }
+.collect :focus-visible { outline: 3px solid #005eb8; outline-offset: 3px; }
+.collect-brand { border-top: 5px solid var(--green); background: #fff; display: flex; justify-content: center; padding: .8rem; }
+.collect-brand a { display: flex; gap: .6rem; align-items: center; font-size: 1.2rem; text-decoration: none; }
+.collect-brand img { object-fit: contain; }
+.collect-main { display: grid; margin: 0 auto; padding: 1.6rem 1rem 3rem; gap: 1.5rem; max-width: 38rem; }
+.collect-intro, .collect-success { display: grid; gap: 1.1rem; align-content: start; }
+.collect-note { border-left: 4px solid var(--green); padding-left: 1rem; }
+.collect-note strong { display: block; margin-bottom: .25rem; color: var(--blue); }
+.collect-card { min-width: 0; background: #fff; border-radius: 1.25rem; box-shadow: 0 6px 32px #1236570f; padding: 1.25rem; }
+.collect-card h2 + p, .collect-card .collect-note + p { margin-top: .6rem; }
+.collect-card .collect-note { margin-top: 1rem; }
+.collect fieldset { border: none; padding: 0; min-width: 0; display: grid; gap: 1rem; margin-top: 1.25rem; }
+.collect-pair { display: grid; gap: 1rem; }
+.collect label { display: block; min-width: 0; font-weight: 700; }
+.collect input:not([type=checkbox]) {
+  display: block; appearance: none; width: 100%; min-width: 0; padding: .65rem;
+  background: #fff; color: var(--ink); font: 400 1rem/1.4 'DM Sans', sans-serif;
+  border: 1px solid #758697; border-radius: .5rem; min-height: 3rem; margin-top: .3rem;
+}
+.collect input::-webkit-date-and-time-value { text-align: left; }
+.collect .collect-check { display: flex; align-items: start; gap: .8rem; font-weight: 500; cursor: pointer; }
+.collect-check input { flex: none; margin: .15rem 0 0; accent-color: var(--blue); width: 1.45rem; height: 1.45rem; }
+.collect-privacy, .collect #mobile-hint { color: #43576d; font-size: .92rem; }
+.collect #mobile-hint { margin-top: -.65rem; }
+.collect button { font: 700 1.06rem/1.4 'DM Sans', sans-serif; border: 0; padding: .95rem; border-radius: 3rem; background: var(--blue); color: white; cursor: pointer; }
+.collect button:hover { background: #1b405f; }
+.collect button:disabled { background: #566978; cursor: default; }
+.collect-errors { background: #fff3f1; padding: 1rem; color: #93251e; border-left: 4px solid; margin-top: 1rem; }
+.collect-errors a { color: inherit; font-weight: 500; display: block; margin-top: .35rem; }
+.collect input[aria-invalid=true] { outline: 2px solid #93251e; }
+.collect-success { grid-column: 1 / -1; justify-self: center; max-width: 38rem; }
+.collect-kicker { color: var(--blue); font-weight: 700; }
+@media (min-width: 34rem) {
+  .collect-card { padding: 2rem; }
+  .collect-pair { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 62rem) {
+  .collect-main { grid-template-columns: 4fr 5fr; max-width: 72rem; gap: 5%; padding: 3rem 2rem; }
+  .collect-intro { padding-top: 1rem; gap: 1.6rem; font-size: 1.12rem; }
+}
+
+/* Closed preview has no controls, autofill targets or submit action. */
+.collect-preview { display: grid; grid-column: 1 / -1; justify-self: center; width: 100%; max-width: 43rem; gap: 1.1rem; }
+.collect-preview h1 { font-size: clamp(2rem, 4vw, 2.7rem); }
+.collect-preview h2 { font-size: 1.35rem; margin-top: .5rem; }
+.collect-preview .collect-note, .collect #exclusions-hint { margin-top: 0; }
+.collect-example { font-weight: 700; }
+.collect-example::after { content: ""; display: block; margin-top: .3rem; height: 2.65rem; border: 1px solid #adc0ce; background: #f2f6f9; border-radius: .5rem; }
+.collect-preview .collect-check { cursor: default; }
+.collect-preview .collect-check::before { content: ""; flex: none; margin-top: .1rem; width: 1.45rem; height: 1.45rem; background: #f2f6f9; border: 1px solid #758697; border-radius: .25rem; }

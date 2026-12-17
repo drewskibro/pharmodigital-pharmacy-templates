@@ -52,6 +52,8 @@ define( 'BP_NPREG_SETUP_ACTION', 'bp_npreg_mark_setup' );
 define( 'BP_NPREG_HOLD_ACTION', 'bp_npreg_hold' );
 define( 'BP_NPREG_DUE_VIEW', 'bp_npreg_due' );
 
+require_once __DIR__ . '/collection-registration.php';
+
 /** How long a registration is kept, in words: "2 years". */
 function bp_npreg_keep_label() {
     $years = (int) BP_NPREG_KEEP_YEARS;
@@ -323,6 +325,9 @@ function bp_npreg_help_page() {
     echo '<li>Set them up on the PMR, as you would for anyone registering in person.</li>';
     echo '<li>Press "Mark as set up". The list then shows who set them up and when.</li>';
     echo '</ol>';
+    echo '<h2>24/7 collection requests</h2>';
+    echo '<p>Check the list for new requests even if no email arrives. A 24/7 collection request never changes the NHS nomination.</p>';
+    bp_collect_staff_steps();
     echo '<p>Registrations are kept for ' . esc_html( bp_npreg_keep_label() ) . ', then reviewed by an administrator and deleted. Only administrators can delete a registration.</p>';
     echo '<p>When a registration reaches ' . esc_html( bp_npreg_keep_label() ) . ', its Status shows "Due for deletion". An administrator can press "Hold" on it to keep it off the due list while it is still needed.</p>';
     echo '</div>';
@@ -619,6 +624,10 @@ add_filter( 'wp_insert_post_data', 'bp_npreg_lock_record', 10, 2 );
 
 /** Who set a registration up and when: array( 'by' => name, 'user' => ID, 'at' => timestamp ), or null if not yet. */
 function bp_npreg_setup_record( $post_id ) {
+    $collection = get_post_meta( $post_id, '_bp_collect_setup', true );
+    if ( '' !== $collection ) {
+        return bp_collect_setup_record( $collection );
+    }
     $at = (int) get_post_meta( $post_id, '_bp_npreg_setup__at', true );
     if ( ! $at ) {
         return null;
@@ -640,7 +649,8 @@ function bp_npreg_setup_text( array $record ) {
  * can open registrations, and that the ID really is a registration. The first record stands.
  * Returns true if the registration is (now) marked as set up.
  */
-function bp_npreg_mark_setup( $post_id, $nonce ) {
+function bp_npreg_mark_setup( $post_id, $nonce, &$retry_collection = false ) {
+    $retry_collection = false;
     $post_id = (int) $post_id;
     if ( ! $post_id || ! wp_verify_nonce( (string) $nonce, BP_NPREG_SETUP_ACTION . '_' . $post_id ) ) {
         return false;
@@ -648,6 +658,14 @@ function bp_npreg_mark_setup( $post_id, $nonce ) {
     $post = get_post( $post_id );
     if ( ! $post || BP_NPREG_POST_TYPE !== $post->post_type || ! current_user_can( 'edit_post', $post_id ) ) {
         return false;
+    }
+    $answers = bp_collect_answers( $post );
+    if ( array() === $answers ) {
+        return false;
+    }
+    if ( null !== $answers ) {
+        $retry_collection = ! bp_collect_mark_setup( $post_id, wp_get_current_user() );
+        return ! $retry_collection;
     }
     if ( bp_npreg_setup_record( $post_id ) ) {
         return true;
@@ -663,7 +681,15 @@ function bp_npreg_mark_setup( $post_id, $nonce ) {
 function bp_npreg_mark_setup_handler() {
     $post_id = isset( $_POST['bp_npreg_post'] ) ? (int) $_POST['bp_npreg_post'] : 0;
     $nonce   = isset( $_POST['bp_npreg_setup_nonce'] ) ? (string) $_POST['bp_npreg_setup_nonce'] : '';
-    if ( ! bp_npreg_mark_setup( $post_id, $nonce ) ) {
+    if ( ! bp_npreg_mark_setup( $post_id, $nonce, $retry_collection ) ) {
+        if ( $retry_collection ) {
+            $url = admin_url( 'post.php?post=' . $post_id . '&action=edit' );
+            wp_die(
+                'WordPress could not confirm the setup. <strong>Do not repeat the PMR update.</strong> '
+                . '<a href="' . esc_url( $url ) . '">Reopen the collection request</a>. If it still shows New, try “Mark as set up” again in WordPress only.',
+                'Collection setup not confirmed', array( 'response' => 500 )
+            );
+        }
         wp_die( 'Sorry, this registration could not be marked as set up. Please go back, refresh the page and try again.', 'Not marked as set up', array( 'response' => 403, 'back_link' => true ) );
     }
     wp_safe_redirect( admin_url( 'post.php?post=' . $post_id . '&action=edit' ) );
@@ -702,9 +728,9 @@ add_action( 'admin_footer', 'bp_npreg_setup_form' );
 
 /* ------------------------------------------------------------------ the form handler */
 
-function bp_npreg_rate_ok() {
+function bp_npreg_rate_ok( $prefix = 'bp_npreg_rate_' ) {
     $ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? (string) $_SERVER['REMOTE_ADDR'] : '';
-    $key = 'bp_npreg_rate_' . substr( wp_hash( $ip ), 0, 20 );
+    $key = $prefix . substr( wp_hash( $ip ), 0, 20 );
     $hits = (int) get_transient( $key );
     if ( $hits >= BP_NPREG_MAX_PER_HOUR ) {
         return false;
@@ -777,19 +803,29 @@ function bp_npreg_meta_box_html( $post ) {
     if ( $hold ) {
         echo '<p><strong>' . esc_html( bp_npreg_hold_text( $hold ) ) . '.</strong> It stays off the due list until an administrator removes the hold.</p>';
     }
+    $answers = bp_collect_answers( $post );
+    $record  = bp_npreg_setup_record( $post->ID );
+    if ( null !== $answers ) {
+        echo '<h2>24/7 collection only</h2><p><strong>Do not change the NHS nomination.</strong></p>';
+        if ( ! $answers ) {
+            echo '<p><strong>Incomplete request. Do not update the PMR. Tell the pharmacist.</strong></p>';
+        } elseif ( ! $record ) {
+            bp_collect_staff_steps();
+        }
+    }
     echo '<table class="widefat striped"><tbody>';
-    foreach ( bp_npreg_fields() as $field => $label ) {
-        $value = (string) get_post_meta( $post->ID, '_bp_npreg_' . $field, true );
+    $fields = null === $answers ? bp_npreg_fields() : bp_collect_fields();
+    foreach ( $fields as $field => $label ) {
+        $value = null === $answers ? (string) get_post_meta( $post->ID, '_bp_npreg_' . $field, true ) : ( $answers[ $field ] ?? '' );
         if ( '' === $value ) {
             continue;
         }
         echo '<tr><th scope="row" style="width:38%">' . esc_html( $label ) . '</th><td>' . nl2br( esc_html( $value ) ) . '</td></tr>';
     }
     echo '</tbody></table>';
-    $record = bp_npreg_setup_record( $post->ID );
     if ( $record ) {
         echo '<p style="margin-top:1.5em"><strong>' . esc_html( bp_npreg_setup_text( $record ) ) . '.</strong></p>';
-    } elseif ( current_user_can( 'edit_post', $post->ID ) ) {
+    } elseif ( array() !== $answers && current_user_can( 'edit_post', $post->ID ) ) {
         echo '<p style="margin-top:1.5em">Once you have set them up on the PMR, press the button. '
             . '<button type="submit" form="bp-npreg-setup-form" class="button button-primary">Mark as set up</button></p>';
     }
@@ -803,7 +839,7 @@ function bp_npreg_meta_box_html( $post ) {
 function bp_npreg_columns( $columns ) {
     return array(
         'cb'              => isset( $columns['cb'] ) ? $columns['cb'] : '',
-        'title'           => 'NHS registration',
+        'title'           => 'Registration',
         'bp_npreg_status' => 'Status',
         'bp_npreg_how'    => 'Collection or delivery',
         'bp_npreg_review' => 'Review due on',
@@ -823,7 +859,17 @@ function bp_npreg_column( $column, $post_id ) {
             echo '<br><strong>Due for deletion</strong>';
         }
     } elseif ( 'bp_npreg_how' === $column ) {
-        echo esc_html( (string) get_post_meta( $post_id, '_bp_npreg_collection', true ) );
+        $answers = bp_collect_answers( $post_id );
+        if ( null === $answers ) {
+            echo esc_html( (string) get_post_meta( $post_id, '_bp_npreg_collection', true ) );
+        } else {
+            echo '<strong>24/7 collection only</strong><br>Keep the NHS nomination unchanged.';
+            if ( ! $answers ) {
+                echo '<br><strong>Incomplete. Do not update the PMR.</strong>';
+            } elseif ( ! bp_npreg_setup_record( $post_id ) && 'accepted' !== get_post_meta( $post_id, '_bp_collect_alert', true ) ) {
+                echo '<br><strong>Email alert failed. Review here.</strong>';
+            }
+        }
     } elseif ( 'bp_npreg_review' === $column ) {
         echo esc_html( bp_npreg_review_date( get_post( $post_id ) ) );
     }
