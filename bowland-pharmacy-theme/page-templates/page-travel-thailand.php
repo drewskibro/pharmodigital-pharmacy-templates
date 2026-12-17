@@ -94,6 +94,8 @@ get_header();
               if ( 'Tetanus/Diphtheria/Polio' === get_sub_field( 'name' ) && function_exists( 'bp_text_link' ) ) {
                   $linked_text = bp_text_link( $linked_text, 'Tetanus/Diphtheria/Polio', '/dtp-vaccination/' );
               }
+              // Let the long name break after each slash, so phones do not scroll sideways.
+              $linked_text = str_replace( 'Tetanus/Diphtheria/Polio', 'Tetanus/<wbr>Diphtheria/<wbr>Polio', $linked_text );
               ?>
               <h3 class="thailand-vaccine-name"><?php echo $linked_text; ?></h3>
               <span class="thailand-badge-<?php echo esc_attr( get_sub_field( 'badge_color' ) ); ?>"><?php echo esc_html( get_sub_field( 'badge_text' ) ); ?></span>
@@ -123,6 +125,8 @@ get_header();
                 if ( 'Tetanus/Diphtheria/Polio' === $vax['name'] && function_exists( 'bp_text_link' ) ) {
                     $linked_text = bp_text_link( $linked_text, 'Tetanus/Diphtheria/Polio', '/dtp-vaccination/' );
                 }
+                // Let the long name break after each slash, so phones do not scroll sideways.
+                $linked_text = str_replace( 'Tetanus/Diphtheria/Polio', 'Tetanus/<wbr>Diphtheria/<wbr>Polio', $linked_text );
                 ?>
                 <h3 class="thailand-vaccine-name"><?php echo $linked_text; ?></h3>
                 <span class="thailand-badge-<?php echo esc_attr( $vax['badge_color'] ); ?>"><?php echo esc_html( $vax['badge'] ); ?></span>

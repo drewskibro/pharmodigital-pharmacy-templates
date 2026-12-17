@@ -160,7 +160,8 @@ function check_template_links( $page, $html, $links ) {
 
             $parent_tags = 'B37' === $id ? array( 'h3' ) : array( 'p', 'li' );
             check( in_array( $anchor->parentNode->nodeName, $parent_tags, true ), "$id has the wrong parent" );
-            check( 0 === $xpath->query( 'ancestor::a | ancestor::button | *', $anchor )->length, "$id has nesting or extra markup" );
+            check( 0 === $xpath->query( 'ancestor::a | ancestor::button | .//*[not(self::wbr)]', $anchor )->length, "$id has nesting or extra markup" );
+            check( ( 'B37' === $id ? 2 : 0 ) === $xpath->query( './/wbr', $anchor )->length, "$id has the wrong number of line break points" );
             $matches++;
         }
         check( 1 === $matches, "$id did not link the exact approved words in the approved sentence to $path" );
