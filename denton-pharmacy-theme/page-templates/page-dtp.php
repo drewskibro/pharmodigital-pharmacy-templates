@@ -126,6 +126,8 @@ $vaccine_name = dp_field('vaccine_name', 'DTP');
         <h3 class="dtp-protect-subtitle"><?php echo esc_html(dp_field('vaccine_protect_subtitle', 'Check if you need a booster before travel')); ?></h3>
         <p class="dtp-protect-text"><?php echo esc_html(dp_field('vaccine_protect_text', "The combined booster protects against diphtheria, tetanus and polio. Our pharmacist can review your vaccination history and travel plans and advise whether a booster is needed.")); ?></p>
 
+        <p class="dtp-protect-text" style="margin-top: -1rem;">Read about <a class="dp-text-link" href="<?php echo esc_url( home_url( '/whooping-cough-vaccination/' ) ); ?>">whooping cough vaccination</a>.</p>
+
         <ul class="dtp-protect-features">
           <?php if (have_rows('vaccine_protect_features')) : while (have_rows('vaccine_protect_features')) : the_row(); ?>
             <li class="dtp-protect-feature">

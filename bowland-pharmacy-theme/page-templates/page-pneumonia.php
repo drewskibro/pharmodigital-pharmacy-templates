@@ -402,6 +402,9 @@ $vaccine_name = bp_field('vaccine_name', 'Pneumonia');
 <?php
 $acuity_url = bp_field( 'vaccine_acuity_url', 'https://app.acuityscheduling.com/schedule.php?owner=29286426&appointmentType=47536584&calendarID=8436365&ref=embedded_csp' );
 ?>
+<div class="section-container">
+  <p style="max-width: 800px; margin: 1.5rem auto; font-size: 1.0625rem; color: var(--text-gray); line-height: 1.7;">Read about <a class="bp-text-link" href="<?php echo esc_url( home_url( '/shingles-vaccination/' ) ); ?>">shingles vaccination</a> at Bowland Pharmacy.</p>
+</div>
 <section class="pneumonia-booking-section" id="booking-widget">
   <div class="pneumonia-booking-blob-1"></div>
   <div class="pneumonia-booking-blob-2"></div>

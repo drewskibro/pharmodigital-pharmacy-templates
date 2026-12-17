@@ -244,6 +244,7 @@ $vaccine_name = bp_field('vaccine_name', 'Japanese Encephalitis');
       </div>
       <h2 class="japaneseencephalitis-needs-title"><?php echo esc_html(bp_field('vaccine_needs_title', 'Does Your Trip Fit the Profile?')); ?></h2>
       <p class="japaneseencephalitis-needs-desc"><?php echo esc_html(bp_field('vaccine_needs_desc', 'Our pharmacist can assess your destination, length of stay, season and planned activities.')); ?></p>
+      <p class="japaneseencephalitis-needs-desc" style="margin-top: 0.75rem;">Read about <a class="bp-text-link" href="<?php echo esc_url( home_url( '/travel-thailand/' ) ); ?>">travel vaccines for Thailand</a>.</p>
     </div>
 
     <div class="japaneseencephalitis-needs-grid">

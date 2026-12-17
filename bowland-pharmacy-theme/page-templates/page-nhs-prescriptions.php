@@ -193,6 +193,7 @@ if ( $proc_title || ! empty( $proc_steps ) ) :
             <?php if ( $proc_desc ) : ?>
             <p class="npres-process-description"><?php echo esc_html( $proc_desc ); ?></p>
             <?php endif; ?>
+            <p class="npres-process-description" style="margin-top: 0.75rem;">Read about <a class="bp-text-link" href="<?php echo esc_url( home_url( '/blister-packs/' ) ); ?>">blister packs for medication</a>.</p>
         </div>
 
         <?php if ( ! empty( $proc_steps ) ) : ?>
