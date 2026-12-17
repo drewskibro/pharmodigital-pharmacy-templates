@@ -336,6 +336,7 @@ $vaccine_name = bp_field('vaccine_name', 'Malaria Prevention');
       </div>
       <h2 class="malaria-details-title"><?php echo esc_html(bp_field('vaccine_details_title', 'How the Consultation Works')); ?></h2>
       <p class="malaria-details-desc"><?php echo esc_html(bp_field('vaccine_details_desc', 'A relaxed visit to our Wythenshawe pharmacy')); ?></p>
+      <p class="malaria-details-desc" style="margin-top: 0.75rem;">Read about <a class="bp-text-link" href="<?php echo esc_url( home_url( '/travel-thailand/' ) ); ?>">vaccinations for Thailand</a>.</p>
     </div>
 
     <div class="malaria-details-grid">

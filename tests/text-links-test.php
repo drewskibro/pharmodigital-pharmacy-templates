@@ -136,7 +136,15 @@ function check_template_links( $page, $html, $links ) {
     $document->loadHTML( '<meta charset="UTF-8">' . $html, LIBXML_NOERROR | LIBXML_NOWARNING | LIBXML_NONET );
     $xpath = new DOMXPath( $document );
     $anchors = $xpath->query( "//a[@class='$prefix-text-link']" );
-    check( count( $links ) === $anchors->length, "$page rendered {$anchors->length} approved links, expected " . count( $links ) );
+    // A page can also carry approved new sentences, each with its own link.
+    $new_sentences = require __DIR__ . '/new-sentences.php';
+    $expected_total = count( $links );
+    foreach ( $new_sentences[$page] ?? array() as $id => list( $sentence, $words, $path ) ) {
+        $new_anchor = $xpath->query( "//p[.='$sentence']/a[@class='$prefix-text-link' and @href='" . home_url( $path ) . "' and .='$words']" );
+        check( 1 === $new_anchor->length, "$page did not render the new sentence $id once" );
+        $expected_total++;
+    }
+    check( $expected_total === $anchors->length, "$page rendered {$anchors->length} approved links, expected $expected_total" );
 
     foreach ( $links as $id => list( $words, $path, $sentence ) ) {
         $matches = 0;

@@ -134,12 +134,13 @@ $vaccine_name = bp_field('vaccine_name', 'Hepatitis A');
               <div class="text">
                 <strong><?php echo esc_html(get_sub_field('title')); ?></strong>
                 <p><?php echo esc_html(get_sub_field('description')); ?></p>
+                <?php if ( 'Dose One, Then a Top-Up' === get_sub_field( 'title' ) ) : ?><p style="margin-top: 0.75rem;">Read <a class="bp-text-link" href="<?php echo esc_url( home_url( '/health-hub/how-long-do-travel-vaccinations-last/' ) ); ?>">how long travel vaccinations last</a>.</p><?php endif; ?>
               </div>
             </li>
           <?php endwhile; else : ?>
             <li class="hepatitisa-protect-feature">
               <div class="icon"><i class="fas fa-syringe"></i></div>
-              <div class="text"><strong>Dose One, Then a Top-Up</strong><p>The first dose covers you for about a year; the booster stretches that out to 25 years.</p></div>
+              <div class="text"><strong>Dose One, Then a Top-Up</strong><p>The first dose covers you for about a year; the booster stretches that out to 25 years.</p><p style="margin-top: 0.75rem;">Read <a class="bp-text-link" href="<?php echo esc_url( home_url( '/health-hub/how-long-do-travel-vaccinations-last/' ) ); ?>">how long travel vaccinations last</a>.</p></div>
             </li>
             <li class="hepatitisa-protect-feature">
               <div class="icon"><i class="fas fa-clock"></i></div>

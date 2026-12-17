@@ -29,6 +29,8 @@ get_header();
           <?php echo esc_html( bp_field( 'ke_hero_description', 'Expert advice and vaccinations for your Kenya safari or holiday. Yellow Fever, Malaria, and more. Get protected with ' . bp_pharmacy_name() . '\'s specialists.' ) ); ?>
         </p>
 
+        <p class="kenya-hero-description" style="margin-top: -1.5rem;">Check <a class="bp-text-link" href="<?php echo esc_url( home_url( '/health-hub/the-ultimate-pre-travel-health-checklist/' ) ); ?>">which travel vaccines are free on the NHS</a> before you book.</p>
+
         <div class="kenya-hero-actions">
           <a href="<?php echo esc_url( bp_field( 'ke_hero_cta_url', bp_booking_url() ) ); ?>" class="cta-button primary-cta kenya-hero-btn-primary">
             <?php echo esc_html( bp_field( 'ke_hero_cta_text', 'Book Kenya Consultation' ) ); ?>

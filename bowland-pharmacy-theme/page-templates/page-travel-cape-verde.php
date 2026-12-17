@@ -102,6 +102,7 @@ get_header();
             </div>
             <p class="capeverde-vaccine-short"><?php echo esc_html( get_sub_field( 'short_desc' ) ); ?></p>
             <p class="capeverde-vaccine-desc"><?php echo esc_html( get_sub_field( 'description' ) ); ?></p>
+            <?php if ( 'Yellow Fever' === get_sub_field( 'name' ) ) : ?><p class="capeverde-vaccine-desc" style="margin-top: 0.75rem;">Already had the jab? Read <a class="bp-text-link" href="<?php echo esc_url( home_url( '/health-hub/how-long-does-yellow-fever-vaccine-last/' ) ); ?>">how long the yellow fever vaccine lasts</a>.</p><?php endif; ?>
           </div>
         </div>
       <?php endwhile; else : ?>
@@ -125,6 +126,7 @@ get_header();
               </div>
               <p class="capeverde-vaccine-short"><?php echo esc_html( $vax['short'] ); ?></p>
               <p class="capeverde-vaccine-desc"><?php echo esc_html( $vax['desc'] ); ?></p>
+              <?php if ( 'Yellow Fever' === $vax['name'] ) : ?><p class="capeverde-vaccine-desc" style="margin-top: 0.75rem;">Already had the jab? Read <a class="bp-text-link" href="<?php echo esc_url( home_url( '/health-hub/how-long-does-yellow-fever-vaccine-last/' ) ); ?>">how long the yellow fever vaccine lasts</a>.</p><?php endif; ?>
             </div>
           </div>
         <?php endforeach; ?>

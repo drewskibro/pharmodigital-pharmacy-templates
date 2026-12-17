@@ -382,6 +382,7 @@ $vaccine_name = bp_field('vaccine_name', 'Typhoid');
         <span class="section-badge-text"><?php echo esc_html(bp_field('vaccine_faq_badge', 'TYPHOID FAQs')); ?></span>
       </div>
       <h2 class="typhoid-faq-title"><?php echo esc_html(bp_field('vaccine_faq_title', 'Common Questions')); ?></h2>
+      <p class="typhoid-details-desc">Read <a class="bp-text-link" href="<?php echo esc_url( home_url( '/health-hub/how-long-do-travel-vaccinations-last/' ) ); ?>">how long travel vaccines last</a>.</p>
     </div>
 
     <div class="typhoid-faq-list">

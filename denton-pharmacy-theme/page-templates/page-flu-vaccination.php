@@ -216,6 +216,10 @@ $cta_badges = array( 'Free if eligible', 'Walk-in welcome', 'NHS & private' );
             </div>
             <?php endforeach; ?>
         </div>
+        <div style="max-width: 800px; margin: 1.5rem auto 0; color: var(--text-gray); line-height: 1.7;">
+            <p>Read about <a class="dp-text-link" href="<?php echo esc_url( home_url( '/shingles-vaccination/' ) ); ?>">shingles vaccination</a> at Denton Pharmacy.</p>
+            <p style="margin-top: 0.75rem;">Read about <a class="dp-text-link" href="<?php echo esc_url( home_url( '/whooping-cough-vaccination/' ) ); ?>">whooping cough vaccination in Denton</a>.</p>
+        </div>
     </div>
 </section>
 
