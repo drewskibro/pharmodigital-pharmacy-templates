@@ -4,6 +4,19 @@
 function get_header() {}
 function get_footer() {}
 function add_filter() {}
+function get_template_part() {}
+function wp_nonce_field() {}
+function wp_reset_postdata() {}
+function is_page() { return false; }
+function do_shortcode() { return ''; }
+function wp_get_attachment_image_url() { return home_url( '/test-image.jpg' ); }
+function get_theme_file_uri( $path ) { return home_url( '/' . $path ); }
+function content_url( $path ) { return home_url( '/wp-content' . $path ); }
+function untrailingslashit( $path ) { return rtrim( $path, '/\\' ); }
+function wp_kses_post( $text ) { return strip_tags( $text, '<a><strong>' ); }
+function dp_npreg_keep_label() { return '2 years'; }
+function bp_npreg_keep_label() { return '2 years'; }
+function get_field( $name ) { return $GLOBALS['test_fields'][$name] ?? null; }
 function dp_phone() { return '0161 496 0000'; }
 function bp_phone() { return '0161 496 0000'; }
 function dp_phone_link() { return '01614960000'; }
@@ -16,6 +29,11 @@ function dp_booking_url() { return home_url( '/book-appointment/' ); }
 function bp_booking_url() { return home_url( '/book-appointment/' ); }
 function bp_yellow_fever_booking_url() { return bp_booking_url(); }
 function add_query_arg( $key, $value, $url ) { return $url . '?' . http_build_query( array( $key => $value ) ); }
+
+class WP_Query {
+    public function __construct( $args ) {}
+    public function have_posts() { return false; }
+}
 
 function home_url( $path = '' ) { return 'https://pharmacy.example.test' . $path; }
 function esc_html( $value ) { return htmlspecialchars( (string) $value, ENT_QUOTES, 'UTF-8', false ); }
@@ -141,6 +159,12 @@ $fields_by_page = array(
     'denton/flu-vaccination' => array( 'flu_hero_description' => 'Saved flu introduction.' ),
 );
 
+// These sections print only when the field is saved, as it is on the live page.
+$needed_fields = array(
+    'bowland/nhs-prescriptions' => array( 'np_process_title' => 'Saved steps title' ),
+    'denton/nhs-prescriptions' => array( 'np_hero_description' => 'Saved introduction.' ),
+);
+
 set_error_handler( static function ( $severity, $message, $file, $line ) {
     throw new ErrorException( $message, 0, $severity, $file, $line );
 } );
@@ -154,12 +178,10 @@ try {
     $total = array_sum( array_map( 'count', $sentences_by_page ) );
     check( $total >= 13, 'The 13 sentences of 17 December 2026 must stay in the list' );
     foreach ( $sentences_by_page as $page => $sentences ) {
-        // The NHS prescriptions steps section prints only when its title is saved, as it is on the live page.
-        $needed = 'bowland/nhs-prescriptions' === $page ? array( 'np_process_title' => 'Saved steps title' ) : array();
-        check_sentences( $page, render_template( $page, $needed, array() ), $sentences, 'defaults' );
+        check_sentences( $page, render_template( $page, $needed_fields[$page] ?? array(), array() ), $sentences, 'defaults' );
 
         $saved_rows = $rows_by_page[$page] ?? array();
-        $html = render_template( $page, $fields_by_page[$page] ?? array(), $saved_rows );
+        $html = render_template( $page, $fields_by_page[$page] ?? $needed_fields[$page] ?? array(), $saved_rows );
         foreach ( $saved_rows as $repeater => $entries ) {
             check( count( $entries ) === ( $GLOBALS['test_repeater_offsets'][$repeater] ?? 0 ), "$page did not render the saved $repeater fixture" );
         }
