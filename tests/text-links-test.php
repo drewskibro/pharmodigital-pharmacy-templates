@@ -335,6 +335,14 @@ try {
         }
     }
 
+    // This long name must be able to break after each slash, or phones scroll sideways.
+    foreach ( array( 'bowland/travel-india' => 'in_vaccinations', 'denton/travel-india' => 'in_vaccinations', 'bowland/travel-thailand' => 'td_vaccinations', 'denton/travel-thailand' => 'td_vaccinations' ) as $page => $field ) {
+        foreach ( array( array( $field => array( vaccine_row( 'Tetanus/Diphtheria/Polio', 'Saved advice.' ) ) ), array() ) as $vaccines ) {
+            $html = render_template( $page, array(), $vaccines );
+            check( 1 === substr_count( $html, 'Tetanus/<wbr>Diphtheria/<wbr>Polio' ) && false === strpos( $html, 'Tetanus/Diphtheria/Polio' ), "$page heading cannot break on a phone" );
+        }
+    }
+
     $image_steps = $rows['denton/ear-wax-removal'];
     $image_steps['ew_process_steps'] = array( $image_steps['ew_process_steps'][1] + array( 'image' => 123 ) );
     check_template_links( 'denton/ear-wax-removal', render_template( 'denton/ear-wax-removal', array(), $image_steps ), $links['denton/ear-wax-removal'] );
