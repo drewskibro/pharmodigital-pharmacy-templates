@@ -625,6 +625,7 @@ $pharmacy_town     = bp_option( 'pharmacy_town', 'Wythenshawe' );
       </div>
       <h2 class="travel-booking-title">Book Your Travel Health Appointment</h2>
       <p class="travel-booking-subtitle">Choose a time below and book your travel consultation directly.</p>
+      <p class="travel-booking-subtitle"><strong>Cholera and dengue vaccinations are enquiries only.</strong> Please do not select either vaccination in the calendar, even if it appears. <a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact the pharmacy</a> for advice.</p>
     </div>
     <div class="booking-calendar-wrapper">
       <iframe

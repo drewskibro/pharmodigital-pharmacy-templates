@@ -104,6 +104,9 @@ get_header();
     <div class="book-amelia-header">
       <h2 class="book-amelia-title"><?php echo esc_html(bp_field('book_amelia_title', 'Select Your Appointment Time')); ?></h2>
       <p class="book-amelia-description"><?php echo esc_html(bp_field('book_amelia_description', 'Choose a convenient time with our Bowland healthcare team')); ?></p>
+      <?php if ( '' === $travel_route ) : ?>
+        <p class="book-amelia-description"><strong>Cholera and dengue vaccinations are enquiries only.</strong> Please do not select either vaccination in the calendar, even if it appears. <a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact the pharmacy</a> for advice.</p>
+      <?php endif; ?>
     </div>
 
     <div class="book-amelia-container">
