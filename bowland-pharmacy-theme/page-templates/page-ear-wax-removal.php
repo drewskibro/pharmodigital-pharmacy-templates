@@ -119,7 +119,7 @@ get_header();
       <?php
       $stats = array(
         array( 'icon' => 'ew_stat_1_icon', 'number' => 'ew_stat_1_number', 'label' => 'ew_stat_1_label', 'def_icon' => 'fas fa-tag', 'def_number' => '£60', 'def_label' => 'Both Ears' ),
-        array( 'icon' => 'ew_stat_2_icon', 'number' => 'ew_stat_2_number', 'label' => 'ew_stat_2_label', 'def_icon' => 'fas fa-clock', 'def_number' => '30 mins', 'def_label' => 'Treatment Time' ),
+        array( 'icon' => 'ew_stat_2_icon', 'number' => 'ew_stat_2_number', 'label' => 'ew_stat_2_label', 'def_icon' => 'fas fa-clock', 'def_number' => '30–45 mins', 'def_label' => 'Removal appointment' ),
         array( 'icon' => 'ew_stat_3_icon', 'number' => 'ew_stat_3_number', 'label' => 'ew_stat_3_label', 'def_icon' => 'fas fa-check-circle', 'def_number' => '£40', 'def_label' => 'One ear' ),
         array( 'icon' => 'ew_stat_4_icon', 'number' => 'ew_stat_4_number', 'label' => 'ew_stat_4_label', 'def_icon' => 'fas fa-calendar-check', 'def_number' => 'Same Day', 'def_label' => 'Appointments' ),
       );
@@ -779,6 +779,7 @@ $earwax_previous_children_answer = 'Yes, we treat patients of all ages at our Wy
 </section>
 
 <!-- Booking Calendar (Acuity) -->
+<?php $earwax_calendar_url = 'https://app.acuityscheduling.com/schedule.php?owner=29286426&calendarID=8436365&appointmentType=category:Ear%20Clinic'; ?>
 <section id="ear-wax-calendar" class="earwax-booking-section">
   <div class="section-container">
     <div class="earwax-booking-header">
@@ -793,10 +794,15 @@ $earwax_previous_children_answer = 'Yes, we treat patients of all ages at our Wy
       </div>
       <h2 class="earwax-booking-title">Book Your Ear Wax Removal Appointment</h2>
       <p class="earwax-booking-subtitle"><?php echo esc_html( $earwax_age_note ); ?> Choose a time below and book your microsuction appointment directly.</p>
+      <?php if ( is_page( 14 ) ) : ?>
+        <p class="earwax-booking-fallback">
+          Calendar not loading? <a href="<?php echo esc_url( $earwax_calendar_url ); ?>">Open the Bowland Ear Clinic calendar</a>.
+        </p>
+      <?php endif; ?>
     </div>
     <div class="booking-calendar-wrapper">
       <iframe
-        src="https://app.acuityscheduling.com/schedule.php?owner=29286426&amp;calendarID=8436365&amp;appointmentType=category:Ear%20Clinic&amp;ref=embedded_csp"
+        src="<?php echo esc_url( $earwax_calendar_url . '&ref=embedded_csp' ); ?>"
         title="Schedule Appointment"
         allow="payment"></iframe>
     </div>

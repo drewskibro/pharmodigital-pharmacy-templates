@@ -1569,6 +1569,12 @@
   scroll-margin-top: var(--nav-height);
 }
 
+@media (max-width: 360px) {
+  .page-id-14 .earwax-booking-section {
+    padding-top: 3.5rem;
+  }
+}
+
 @media (min-width: 1024px) {
   .earwax-booking-section {
     padding: 6rem 0;
@@ -1601,4 +1607,16 @@
   color: var(--text-gray);
   line-height: 1.6;
   margin: 0;
+}
+
+.earwax-booking-fallback {
+  color: var(--text-gray);
+  margin: 0.75rem 0 0;
+}
+
+.earwax-booking-fallback a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
