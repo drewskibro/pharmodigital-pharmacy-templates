@@ -42,10 +42,39 @@ function at_nomination_start_coverage() {
     }
 }
 
+// December keeps its original link. Only the calendar suffix changes on later copies.
+function at_nomination_month_ref($when) {
+    $month = $when->setTimezone(new DateTimeZone('Europe/London'))->format('Ym');
+    if ($month < '202612') {
+        return '';
+    }
+    return at_nomination_config()['at_ref'] . ($month === '202612' ? '' : $month);
+}
+
+function at_nomination_known_ref($ref) {
+    $base = at_nomination_config()['at_ref'];
+    if ($ref === $base) {
+        return true;
+    }
+    if (!is_string($ref) || substr($ref, 0, strlen($base)) !== $base) {
+        return false;
+    }
+    $month = substr($ref, strlen($base));
+    return preg_match('/^[0-9]{4}(0[1-9]|1[0-2])$/D', $month) && $month >= '202701'
+        && $month <= (new DateTimeImmutable('now', new DateTimeZone('Europe/London')))->format('Ym');
+}
+
 function at_nomination_capture($post_id, $ref, $consent) {
     $config = at_nomination_config();
-    if ('yes' !== $consent || $ref !== $config['at_ref'] || !$post_id
+    if ('yes' !== $consent || !is_string($ref) || $ref === '' || !$post_id
         || get_post_type($post_id) !== $config['type'] || 'private' !== get_post_status($post_id)) {
+        return false;
+    }
+    // The server checks both the current month and the timestamp of the private save.
+    $received = get_post_field('post_date_gmt', $post_id, 'raw');
+    $saved = DateTimeImmutable::createFromFormat('!Y-m-d H:i:s', (string) $received, new DateTimeZone('UTC'));
+    if (!$saved || $saved->format('Y-m-d H:i:s') !== $received
+        || $ref !== at_nomination_month_ref($saved) || $ref !== at_nomination_month_ref(new DateTimeImmutable())) {
         return false;
     }
     // The code is only written with explicit consent to the version 1 wording.
@@ -64,7 +93,7 @@ function at_nomination_editable($post_id) {
     return $post_id && get_post_type($post_id) === $config['type']
         && get_post_status($post_id) === 'private'
         && current_user_can('edit_post', $post_id)
-        && get_post_meta($post_id, '_at_nomination_consent_v1', true) === $config['at_ref'];
+        && at_nomination_known_ref(get_post_meta($post_id, '_at_nomination_consent_v1', true));
 }
 
 function at_nomination_choices($allow_new) {
@@ -225,10 +254,54 @@ function at_nomination_totals($from, $today, $rows) {
     );
 }
 
-function at_nomination_report() {
+/** Split crossing weeks at London month boundaries, retaining their original Monday. */
+function at_nomination_months($from, $today, $rows) {
+    $tz = new DateTimeZone('Europe/London');
+    $start = DateTimeImmutable::createFromFormat('!Y-m-d', (string) $from, $tz);
+    if (!$start || $start->format('Y-m-d') !== $from || $from < '2026-12-18'
+        || $start > $today->modify('+1 day') || !is_array($rows)) {
+        return null;
+    }
+    $by_ref = array();
+    foreach ($rows as $row) {
+        if (!is_string($row['at_ref'] ?? null) || (int) $row['copies'] !== 1) {
+            return null;
+        }
+        $by_ref[$row['at_ref']][] = $row;
+    }
+    $months = array();
+    for ($month = new DateTimeImmutable('2026-12-01', $tz); $month <= $today; $month = $month->modify('+1 month')) {
+        $ref = at_nomination_month_ref($month);
+        $first = max($start, $month);
+        $end = min($month->modify('+1 month'), $today);
+        $weeks = array();
+        if ($first < $end) {
+            // Receipts outside this code's calendar month never roll into a different copy.
+            $part = at_nomination_totals($first->format('Y-m-d'), $end, $by_ref[$ref] ?? array());
+            if ($part === null) {
+                return null;
+            }
+            $weeks = $part['weeks'];
+        }
+        $months[] = array('month' => $month->format('Y-m'), 'at_ref' => $ref, 'weeks' => $weeks);
+    }
+    $config = at_nomination_config();
+    return array(
+        'version' => 2, 'branch' => $config['branch'], 'campaign_id' => $config['campaign_id'],
+        'as_of' => $today->format('Y-m-d'), 'coverage_start' => $from,
+        'coverage_end' => $today->modify('-1 day')->format('Y-m-d'), 'months' => $months,
+    );
+}
+
+function at_nomination_report($request = null) {
     global $wpdb;
     if (!at_nomination_report_allowed()) {
         return new WP_Error('forbidden', 'Access denied.', array('status' => 403));
+    }
+    $query = $request ? $request->get_query_params() : array();
+    $monthly = isset($query['series']);
+    if ($monthly && $query['series'] !== 'months') {
+        return new WP_Error('invalid_series', 'Unknown report series.', array('status' => 400));
     }
     $config = at_nomination_config();
     $ref = $config['at_ref'];
@@ -238,19 +311,27 @@ function at_nomination_report() {
     if (is_string($from) && !get_option('at_nomination_gap_' . $ref)) {
         // Group by the private request in SQL. Never select the applicant's details.
         // A duplicate metadata row is an integrity error, not another conversion.
+        $match = $monthly ? 'LIKE' : '=';
+        $pattern = $monthly ? $wpdb->esc_like($ref) . '%' : $ref;
         $sql = $wpdb->prepare(
-            "SELECT p.post_date_gmt AS received, MAX(o.meta_value) AS outcome,
+            "SELECT p.post_date_gmt AS received, MAX(c.meta_value) AS at_ref, MAX(o.meta_value) AS outcome,
                     MAX(s.meta_value) AS setup, COUNT(*) AS copies
              FROM {$wpdb->posts} p
              INNER JOIN {$wpdb->postmeta} c ON c.post_id=p.ID AND c.meta_key='_at_nomination_consent_v1'
              LEFT JOIN {$wpdb->postmeta} o ON o.post_id=p.ID AND o.meta_key='_at_nomination_outcome'
              LEFT JOIN {$wpdb->postmeta} s ON s.post_id=p.ID AND s.meta_key=%s
-             WHERE p.post_type=%s AND p.post_status='private' AND c.meta_value=%s
-             GROUP BY p.ID, p.post_date_gmt", $config['setup'], $config['type'], $ref
+             WHERE p.post_type=%s AND p.post_status='private' AND c.meta_value {$match} %s
+             GROUP BY p.ID, p.post_date_gmt", $config['setup'], $config['type'], $pattern
         );
         $rows = $wpdb->get_results($sql, ARRAY_A);
         if (!$wpdb->last_error) {
-            $data = at_nomination_totals($from, $today, $rows);
+            $data = $monthly ? at_nomination_months($from, $today, $rows) : at_nomination_totals($from, $today, $rows);
+            foreach ($data['months'] ?? array() as $month) {
+                if (get_option('at_nomination_gap_' . $month['at_ref'])) {
+                    $data = null;
+                    break;
+                }
+            }
         }
     }
     if ($data === null) {

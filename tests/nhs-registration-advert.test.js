@@ -18,7 +18,10 @@ for (const [branch, prefix, code, advert] of branches) {
   const full = direct + '&utm_campaign=120249733230690408&utm_content=' + advert + '&utm_medium=paid_social';
 
   // Run the deployed form script against a tiny synthetic form and an isolated request sink.
-  function visit(search, supportParams = true) {
+  function visit(search, supportParams = true, instant = '2026-12-18T12:00:00Z') {
+    class Clock extends Date {
+      constructor(...args) { super(...(args.length ? args : [instant])); }
+    }
     let send;
     const sent = [];
     const container = { hidden: true };
@@ -40,13 +43,14 @@ for (const [branch, prefix, code, advert] of branches) {
       open(method, url) { assert.equal(method, 'POST'); assert.equal(url, config.ajaxurl); }
       send(body) { sent.push(body.fields); }
     }
-    vm.runInNewContext(source, { document, window, URLSearchParams: supportParams ? URLSearchParams : undefined, FormData, XMLHttpRequest });
+    vm.runInNewContext(source, { document, window, Date: Clock, URLSearchParams: supportParams ? URLSearchParams : undefined, FormData, XMLHttpRequest });
     assert.equal(sent.length, 0);
     assert.equal(choice.checked, false);
     assert.equal(container.hidden, info.hidden);
     return {
       visible: !container.hidden && !choice.disabled,
-      submit(checked, newSearch = search) {
+      submit(checked, newSearch = search, at = instant) {
+        instant = at;
         window.location.search = newSearch;
         choice.checked = checked;
         send({ preventDefault() {} });
@@ -75,6 +79,46 @@ for (const [branch, prefix, code, advert] of branches) {
       assert.equal(page.visible, true);
       assert.deepEqual(page.submit(false), []);
       assert.deepEqual(visit(query).submit(true), [['at_ref', code], ['at_measure', 'yes']]);
+    }
+  });
+
+  test(branch + ' uses the London calendar month and sends no other advertising details', () => {
+    const zero = '2027-01-01T00:00:00Z';
+    const january = full.replace(code, code + '202701').replace(advert, '120249733230990408');
+    for (const source of ['fb', 'ig']) {
+      const query = january + '&utm_source=' + source + '&fbclid=ignored&at_measure=yes';
+      const page = visit(query, true, zero);
+      assert.equal(page.visible, true);
+      assert.deepEqual(page.submit(false), []);
+      assert.deepEqual(visit(query, true, zero).submit(true), [['at_ref', code + '202701'], ['at_measure', 'yes']]);
+      assert.deepEqual(visit(query, true, zero).submit(true, query, '2027-02-01T00:00:00Z'), []);
+      assert.deepEqual(visit(query, true, zero).submit(true, query + '&utm_source=fb'), []);
+      assert.equal(visit(query, true, '2026-12-31T23:59:59Z').visible, false);
+      const april = query.replace('202701', '202704');
+      assert.equal(visit(april, true, '2027-03-31T22:59:59Z').visible, false);
+      assert.equal(visit(april, true, '2027-03-31T23:00:00Z').visible, true);
+    }
+  });
+
+  test(branch + ' ignores inactive codes, missing campaign fields and reused December identifiers', () => {
+    const fresh = '120249733230990408';
+    const query = full.replace(code, code + '202701').replace(advert, fresh) + '&utm_source=fb';
+    const options = [
+      direct, full, direct + '202701', query.replace('202701', '202702'), query.replace('202701', '202612'),
+      query.replace('202701', '202713'), query.replace('202701', '20271'), query.replace(code, 'r27w'),
+      query.replace('&utm_source=fb', ''), query.replace('&utm_medium=paid_social', ''), query.replace('paid_social', 'cpc'),
+      query.replace('source=fb', 'source=other'), query.replace('&utm_campaign=120249733230690408', ''),
+      query.replace('120249733230690408', '999999'), query.replace('&utm_content=' + fresh, ''),
+      query + '&utm_source=fb', query + '&utm_campaign[]=123', query + '&utm_content%5B0%5D=123',
+      query + '&utm_content=' + fresh, query + '&at_ref=' + code + '202701',
+      ...[advert, '120249733230710408', '120249733230690408',
+        '0123456789', '12345', '1234567890123456789012345', '1234567x', '{{ad.id}}']
+        .map(id => query.replace(fresh, id))
+    ];
+    for (const url of options) {
+      const page = visit(url, true, '2027-01-15T12:00:00Z');
+      assert.equal(page.visible, false, url);
+      assert.deepEqual(page.submit(true), [], url);
     }
   });
 
