@@ -360,6 +360,10 @@ function t_keep_seconds() {
 }
 
 function t_admin_caps() { return array( 'read' => true, 'manage_options' => true, 'edit_posts' => true ); }
+function t_measurement_code( $prefix ) {
+    $month = ( new DateTimeImmutable( 'today', new DateTimeZone( 'Europe/London' ) ) )->format( 'Ym' );
+    return ( 'bp' === $prefix ? 'r27b' : 'r27d' ) . ( '202612' === $month ? '' : $month );
+}
 function t_branch_caps() { return get_role( constant( strtoupper( $GLOBALS['T_PREFIX'] ) . '_NPREG_ROLE' ) )->capabilities; }
 
 /* ======================================================================= cases */
@@ -661,7 +665,7 @@ function run_theme_cases( $slug, $P ) {
     };
 
     $cases['measurement is separate from registration, requires the matching code and explicit consent'] = function () use ( $P ) {
-        $code = 'bp' === $P ? 'r27b' : 'r27d';
+        $code = t_measurement_code( $P );
         list( $ok ) = t_submit( t_good_post() );
         t_assert( $ok, 'plain registration succeeds' );
         $baseline = $GLOBALS['T']['meta'][100];
@@ -674,6 +678,9 @@ function run_theme_cases( $slug, $P ) {
             array( 'at_ref' => 'r27w', 'at_measure' => 'yes' ),
             array( 'at_ref' => 'bp' === $P ? 'r27d' : 'r27b', 'at_measure' => 'yes' ),
             array( 'at_ref' => $code . ' ', 'at_measure' => 'yes' ),
+            array( 'at_ref' => substr( $code, 0, 4 ) . '202612', 'at_measure' => 'yes' ),
+            array( 'at_ref' => substr( $code, 0, 4 ) . '202713', 'at_measure' => 'yes' ),
+            array( 'at_ref' => substr( $code, 0, 4 ) . '209912', 'at_measure' => 'yes' ),
             array( 'at_ref' => $code, 'at_measure' => 'no', 'at_outcome' => 'verified_new' ),
         ) as $extra ) {
             t_reset();
@@ -684,7 +691,7 @@ function run_theme_cases( $slug, $P ) {
 
     $cases['only staff can confirm a new nomination and setup replays cannot change it'] = function () use ( $P, $C ) {
         do_action( 'init' );
-        $code = 'bp' === $P ? 'r27b' : 'r27d';
+        $code = t_measurement_code( $P );
         $extra = array( 'at_ref' => $code, 'at_measure' => 'yes', 'at_outcome' => 'verified_new', 'fbclid' => 'discard_this_click' );
         list( $ok, $message ) = t_submit( t_good_post( $extra ) );
         t_assert( $ok, 'agreed registration succeeds' );
@@ -732,7 +739,7 @@ function run_theme_cases( $slug, $P ) {
         do_action( 'init' );
         $GLOBALS['T']['user_caps'] = t_branch_caps();
         foreach ( array( 'duplicate', 'other', 'withdraw' ) as $outcome ) {
-            list( $ok ) = t_submit( t_good_post( array( 'at_ref' => 'bp' === $P ? 'r27b' : 'r27d', 'at_measure' => 'yes' ) ) );
+            list( $ok ) = t_submit( t_good_post( array( 'at_ref' => t_measurement_code( $P ), 'at_measure' => 'yes' ) ) );
             t_assert( $ok, 'registration successful' );
             $id = $GLOBALS['T']['next_id'] - 1;
             $nonce = wp_create_nonce( 'at_nomination_outcome_' . $id );
@@ -753,6 +760,55 @@ function run_theme_cases( $slug, $P ) {
             $expected = 'withdraw' === $outcome ? '' : $outcome;
             t_assert( $expected === get_post_meta( $id, '_at_nomination_outcome', true ), 'later setup cannot overwrite an earlier decision' );
         }
+    };
+
+    $cases['monthly reports split each London week and retain the original request date'] = function () use ( $P, $slug ) {
+        $base = 'bp' === $P ? 'r27b' : 'r27d';
+        $tz = new DateTimeZone( 'Europe/London' );
+        $today = new DateTimeImmutable( '2027-04-06', $tz );
+        $row = function ( $ref, $stamp, $outcome = 'verified_new', $setup = 1 ) {
+            return array( 'at_ref' => $ref, 'received' => $stamp, 'outcome' => $outcome, 'setup' => $setup, 'copies' => 1 );
+        };
+        $rows = array(
+            $row( $base, '2026-12-29 23:59:59' ), // Before coverage.
+            $row( $base, '2026-12-31 23:59:59', 'verified_new', strtotime( '2027-02-10 UTC' ) ),
+            $row( $base, '2027-01-01 00:00:00' ), // Expired code.
+            $row( $base . '202701', '2026-12-31 23:59:59' ), // Future code.
+            $row( $base . '202701', '2027-01-01 00:00:00', 'already' ),
+            $row( $base . '202701', '2027-01-03 23:59:59', 'duplicate' ),
+            $row( $base . '202701', '2027-01-04 00:00:00', 'verified_new', 0 ),
+            $row( $base . '202701', '2027-01-31 23:59:59', 'other' ),
+            $row( 'r27w202702', '2027-02-15 12:00:00' ),
+            $row( $base . '202703', '2027-03-31 22:59:59', null ),
+            $row( $base . '202704', '2027-03-31 23:00:00' ),
+            $row( $base . '202704', '2027-04-05 23:00:00' ), // Open London day.
+        );
+        $report = at_nomination_months( '2026-12-30', $today, $rows );
+        $months = $report['months'];
+        t_assert( 2 === $report['version'] && $slug === $report['branch'] && '120249733230690408' === $report['campaign_id'], 'branch and campaign' );
+        t_assert( '2027-04-06' === $report['as_of'] && '2027-04-05' === $report['coverage_end'], 'ends yesterday' );
+        t_assert( array( '2026-12', '2027-01', '2027-02', '2027-03', '2027-04' ) === array_column( $months, 'month' ), 'no missing months' );
+        t_assert( array( $base, $base . '202701', $base . '202702', $base . '202703', $base . '202704' ) === array_column( $months, 'at_ref' ), 'canonical codes' );
+        t_assert( '2026-12-28' === $months[0]['weeks'][0]['week_start'] && '2026-12-28' === $months[1]['weeks'][0]['week_start'], 'same Monday, two separate fragments' );
+        t_assert( 1 === $months[0]['weeks'][0]['verified_new'] && 1 === $months[0]['weeks'][0]['requests'], 'late confirmation is credited once to the request date' );
+        t_assert( 2 === $months[1]['weeks'][0]['requests'] && 1 === $months[1]['weeks'][0]['already'] && 1 === $months[1]['weeks'][0]['duplicate'], 'closed requests do not become conversions' );
+        t_assert( 1 === $months[1]['weeks'][1]['pending'] && 1 === $months[1]['weeks'][4]['other'], 'unverified and other outcomes' );
+        t_assert( 4 === count( $months[2]['weeks'] ) && 0 === array_sum( array_column( $months[2]['weeks'], 'requests' ) ), 'covered empty weeks are explicit zeroes' );
+        t_assert( 1 === $months[3]['weeks'][4]['pending'] && 1 === $months[4]['weeks'][0]['verified_new'] && 0 === $months[4]['weeks'][1]['requests'], 'summer time and open day' );
+        foreach ( $months as $month ) {
+            foreach ( $month['weeks'] as $week ) {
+                t_assert( array( 'week_start', 'requests', 'verified_new', 'pending', 'already', 'duplicate', 'other' ) === array_keys( $week ), 'only aggregate fields' );
+                t_assert( $week['requests'] === array_sum( array_slice( $week, 2 ) ), 'one outcome per request' );
+            }
+        }
+        $empty = at_nomination_months( '2027-04-07', $today, array() );
+        t_assert( array_fill( 0, 5, array() ) === array_column( $empty['months'], 'weeks' ), 'nothing measured before coverage' );
+        $first = at_nomination_months( '2026-12-19', new DateTimeImmutable( '2027-01-01', $tz ), $rows );
+        t_assert( array() === $first['months'][1]['weeks'], 'the new month appears immediately without inventing a first day count' );
+        $rows[1]['copies'] = 2;
+        t_assert( null === at_nomination_months( '2026-12-30', $today, $rows ), 'duplicate metadata fails closed' );
+        t_assert( null === at_nomination_months( '2027-02-30', $today, array() ), 'impossible coverage date' );
+        t_assert( null === at_nomination_months( '2027-04-08', $today, array() ), 'future coverage date' );
     };
 
     $cases['security checks stop a form before anything is kept'] = function () use ( $P ) {

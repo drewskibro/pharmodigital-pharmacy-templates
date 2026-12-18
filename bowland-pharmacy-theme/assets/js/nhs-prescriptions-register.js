@@ -12,32 +12,50 @@
   var origBtnText = btnText ? btnText.textContent : 'Register Now';
 
   // Check the current link in the browser. Cached HTML must never carry a visitor's choice.
-  function matchesAdvert() {
-    if (typeof URLSearchParams !== 'function') return false;
+  function advertCode() {
+    if (typeof URLSearchParams !== 'function') return '';
     var params = new URLSearchParams(window.location.search);
-    if (typeof params.getAll !== 'function' || typeof params.forEach !== 'function') return false;
-    // A bracketed parameter is another value, not a valid scalar identifier.
+    if (typeof params.getAll !== 'function' || typeof params.forEach !== 'function') return '';
     var ambiguous = false;
     params.forEach(function (value, key) {
       if (/^(at_ref|utm_campaign|utm_content|utm_medium|utm_source)\[/.test(key)) ambiguous = true;
     });
-    if (ambiguous) return false;
     var refs = params.getAll('at_ref');
-    if (refs.length !== 1 || refs[0] !== 'r27b') return false;
-    function matchesIfPresent(key, allowed) {
-      var values = params.getAll(key);
-      return values.length === 0 || (values.length === 1 && allowed.indexOf(values[0]) !== -1);
+    if (ambiguous || refs.length !== 1) return '';
+
+    // Cached pages must use the London month at both display and submission.
+    var date = {};
+    try {
+      new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit' })
+        .formatToParts(new Date()).forEach(function (part) { date[part.type] = part.value; });
+    } catch (err) {
+      return ''; // Leave registration available even without time zone support.
     }
-    return matchesIfPresent('utm_campaign', ['120249733230690408']) &&
-      matchesIfPresent('utm_content', ['120249733230700408']) &&
-      matchesIfPresent('utm_medium', ['paid_social']) &&
-      matchesIfPresent('utm_source', ['fb', 'ig']);
+    var month = date.year + date.month;
+    if (!/^[0-9]{6}$/.test(month) || month < '202612') return '';
+    var original = month === '202612';
+    var code = 'r27b' + (original ? '' : month);
+    if (refs[0] !== code) return '';
+
+    function matches(key, allowed) {
+      var values = params.getAll(key);
+      return (original && values.length === 0) || (values.length === 1 && allowed.indexOf(values[0]) !== -1);
+    }
+    if (!matches('utm_campaign', ['120249733230690408']) || !matches('utm_medium', ['paid_social']) ||
+        !matches('utm_source', ['fb', 'ig'])) return '';
+    if (original) return matches('utm_content', ['120249733230700408']) ? code : '';
+
+    // Later advert IDs are assigned at publication. The weekly review checks the actual ID.
+    var ids = params.getAll('utm_content');
+    var reserved = ['120249733230690408', '120249733230700408', '120249733230710408', '120249733230740408'];
+    return ids.length === 1 && /^[1-9][0-9]{5,23}$/.test(ids[0]) && reserved.indexOf(ids[0]) === -1 ? code : '';
   }
 
   var measure = document.getElementById('npreg-measure');
   var choice = document.getElementById('npreg-measure-choice');
   var info = document.getElementById('npreg-measure-info');
-  if (measure && choice && info && matchesAdvert()) {
+  var advert = advertCode();
+  if (measure && choice && info && advert) {
     choice.checked = false;
     choice.disabled = false;
     measure.hidden = false;
@@ -89,8 +107,8 @@
 
     var data = new FormData(form);
     // The optional box has no field name. Only an explicit choice sends the two fixed values.
-    if (choice && measure && info && !info.hidden && !measure.hidden && !choice.disabled && choice.checked && matchesAdvert()) {
-      data.append('at_ref', 'r27b');
+    if (choice && measure && info && !info.hidden && !measure.hidden && !choice.disabled && choice.checked && advert && advertCode() === advert) {
+      data.append('at_ref', advert);
       data.append('at_measure', 'yes');
     }
     var xhr  = new XMLHttpRequest();
