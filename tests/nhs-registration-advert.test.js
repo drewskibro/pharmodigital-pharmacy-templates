@@ -1,0 +1,97 @@
+// Run with node --test tests/nhs-registration-advert.test.js. No browser, network or patient data.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const branches = [
+  ['bowland', 'bp', 'r27b', '120249733230700408'],
+  ['denton', 'dp', 'r27d', '120249733230740408']
+];
+
+for (const [branch, prefix, code, advert] of branches) {
+  const directory = path.join(__dirname, '..', branch + '-pharmacy-theme');
+  const source = readFileSync(path.join(directory, 'assets/js/nhs-prescriptions-register.js'), 'utf8');
+  const template = readFileSync(path.join(directory, 'page-templates/page-nhs-prescriptions-register.php'), 'utf8');
+  const direct = '?at_ref=' + code;
+  const full = direct + '&utm_campaign=120249733230690408&utm_content=' + advert + '&utm_medium=paid_social';
+
+  // Run the deployed form script against a tiny synthetic form and an isolated request sink.
+  function visit(search, supportParams = true) {
+    let send;
+    const sent = [];
+    const container = { hidden: true };
+    const info = { hidden: true };
+    const choice = { checked: false, disabled: true };
+    const config = { ajaxurl: 'https://example.test/wp-admin/admin-ajax.php' };
+    const window = { location: { search }, [prefix + 'NpregAjax']: config };
+    const form = {
+      closest: () => null, querySelector: () => null, checkValidity: () => true,
+      addEventListener(name, handler) { if (name === 'submit') send = handler; }
+    };
+    const elements = { 'npreg-form': form, 'npreg-measure': container, 'npreg-measure-choice': choice, 'npreg-measure-info': info };
+    const document = { getElementById: id => elements[id] || null };
+    class FormData {
+      constructor(original) { assert.equal(original, form); this.fields = [['action', prefix + '_npreg_form']]; }
+      append(key, value) { this.fields.push([key, value]); }
+    }
+    class XMLHttpRequest {
+      open(method, url) { assert.equal(method, 'POST'); assert.equal(url, config.ajaxurl); }
+      send(body) { sent.push(body.fields); }
+    }
+    vm.runInNewContext(source, { document, window, URLSearchParams: supportParams ? URLSearchParams : undefined, FormData, XMLHttpRequest });
+    assert.equal(sent.length, 0);
+    assert.equal(choice.checked, false);
+    assert.equal(container.hidden, info.hidden);
+    return {
+      visible: !container.hidden && !choice.disabled,
+      submit(checked, newSearch = search) {
+        window.location.search = newSearch;
+        choice.checked = checked;
+        send({ preventDefault() {} });
+        assert.equal(sent.length, 1);
+        assert.deepEqual(sent[0].shift(), ['action', prefix + '_npreg_form']);
+        return sent[0];
+      }
+    };
+  }
+
+  test(branch + ' starts with an optional, unnamed and disabled checkbox, no automatic request URL', () => {
+    const input = template.match(/<input[^>]*id="npreg-measure-choice"[^>]*>/)[0];
+    assert.match(input, /type="checkbox"/);
+    assert.match(input, /\bdisabled\b/);
+    assert.doesNotMatch(input, /\b(checked|required|name)\b/);
+    assert.match(template, /<div id="npreg-measure" hidden>/);
+    assert.match(template, /<p id="npreg-measure-info" hidden>/);
+    assert.match(template, /wp_nonce_field\( '[bd]p_npreg_form_nonce', '[bd]p_npreg_nonce', false \)/);
+    assert.doesNotMatch(source, /\b(localStorage|sessionStorage|fbq|gtag|dataLayer)\b|document\.cookie/);
+    assert.doesNotMatch(template, /\bname="(?:at_measure|at_ref|at_outcome)"/);
+  });
+
+  test(branch + ' sends only two fixed values after an explicit choice', () => {
+    for (const query of [direct, full + '&utm_source=ig', full + '&utm_source=fb&fbclid=ignored', direct + '&at_measure=yes']) {
+      const page = visit(query);
+      assert.equal(page.visible, true);
+      assert.deepEqual(page.submit(false), []);
+      assert.deepEqual(visit(query).submit(true), [['at_ref', code], ['at_measure', 'yes']]);
+    }
+  });
+
+  test(branch + ' still submits without measurement on unrelated, conflicting or ambiguous links', () => {
+    for (const query of [
+      '', '?at_measure=yes', '?at_ref=r27w', '?at_ref=R27B', '?at_ref=' + code + '%20',
+      direct + '&at_ref=' + code, direct + '&at_ref=r27w', direct + '&at%5Fref=r27w',
+      direct + '&at_ref%5B%5D=r27w', direct + '&utm_content[0]=999', direct + '&utm_medium[]=invalid',
+      full + '&utm_campaign=999', full + '&utm_content=999', full + '&utm_source=ig&utm_source=fb',
+      direct + '&utm_source=other', direct + '&utm_medium=organic', direct + '&utm_content=other',
+      direct + '&utm_campaign=123', direct + '&utm_campaign=', direct + '&utm_medium=paid_social&utm_medium=paid_social'
+    ]) {
+      const page = visit(query);
+      assert.equal(page.visible, false, query);
+      assert.deepEqual(page.submit(true), [], query);
+    }
+    assert.deepEqual(visit(direct).submit(true, '?at_ref=r27w'), []);
+    assert.deepEqual(visit(direct, false).submit(true), []);
+  });
+}

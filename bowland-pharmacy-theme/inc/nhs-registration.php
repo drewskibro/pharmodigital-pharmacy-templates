@@ -52,6 +52,9 @@ define( 'BP_NPREG_SETUP_ACTION', 'bp_npreg_mark_setup' );
 define( 'BP_NPREG_HOLD_ACTION', 'bp_npreg_hold' );
 define( 'BP_NPREG_DUE_VIEW', 'bp_npreg_due' );
 
+require_once __DIR__ . '/at-nomination-report.php';
+at_nomination_register( 'bowland', BP_NPREG_POST_TYPE, '_bp_npreg_setup__at' );
+
 /** How long a registration is kept, in words: "2 years". */
 function bp_npreg_keep_label() {
     $years = (int) BP_NPREG_KEEP_YEARS;
@@ -329,7 +332,7 @@ function bp_npreg_help_page() {
 }
 
 /** Keeps one registration as a private post. Returns its ID, or 0 if it could not be saved. */
-function bp_npreg_store( array $values ) {
+function bp_npreg_store( array $values, $ref = '', $consent = '' ) {
     $title = ( '' === $values['name'] ? 'NHS registration' : $values['name'] ) . ' — ' . wp_date( 'j M Y' );
     $id    = wp_insert_post( array(
         'post_type'    => BP_NPREG_POST_TYPE,
@@ -343,6 +346,8 @@ function bp_npreg_store( array $values ) {
     foreach ( array_keys( bp_npreg_fields() ) as $field ) {
         update_post_meta( $id, '_bp_npreg_' . $field, $values[ $field ] ?? '' );
     }
+    // This is separate from the answers and must never be included in an alert.
+    at_nomination_capture( $id, $ref, $consent );
     return (int) $id;
 }
 
@@ -640,13 +645,13 @@ function bp_npreg_setup_text( array $record ) {
  * can open registrations, and that the ID really is a registration. The first record stands.
  * Returns true if the registration is (now) marked as set up.
  */
-function bp_npreg_mark_setup( $post_id, $nonce ) {
+function bp_npreg_mark_setup( $post_id, $nonce, $outcome = 'unknown' ) {
     $post_id = (int) $post_id;
     if ( ! $post_id || ! wp_verify_nonce( (string) $nonce, BP_NPREG_SETUP_ACTION . '_' . $post_id ) ) {
         return false;
     }
     $post = get_post( $post_id );
-    if ( ! $post || BP_NPREG_POST_TYPE !== $post->post_type || ! current_user_can( 'edit_post', $post_id ) ) {
+    if ( ! $post || BP_NPREG_POST_TYPE !== $post->post_type || 'private' !== $post->post_status || ! current_user_can( 'edit_post', $post_id ) ) {
         return false;
     }
     if ( bp_npreg_setup_record( $post_id ) ) {
@@ -656,6 +661,11 @@ function bp_npreg_mark_setup( $post_id, $nonce ) {
     update_post_meta( $post_id, '_bp_npreg_setup__by_user', (int) $user->ID );
     update_post_meta( $post_id, '_bp_npreg_setup__by_name', (string) $user->display_name );
     update_post_meta( $post_id, '_bp_npreg_setup__at', time() );
+    if ( ! bp_npreg_setup_record( $post_id ) ) {
+        return false;
+    }
+    // Setup alone is not evidence of a new nomination. Replays keep the first result.
+    at_nomination_confirm( $post_id, $outcome );
     return true;
 }
 
@@ -663,7 +673,8 @@ function bp_npreg_mark_setup( $post_id, $nonce ) {
 function bp_npreg_mark_setup_handler() {
     $post_id = isset( $_POST['bp_npreg_post'] ) ? (int) $_POST['bp_npreg_post'] : 0;
     $nonce   = isset( $_POST['bp_npreg_setup_nonce'] ) ? (string) $_POST['bp_npreg_setup_nonce'] : '';
-    if ( ! bp_npreg_mark_setup( $post_id, $nonce ) ) {
+    $outcome = is_string( $_POST['at_outcome'] ?? null ) ? $_POST['at_outcome'] : 'unknown';
+    if ( ! bp_npreg_mark_setup( $post_id, $nonce, $outcome ) ) {
         wp_die( 'Sorry, this registration could not be marked as set up. Please go back, refresh the page and try again.', 'Not marked as set up', array( 'response' => 403, 'back_link' => true ) );
     }
     wp_safe_redirect( admin_url( 'post.php?post=' . $post_id . '&action=edit' ) );
@@ -735,7 +746,9 @@ function bp_npreg_form_handler() {
         wp_send_json_error( array( 'message' => 'We have had a lot of registrations from your connection. Please call us on ' . bp_phone() . ' instead.' ) );
     }
 
-    $post_id = bp_npreg_store( $checked['values'] );
+    $ref     = is_string( $_POST['at_ref'] ?? null ) ? $_POST['at_ref'] : '';
+    $consent = is_string( $_POST['at_measure'] ?? null ) ? $_POST['at_measure'] : '';
+    $post_id = bp_npreg_store( $checked['values'], $ref, $consent );
     if ( ! $post_id ) {
         wp_send_json_error( array( 'message' => 'Sorry, there was an error sending your registration. Please call us on ' . bp_phone() . ' instead.' ) );
     }
@@ -790,8 +803,12 @@ function bp_npreg_meta_box_html( $post ) {
     if ( $record ) {
         echo '<p style="margin-top:1.5em"><strong>' . esc_html( bp_npreg_setup_text( $record ) ) . '.</strong></p>';
     } elseif ( current_user_can( 'edit_post', $post->ID ) ) {
+        at_nomination_selector( $post->ID, 'bp-npreg-setup-form' );
         echo '<p style="margin-top:1.5em">Once you have set them up on the PMR, press the button. '
             . '<button type="submit" form="bp-npreg-setup-form" class="button button-primary">Mark as set up</button></p>';
+    }
+    if ( current_user_can( 'edit_post', $post->ID ) ) {
+        at_nomination_correction( $post->ID );
     }
     if ( current_user_can( 'delete_post', $post->ID ) ) {
         echo '<p style="margin-top:1.5em">Administrators only: '
