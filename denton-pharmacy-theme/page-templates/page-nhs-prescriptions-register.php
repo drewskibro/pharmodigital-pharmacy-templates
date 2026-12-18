@@ -102,7 +102,8 @@ $referral_options = array(
     <div class="npreg-form-card">
 
       <form id="npreg-form" class="npreg-form" method="post" novalidate>
-        <?php wp_nonce_field( 'dp_npreg_form_nonce', 'dp_npreg_nonce' ); ?>
+        <?php // Omit the default referer field. It would copy all URL parameters into the form. ?>
+        <?php wp_nonce_field( 'dp_npreg_form_nonce', 'dp_npreg_nonce', false ); ?>
         <input type="hidden" name="action" value="dp_npreg_form" />
 
         <!-- Honeypot (hidden from real users) -->
@@ -247,8 +248,19 @@ $referral_options = array(
           </div>
         </fieldset>
 
+        <div id="npreg-measure" hidden>
+          <label class="npreg-checkbox">
+            <input type="checkbox" id="npreg-measure-choice" autocomplete="off" disabled />
+            <span class="npreg-checkbox-marker"></span>
+            <span class="npreg-checkbox-text">
+              <strong>Optional.</strong> I agree that this pharmacy can save the advert code with my request and use the outcome to count new nominations from this advert. My choice will not affect my care. I can withdraw my consent by contacting the pharmacy.
+            </span>
+          </label>
+        </div>
+
         <div class="npreg-privacy">
-          <p><strong>How we use these details.</strong> We use them only to register you with <?php echo esc_html( dp_pharmacy_name() ); ?>, set us as your nominated pharmacy on the NHS system so <a class="dp-text-link" href="<?php echo esc_url( home_url( '/nhs-prescriptions/' ) ); ?>">prescriptions from your GP practice</a> come to us, and contact you about your prescriptions. Only people we authorise can see them. We keep the website copy for <?php echo esc_html( dp_npreg_keep_label() ); ?>, then review it and delete it. Once you are registered, your details become part of your pharmacy record, kept as long as NHS rules require.</p>
+          <p><strong>How we use these details.</strong> We use your details to register you with <?php echo esc_html( dp_pharmacy_name() ); ?>, set us as your nominated pharmacy on the NHS system so <a class="dp-text-link" href="<?php echo esc_url( home_url( '/nhs-prescriptions/' ) ); ?>">prescriptions from your GP practice</a> come to us, and contact you about your prescriptions. Only people we authorise can see them. We keep the website copy for <?php echo esc_html( dp_npreg_keep_label() ); ?>, then review it and delete it. Once you are registered, your details become part of your pharmacy record, kept as long as NHS rules require.</p>
+          <p id="npreg-measure-info" hidden>If you agree to help us measure an advert, we use the code and the outcome of your request for our own reports. We do not send your answers or nomination outcome to Facebook or Instagram.</p>
           <p><?php echo esc_html( dp_pharmacy_name() ); ?> is run by AT Health Ltd. Read our <a href="<?php echo esc_url( home_url( '/privacy-policy/#nhs-registration-form' ) ); ?>">privacy policy</a> for your rights, including how to complain to us or to the Information Commission (the ICO).</p>
         </div>
 

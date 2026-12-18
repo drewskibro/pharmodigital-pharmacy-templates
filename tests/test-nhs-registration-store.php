@@ -57,12 +57,14 @@ class T_Json_Exit extends Exception {
 }
 
 function t_reset() {
+    unset( $GLOBALS['at_nomination_correction_id'] );
     $GLOBALS['T'] = array(
         'posts'      => array(),
         'meta'       => array(),
         'next_id'    => 100,
         'mail'       => array(),
         'events'     => array(),
+        'options'    => array(),
         'transients' => array(),
         'actions'    => isset( $GLOBALS['T']['actions'] ) ? $GLOBALS['T']['actions'] : array(),
         'post_types' => isset( $GLOBALS['T']['post_types'] ) ? $GLOBALS['T']['post_types'] : array(),
@@ -151,7 +153,22 @@ function wp_insert_post( $args, $wp_error = false ) {
     $GLOBALS['T']['posts'][ $id ] = array_merge( $args, array( 'ID' => $id, 'post_date_gmt' => gmdate( 'Y-m-d H:i:s' ) ) );
     return $id;
 }
-function update_post_meta( $id, $key, $value ) { $GLOBALS['T']['meta'][ $id ][ $key ] = $value; }
+function update_post_meta( $id, $key, $value, $previous = '' ) {
+    if ( isset( $GLOBALS['T']['meta'][ $id ][ $key ] ) ) {
+        $old = $GLOBALS['T']['meta'][ $id ][ $key ];
+        if ( $old === $value || ( '' !== $previous && $old !== $previous ) ) {
+            return false;
+        }
+    }
+    $GLOBALS['T']['meta'][ $id ][ $key ] = $value;
+    return true;
+}
+function add_post_meta( $id, $key, $value, $unique = false ) {
+    if ( $unique && isset( $GLOBALS['T']['meta'][ $id ][ $key ] ) ) {
+        return false;
+    }
+    return update_post_meta( $id, $key, $value );
+}
 function get_post_meta( $id, $key, $single = false ) { return isset( $GLOBALS['T']['meta'][ $id ][ $key ] ) ? $GLOBALS['T']['meta'][ $id ][ $key ] : ''; }
 /** A small WP_Query: post type, status ('any' leaves out the bin), an inclusive date_query on post_date_gmt and a NOT EXISTS meta_query. */
 function t_query_matches( $p, $q ) {
@@ -216,8 +233,28 @@ function get_post( $id ) {
     $id = is_object( $id ) ? $id->ID : $id;
     return isset( $GLOBALS['T']['posts'][ $id ] ) ? (object) $GLOBALS['T']['posts'][ $id ] : null;
 }
+function get_post_type( $id ) { return get_post( $id )->post_type ?? false; }
+function get_post_status( $id ) { return get_post( $id )->post_status ?? false; }
+function get_option( $key, $default = false ) { return $GLOBALS['T']['options'][ $key ] ?? $default; }
+function add_option( $key, $value, $deprecated = '', $autoload = null ) {
+    if ( isset( $GLOBALS['T']['options'][ $key ] ) ) {
+        return false;
+    }
+    $GLOBALS['T']['options'][ $key ] = $value;
+    return true;
+}
+function selected( $value, $key, $echo = true ) {
+    $attr = $value === $key ? ' selected="selected"' : '';
+    if ( $echo ) {
+        echo $attr;
+    }
+    return $attr;
+}
 function wp_get_current_user() { return $GLOBALS['T']['user_obj']; }
 function wp_create_nonce( $action ) { return 'ok:' . $action; }
+function wp_nonce_field( $action, $name, $referer = true ) {
+    echo '<input type="hidden" name="' . esc_attr( $name ) . '" value="' . esc_attr( wp_create_nonce( $action ) ) . '">';
+}
 class T_Die extends Exception {}
 function wp_die( $message ) { throw new T_Die( $message ); }
 function wp_mail( $to, $subject, $body, $headers ) { $GLOBALS['T']['mail'][] = compact( 'to', 'subject', 'body', 'headers' ); return true; }
@@ -623,6 +660,101 @@ function run_theme_cases( $slug, $P ) {
         t_assert( false !== strpos( $mail['body'], 'Mark as set up' ) && false === strpos( $mail['body'], '14 days' ), 'alert says to mark it as set up' );
     };
 
+    $cases['measurement is separate from registration, requires the matching code and explicit consent'] = function () use ( $P ) {
+        $code = 'bp' === $P ? 'r27b' : 'r27d';
+        list( $ok ) = t_submit( t_good_post() );
+        t_assert( $ok, 'plain registration succeeds' );
+        $baseline = $GLOBALS['T']['meta'][100];
+        foreach ( array(
+            array( 'at_ref' => $code ),
+            array( 'at_measure' => 'yes' ),
+            array( 'at_ref' => $code, 'at_measure' => 'YES' ),
+            array( 'at_ref' => $code, 'at_measure' => array( 'yes' ) ),
+            array( 'at_ref' => array( $code ), 'at_measure' => 'yes' ),
+            array( 'at_ref' => 'r27w', 'at_measure' => 'yes' ),
+            array( 'at_ref' => 'bp' === $P ? 'r27d' : 'r27b', 'at_measure' => 'yes' ),
+            array( 'at_ref' => $code . ' ', 'at_measure' => 'yes' ),
+            array( 'at_ref' => $code, 'at_measure' => 'no', 'at_outcome' => 'verified_new' ),
+        ) as $extra ) {
+            t_reset();
+            list( $ok ) = t_submit( t_good_post( $extra ) );
+            t_assert( $ok && $baseline === $GLOBALS['T']['meta'][100], 'optional malformed or absent consent never affects the registration or stores an advert' );
+        }
+    };
+
+    $cases['only staff can confirm a new nomination and setup replays cannot change it'] = function () use ( $P, $C ) {
+        do_action( 'init' );
+        $code = 'bp' === $P ? 'r27b' : 'r27d';
+        $extra = array( 'at_ref' => $code, 'at_measure' => 'yes', 'at_outcome' => 'verified_new', 'fbclid' => 'discard_this_click' );
+        list( $ok, $message ) = t_submit( t_good_post( $extra ) );
+        t_assert( $ok, 'agreed registration succeeds' );
+        $id = array_keys( $GLOBALS['T']['posts'] )[0];
+        $private = serialize( $GLOBALS['T']['meta'][ $id ] );
+        t_assert( $code === get_post_meta( $id, '_at_nomination_consent_v1', true ), 'recognised advert code recorded privately' );
+        t_assert( false === strpos( $private, 'verified_new' ) && false === strpos( $private, 'discard_this_click' ), 'no public outcome or click id' );
+        t_assert( false === strpos( $message . serialize( $GLOBALS['T']['mail'] ) . serialize( $GLOBALS['T']['posts'] ), $code ), 'no advert in alerts, title, body or response' );
+        $GLOBALS['T']['user_caps'] = t_branch_caps();
+        ob_start();
+        t_call( 'npreg_meta_box_html', get_post( $id ) );
+        $box = ob_get_clean();
+        t_assert( false !== strpos( $box, 'name="at_outcome"' ) && false !== strpos( $box, 'form="' . $P . '-npreg-setup-form"' ), 'setup selector belongs to the separate staff form' );
+        ob_start();
+        t_call( 'npreg_column', $P . '_npreg_status', $id );
+        t_assert( 'New' === ob_get_clean(), 'no tracking information on the patient list' );
+        $nonce = wp_create_nonce( constant( $C . '_NPREG_SETUP_ACTION' ) . '_' . $id );
+        t_assert( ! t_call( 'npreg_mark_setup', $id, 'forged', 'verified_new' ), 'an invalid nonce cannot confirm a nomination' );
+        $GLOBALS['T']['user_caps'] = array( 'read' => true );
+        t_assert( ! t_call( 'npreg_mark_setup', $id, $nonce, 'verified_new' ), 'a subscriber cannot confirm a nomination' );
+        t_assert( $private === serialize( $GLOBALS['T']['meta'][ $id ] ), 'the failed attempts left the registration unchanged' );
+        $GLOBALS['T']['user_caps'] = t_branch_caps();
+        $_POST = array( $P . '_npreg_post' => $id, $P . '_npreg_setup_nonce' => $nonce, 'at_outcome' => 'verified_new' );
+        try {
+            t_call( 'npreg_mark_setup_handler' );
+        } catch ( T_Redirect $redirect ) {
+            t_assert( false !== strpos( $redirect->getMessage(), 'post=' . $id . '&action=edit' ), 'return to registration' );
+        }
+        $confirmed = $GLOBALS['T']['meta'][ $id ];
+        t_assert( t_call( 'npreg_setup_record', $id ) && 'verified_new' === get_post_meta( $id, '_at_nomination_outcome', true ), 'staff outcome saved after setup' );
+        t_assert( t_call( 'npreg_mark_setup', $id, $nonce, 'already' ) && $confirmed === $GLOBALS['T']['meta'][ $id ], 'a replay leaves the saved outcome unchanged' );
+        $correction = wp_create_nonce( 'at_nomination_outcome_' . $id );
+        t_assert( at_nomination_change( $id, $correction, 'already' ), 'authorised correction is possible after setup' );
+        t_assert( 'already' === get_post_meta( $id, '_at_nomination_outcome', true ), 'correction replaces the previous confirmation' );
+        t_assert( at_nomination_change( $id, $correction, 'withdraw' ) && t_call( 'npreg_setup_record', $id ), 'withdrawal cannot undo setup' );
+        t_assert( '' === get_post_meta( $id, '_at_nomination_consent_v1', true ) && '' === get_post_meta( $id, '_at_nomination_outcome', true ), 'withdrawal removes reporting metadata' );
+        t_assert( ! at_nomination_change( $id, $correction, 'verified_new' ), 'a stale correction cannot undo withdrawal' );
+        list( $ok ) = t_submit( t_good_post( $extra ) );
+        $next = $id + 1;
+        t_assert( $ok && t_call( 'npreg_mark_setup', $next, wp_create_nonce( constant( $C . '_NPREG_SETUP_ACTION' ) . '_' . $next ) ), 'staff can complete setup without an outcome' );
+        t_assert( false === strpos( serialize( $GLOBALS['T']['meta'][ $next ] ), 'verified_new' ), 'setup alone never confirms a nomination' );
+    };
+
+    $cases['correction and withdrawal before setup are private and cannot confirm a nomination'] = function () use ( $P, $C ) {
+        do_action( 'init' );
+        $GLOBALS['T']['user_caps'] = t_branch_caps();
+        foreach ( array( 'duplicate', 'other', 'withdraw' ) as $outcome ) {
+            list( $ok ) = t_submit( t_good_post( array( 'at_ref' => 'bp' === $P ? 'r27b' : 'r27d', 'at_measure' => 'yes' ) ) );
+            t_assert( $ok, 'registration successful' );
+            $id = $GLOBALS['T']['next_id'] - 1;
+            $nonce = wp_create_nonce( 'at_nomination_outcome_' . $id );
+            ob_start();
+            t_call( 'npreg_meta_box_html', get_post( $id ) );
+            do_action( 'admin_footer' );
+            $box = ob_get_clean();
+            t_assert( false !== strpos( $box, 'form="at-nomination-correction"' ) && false !== strpos( $box, 'id="at-nomination-correction"' ), 'separate correction form before setup' );
+            t_assert( false !== strpos( $box, $nonce ) && false !== strpos( $box, 'value="withdraw"' ), 'withdrawal available with a record specific nonce' );
+            t_assert( ! at_nomination_change( $id, 'bad', $outcome ) && ! at_nomination_change( $id, $nonce, 'verified_new' ), 'refuse wrong nonce and premature confirmation' );
+            $GLOBALS['T']['user_caps'] = array( 'read' => true );
+            t_assert( ! at_nomination_change( $id, $nonce, $outcome ), 'subscriber cannot change the reporting choice' );
+            $GLOBALS['T']['user_caps'] = t_branch_caps();
+            t_assert( at_nomination_change( $id, $nonce, $outcome ), 'staff can close, flag a duplicate or withdraw before setup' );
+            t_assert( ! t_call( 'npreg_setup_record', $id ), 'reporting changes cannot mark the request as set up' );
+            $setup_nonce = wp_create_nonce( constant( $C . '_NPREG_SETUP_ACTION' ) . '_' . $id );
+            t_assert( t_call( 'npreg_mark_setup', $id, $setup_nonce, 'verified_new' ), 'normal setup is still possible' );
+            $expected = 'withdraw' === $outcome ? '' : $outcome;
+            t_assert( $expected === get_post_meta( $id, '_at_nomination_outcome', true ), 'later setup cannot overwrite an earlier decision' );
+        }
+    };
+
     $cases['security checks stop a form before anything is kept'] = function () use ( $P ) {
         $tries = array(
             'bad nonce'        => t_good_post( array( $P . '_npreg_nonce' => 'forged' ) ),
@@ -995,8 +1127,8 @@ function run_theme_cases( $slug, $P ) {
 
     $cases['legal pages render with no square bracket and the agreed wording'] = function () use ( $P, $root ) {
         $want = array(
-            'page-privacy-policy.php'   => array( 'privacy lead', 'Information Commission (the ICO)', 'Complaining to us first', 'id="nhs-registration-form"', 'We keep the website copy for 2 years, then review it and delete it.', 'NHS registration forms: we keep the website copy for 2 years, then review it and delete it. The email telling us a form is waiting is deleted once we have dealt with it, within 30 days.', "We use Deltera (Deltera HealthTech Ltd) to run our private clinical services. When you fill in a health questionnaire or have a private consultation, your answers and record are stored on Deltera's system, on UK servers. Only authorised staff can see them. AT Health Ltd remains responsible for your information.", '<h2>AI Website Assistant</h2>
-    <p>We switched this assistant off in November 2026. While it is off, it collects nothing.', 'Your data protection rights, and how to complain to us or to the Information Commission (the ICO), are described elsewhere in this policy.', 'Website statistics: Google Analytics keeps them for up to 14 months. Clarity keeps recordings for 30 days, and a small sample for up to 9 months.', 'Unsplash provides some of our photographs.', 'Registered office: Wilmslow Pharmacy', t_phone() ),
+            'page-privacy-policy.php'   => array( 'privacy lead', 'Information Commission (the ICO)', 'Complaining to us first', 'id="nhs-registration-form"', 'Only if you tick the separate optional box do we keep the advert code with your private registration and record the outcome for this purpose.', 'We do not send your answers or nomination outcome to Facebook or Instagram.', 'You can withdraw your consent at any time by contacting the pharmacy.', 'We keep the website copy for 2 years, then review it and delete it.', 'NHS registration forms: we keep the website copy for 2 years, then review it and delete it. The email telling us a form is waiting is deleted once we have dealt with it, within 30 days.', "We use Deltera (Deltera HealthTech Ltd) to run our private clinical services. When you fill in a health questionnaire or have a private consultation, your answers and record are stored on Deltera's system, on UK servers. Only authorised staff can see them. AT Health Ltd remains responsible for your information.", '<h3 id="previous-ai-assistant">Previous AI website assistant</h3>
+    <p>We switched our previous AI assistant off in November 2026. The following notice applied when it was available.', 'Your data protection rights, and how to complain to us or to the Information Commission (the ICO), are described elsewhere in this policy.', 'Website statistics: Google Analytics keeps them for up to 14 months. Clarity keeps recordings for 30 days, and a small sample for up to 9 months.', 'Unsplash provides some of our photographs.', 'Registered office: Wilmslow Pharmacy', t_phone() ),
             'page-cookie-policy.php'    => array( $P . '_consent', 'Kept for 30 minutes.', '"Essential only" is just as easy', 'Google Maps' ),
             'page-terms-conditions.php' => array( 'id="appointments"', 'id="complaints"', 'There is no charge for cancelling or moving.', 'For private services, you pay after your appointment, at the pharmacy, for the service you receive. Nothing is paid in advance. NHS services are free, apart from any NHS prescription charge for medicines you take away, unless you are exempt.', 'If it has changed since you booked, we will tell you before your appointment starts, and you can cancel free.', 'NHS Greater Manchester Integrated Care Board', 'GB 429880260' ),
         );
