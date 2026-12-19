@@ -123,6 +123,8 @@ $tagline = bp_option( 'footer_tagline', 'Your trusted partner in health and well
             <li><a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="footer-link">Contact Us</a></li>
             <li><a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>" class="footer-link">Privacy Policy</a></li>
             <li><a href="<?php echo esc_url( home_url( '/terms-conditions/' ) ); ?>" class="footer-link">Terms and Conditions</a></li>
+            <?php /* A plain link, the same for every visitor: no Trustpilot script, stars or score. Keep it steady, never remove it after bad reviews. */ ?>
+            <li><a href="https://uk.trustpilot.com/evaluate/bowlandpharmacy.co.uk" target="_blank" rel="noopener noreferrer" class="footer-link">Review us on Trustpilot</a></li>
           </ul>
         </div>
 
