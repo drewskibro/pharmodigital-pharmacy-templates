@@ -56,6 +56,8 @@ $tagline = dp_option( 'footer_tagline', 'Your trusted partner in health and well
     <div class="footer-gradient-bg"></div>
     <div class="section-container">
 
+      <?php get_template_part( 'template-parts/newsletter' ); // Shows nothing until Mailchimp's details are in it. ?>
+
       <!-- Main footer content -->
       <div class="footer-main">
 
