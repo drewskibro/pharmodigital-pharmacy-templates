@@ -7,6 +7,8 @@ on:
       - 'denton-pharmacy-theme/bin/update-japanese-encephalitis-price.php'
       - '**/page-japaneseencephalitis.php'
       - 'tests/*japanese-encephalitis*'
+      - '*/bin/update-replacement-certificate-price.php'
+      - 'tests/test-replacement-certificate-price.php'
       - '.github/workflows/*'
 
 permissions:
@@ -26,3 +28,5 @@ jobs:
           php -l tests/test-japanese-encephalitis-price-updaters.php
       - name: Check price scope, drift handling and rollback snapshots
         run: php tests/test-japanese-encephalitis-price-updaters.php
+      - name: Check replacement certificate fee, revision guards and rollback snapshot
+        run: php tests/test-replacement-certificate-price.php

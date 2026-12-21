@@ -58,6 +58,7 @@ jobs:
             echo "Updating Japanese encephalitis price..."
             wp eval-file wp-content/themes/denton-pharmacy-theme/bin/update-japanese-encephalitis-price.php
             wp eval-file wp-content/themes/denton-pharmacy-theme/bin/update-mmr-price.php
+            wp eval-file wp-content/themes/denton-pharmacy-theme/bin/update-replacement-certificate-price.php
             echo ""
             echo "=== Purging Kinsta caches ==="
             wp kinsta cache purge --all
