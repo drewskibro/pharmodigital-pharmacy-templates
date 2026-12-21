@@ -432,3 +432,14 @@ function bowland_pharmacy_exclude_sample_page_from_yoast_sitemap( $excluded_ids 
     return array_values( array_unique( array_map( 'intval', $excluded_ids ) ) );
 }
 add_filter( 'wpseo_exclude_from_sitemap_by_post_ids', 'bowland_pharmacy_exclude_sample_page_from_yoast_sitemap' );
+
+/**
+ * Send a conservative HSTS header on HTTPS responses when not already set.
+ */
+function bowland_pharmacy_send_hsts_header( $headers ) {
+    if ( is_ssl() && ! isset( $headers['Strict-Transport-Security'] ) ) {
+        $headers['Strict-Transport-Security'] = 'max-age=86400';
+    }
+    return $headers;
+}
+add_filter( 'wp_headers', 'bowland_pharmacy_send_hsts_header', 20 );

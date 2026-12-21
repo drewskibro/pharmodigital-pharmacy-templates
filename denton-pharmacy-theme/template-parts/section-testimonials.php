@@ -203,7 +203,7 @@ if ( empty( $testimonials ) ) {
                             </div>
                             <div class="testimonial-author-info">
                                 <span class="testimonial-service"><?php echo esc_html( $testimonial['service'] ); ?></span>
-                                <h4 class="<?php echo esc_attr( $name_class ); ?>"><?php echo esc_html( $testimonial['name'] ); ?></h4>
+                                <h3 class="<?php echo esc_attr( $name_class ); ?>"><?php echo esc_html( $testimonial['name'] ); ?></h3>
                                 <p class="testimonial-author-status"><?php echo esc_html( $verified_label_lg ); ?></p>
                             </div>
                         </div>

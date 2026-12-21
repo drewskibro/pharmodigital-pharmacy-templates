@@ -52,6 +52,8 @@ function denton_pharmacy_filter_yoast_title( $title ) {
     return denton_pharmacy_filter_document_title( $title );
 }
 add_filter( 'wpseo_title', 'denton_pharmacy_filter_yoast_title', 20 );
+add_filter( 'wpseo_opengraph_title', 'denton_pharmacy_filter_yoast_title', 20 );
+add_filter( 'wpseo_twitter_title', 'denton_pharmacy_filter_yoast_title', 20 );
 
 /**
  * Add descriptions through Yoast when it is active.
@@ -61,6 +63,8 @@ function denton_pharmacy_filter_yoast_description( $description ) {
     return ! empty( $seo_data['description'] ) ? $seo_data['description'] : $description;
 }
 add_filter( 'wpseo_metadesc', 'denton_pharmacy_filter_yoast_description', 20 );
+add_filter( 'wpseo_opengraph_desc', 'denton_pharmacy_filter_yoast_description', 20 );
+add_filter( 'wpseo_twitter_description', 'denton_pharmacy_filter_yoast_description', 20 );
 
 /**
  * Output descriptions when no supported SEO plugin is active.
@@ -500,3 +504,14 @@ function denton_pharmacy_exclude_sample_page_from_yoast_sitemap( $excluded_ids )
     return array_values( array_unique( array_map( 'intval', $excluded_ids ) ) );
 }
 add_filter( 'wpseo_exclude_from_sitemap_by_post_ids', 'denton_pharmacy_exclude_sample_page_from_yoast_sitemap' );
+
+/**
+ * Send a conservative HSTS header on HTTPS responses when not already set.
+ */
+function denton_pharmacy_send_hsts_header( $headers ) {
+    if ( is_ssl() && ! isset( $headers['Strict-Transport-Security'] ) ) {
+        $headers['Strict-Transport-Security'] = 'max-age=86400';
+    }
+    return $headers;
+}
+add_filter( 'wp_headers', 'denton_pharmacy_send_hsts_header', 20 );
