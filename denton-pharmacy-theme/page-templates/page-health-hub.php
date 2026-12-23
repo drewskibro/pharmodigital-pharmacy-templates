@@ -380,7 +380,7 @@ endif;
       <div class="healthhub-cta-checks">
         <span class="healthhub-cta-check"><i class="fas fa-check"></i> No Referral Needed</span>
         <span class="healthhub-cta-check"><i class="fas fa-check"></i> Expert Guidance</span>
-        <span class="healthhub-cta-check"><i class="fas fa-check"></i> Open Monday to Friday</span>
+        <span class="healthhub-cta-check"><i class="fas fa-check"></i> Open <?php echo esc_html( dp_open_days() ); ?></span>
       </div>
 
     </div>

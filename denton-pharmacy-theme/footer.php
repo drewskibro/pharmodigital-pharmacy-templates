@@ -26,7 +26,8 @@ $address_line2 = dp_option( 'pharmacy_address_line_2', 'Denton, Manchester M34 3
 // Hours. Day labels are added structurally below so the ACF values only need
 // to hold the times (e.g. "9am – 5:30pm" / "Closed").
 $hours_weekday = dp_option( 'hours_weekday', '9:00am – 5:30pm' );
-$hours_weekend = dp_option( 'hours_sunday', dp_option( 'hours_saturday', 'Closed' ) );
+$hours_saturday = dp_option( 'hours_saturday', 'Closed' );
+$hours_sunday   = dp_option( 'hours_sunday', 'Closed' );
 
 // Social links.
 $facebook_url  = dp_option( 'social_facebook', 'https://facebook.com' );
@@ -163,7 +164,12 @@ $tagline = dp_option( 'footer_tagline', 'Your trusted partner in health and well
               </div>
               <div class="footer-contact-text">
                 <span>Monday &ndash; Friday: <?php echo esc_html( $hours_weekday ); ?></span>
-                <span>Saturday &amp; Sunday: <?php echo esc_html( $hours_weekend ); ?></span>
+                <?php if ( $hours_saturday === $hours_sunday ) : ?>
+                <span>Saturday &amp; Sunday: <?php echo esc_html( $hours_sunday ); ?></span>
+                <?php else : ?>
+                <span>Saturday: <?php echo esc_html( $hours_saturday ); ?></span>
+                <span>Sunday: <?php echo esc_html( $hours_sunday ); ?></span>
+                <?php endif; ?>
               </div>
             </li>
           </ul>

@@ -45,7 +45,7 @@ $elig_items = array(
 
 $proc_steps = array(
     array( 'icon' => 'fa-clipboard-check', 'title' => 'Check eligibility', 'desc' => 'See if you qualify for a free NHS flu jab, or choose a private one.' ),
-    array( 'icon' => 'fa-calendar-check',  'title' => 'Book or walk in',   'desc' => 'Book a slot below, or walk in Monday to Friday, subject to stock.' ),
+    array( 'icon' => 'fa-calendar-check',  'title' => 'Book or walk in',   'desc' => 'Book a slot below, or walk in ' . dp_open_days() . ', subject to stock.' ),
     array( 'icon' => 'fa-syringe',         'title' => 'Get vaccinated',    'desc' => 'Our pharmacist gives the vaccine: a nasal spray for most children on the NHS, or an injection for adults and for private vaccination. It usually takes up to 14 days to work.' ),
 );
 
@@ -237,7 +237,7 @@ $cta_badges = array( 'Free if eligible', 'Walk-in welcome', 'NHS & private' );
                 <?php endforeach; ?>
             </div>
             <h2 class="bpack-cta-title">Book your flu jab</h2>
-            <p class="bpack-cta-description">Protect yourself this winter. Book online, or walk in Monday to Friday, subject to stock.</p>
+            <p class="bpack-cta-description">Protect yourself this winter. Book online, or walk in <?php echo esc_html( dp_open_days() ); ?>, subject to stock.</p>
             <div class="bpack-cta-actions">
                 <a href="#flu-calendar" class="cta-button primary-cta bpack-cta-button-white">
                     Book Now

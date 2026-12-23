@@ -24,6 +24,7 @@ function bp_phone_link() { return '01614960000'; }
 function dp_pharmacy_name() { return 'Denton Pharmacy'; }
 function bp_pharmacy_name() { return 'Bowland Pharmacy'; }
 function dp_fa_class( $class ) { return $class; }
+function dp_open_days() { return 'Monday to Friday'; }
 function bp_fa_class( $class ) { return $class; }
 function dp_booking_url() { return home_url( '/book-appointment/' ); }
 function bp_booking_url() { return home_url( '/book-appointment/' ); }
