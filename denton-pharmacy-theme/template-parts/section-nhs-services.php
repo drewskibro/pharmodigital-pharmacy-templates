@@ -51,7 +51,7 @@ if ( empty( $chips ) ) {
 }
 
 // --- Trust checks (ACF repeater with defaults) ---
-$default_bottom_checks = array( 'No referral needed', 'Same-day service', 'Open Monday to Friday' );
+$default_bottom_checks = array( 'No referral needed', 'Same-day service', 'Open ' . dp_open_days() );
 $bottom_checks = array();
 if ( function_exists( 'have_rows' ) && have_rows( 'nhs_bottom_checks' ) ) {
     while ( have_rows( 'nhs_bottom_checks' ) ) {
@@ -60,7 +60,7 @@ if ( function_exists( 'have_rows' ) && have_rows( 'nhs_bottom_checks' ) ) {
         if ( $text ) {
             // Replace the legacy claim while existing ACF rows are being updated.
             if ( 0 === strcasecmp( trim( $text ), 'Open 6 days a week' ) ) {
-                $text = 'Open Monday to Friday';
+                $text = 'Open ' . dp_open_days();
             }
             $bottom_checks[] = $text;
         }
