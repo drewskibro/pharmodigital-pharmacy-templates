@@ -1,6 +1,6 @@
 <?php
 /**
- * Saturday opening, 9am to 1pm, up to and including Saturday 30 January 2027.
+ * Saturday opening, 9am to 1pm, up to and including Saturday 27 February 2027.
  *
  * Denton Pharmacy opens on Saturdays from 26 December 2026. Until the last
  * date below, this file shows the Saturday hours everywhere the theme prints
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-const DENTON_PHARMACY_SATURDAY_LAST  = '2027-01-30';
+const DENTON_PHARMACY_SATURDAY_LAST  = '2027-02-27';
 const DENTON_PHARMACY_SATURDAY_HOURS = '9am–1pm';
 
 /**
