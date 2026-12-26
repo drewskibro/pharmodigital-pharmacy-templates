@@ -150,7 +150,7 @@ $referral_options = array(
 
             <div class="npreg-field">
               <label for="npreg-nhs-number">NHS Number <span class="npreg-fieldset-optional">(optional)</span></label>
-              <input type="text" id="npreg-nhs-number" name="npreg_nhs_number" inputmode="numeric" pattern="\d{10}" maxlength="10" aria-describedby="npreg-nhs-hint" />
+              <input type="text" id="npreg-nhs-number" name="npreg_nhs_number" inputmode="numeric" aria-describedby="npreg-nhs-hint" />
               <span id="npreg-nhs-hint" class="npreg-hint">Your 10-digit NHS number is on any NHS letter or in the NHS App. Leave it blank if you do not know it and we will find it.</span>
             </div>
           </div>
