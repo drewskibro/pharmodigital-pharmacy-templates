@@ -224,7 +224,7 @@ function bp_npreg_validate( array $raw ) {
         'email'            => sanitize_email( $raw['npreg_email'] ?? '' ),
         'address'          => sanitize_textarea_field( $raw['npreg_address'] ?? '' ),
         'postcode'         => strtoupper( sanitize_text_field( $raw['npreg_postcode'] ?? '' ) ),
-        'nhs_number'       => preg_replace( '/\s+/', '', sanitize_text_field( $raw['npreg_nhs_number'] ?? '' ) ),
+        'nhs_number'       => preg_replace( '/\s+/u', '', sanitize_text_field( $raw['npreg_nhs_number'] ?? '' ) ),
         'gp_practice'      => sanitize_text_field( $raw['npreg_gp_practice'] ?? '' ),
         'exemption'        => isset( $exemptions[ $exemption ] ) ? $exemptions[ $exemption ] : '',
         'collection'       => isset( $collection_labels[ $collection ] ) ? $collection_labels[ $collection ] : '',

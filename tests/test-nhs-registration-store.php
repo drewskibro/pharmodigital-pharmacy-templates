@@ -621,6 +621,10 @@ function run_theme_cases( $slug, $P ) {
         t_assert( ! array_key_exists( 'medication', t_call( 'npreg_fields' ) ), 'medication must not be a stored field' );
         $ok = t_call( 'npreg_validate', t_good_post( array( 'npreg_nhs_number' => '' ) ) );
         t_assert( '' === $ok['error'], 'blank NHS number must be accepted: ' . $ok['error'] );
+        foreach ( array( '943 476 5919', ' 9434765919 ', "943\u{00A0}476\u{00A0}5919" ) as $spaced ) {
+            $ok = t_call( 'npreg_validate', t_good_post( array( 'npreg_nhs_number' => $spaced ) ) );
+            t_assert( '' === $ok['error'] && '9434765919' === $ok['values']['nhs_number'], 'an NHS number with spaces must pass and be kept without them' );
+        }
         $ok = t_call( 'npreg_validate', t_good_post( array( 'npreg_nhs_number' => '9434765919' ) ) );
         t_assert( '' === $ok['error'] && '9434765919' === $ok['values']['nhs_number'], 'valid NHS number 9434765919 must pass' );
         foreach ( array( '9434765918', '12345', 'abcdefghij', '94347659190' ) as $bad ) {
@@ -1245,7 +1249,8 @@ function run_theme_cases( $slug, $P ) {
             }
             t_assert( isset( $limits[ $name ] ), "$name has no limit" );
             $seen[ $name ] = true;
-            t_assert( 'npreg_nhs_number' === $name || ! $box->hasAttribute( 'maxlength' ), "$name must not cut a long answer short without saying so" );
+            t_assert( ! $box->hasAttribute( 'maxlength' ), "$name must not cut a long answer short without saying so" );
+            t_assert( ! $box->hasAttribute( 'pattern' ), "$name must leave the check to the form, which says what is wrong" );
             $choices = 'select' === $box->nodeName ? iterator_to_array( $box->getElementsByTagName( 'option' ) ) : array( $box );
             foreach ( $choices as $choice ) {
                 t_assert( strlen( $choice->getAttribute( 'value' ) ) <= $limits[ $name ], "$name has a choice longer than its limit" );
