@@ -828,7 +828,7 @@ function denton_pharmacy_post_schema() {
         );
     }
 
-    echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+    echo '<script type="application/ld+json">' . denton_pharmacy_encode_schema( $schema ) . '</script>' . "\n";
 
     // FAQ schema (if FAQs exist on this post)
     if ( function_exists( 'get_field' ) ) {
@@ -853,7 +853,7 @@ function denton_pharmacy_post_schema() {
                     '@type'      => 'FAQPage',
                     'mainEntity' => $faq_entities,
                 );
-                echo '<script type="application/ld+json">' . wp_json_encode( $faq_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+                echo '<script type="application/ld+json">' . denton_pharmacy_encode_schema( $faq_schema ) . '</script>' . "\n";
             }
         }
     }
@@ -902,9 +902,16 @@ function denton_pharmacy_add_toc( $content ) {
         $heading    = $match[3];
         $plain_text = wp_strip_all_tags( $heading );
 
+        // WordPress's own reader of HTML tags finds and sets the id.
+        $opening = new WP_HTML_Tag_Processor( '<' . $tag . $attrs . '>' );
+        if ( ! $opening->next_tag() ) {
+            continue;
+        }
+
         // Check if heading already has an id
-        if ( preg_match( '/\bid=["\']([^"\']+)["\']/i', $attrs, $id_match ) ) {
-            $slug = $id_match[1];
+        $existing_id = $opening->get_attribute( 'id' );
+        if ( is_string( $existing_id ) && '' !== $existing_id ) {
+            $slug = $existing_id;
         } else {
             // Generate a slug from heading text
             $slug = sanitize_title( $plain_text );
@@ -929,15 +936,9 @@ function denton_pharmacy_add_toc( $content ) {
         );
 
         // Inject id attribute onto the heading in the content
-        if ( preg_match( '/\bid=["\']/', $attrs ) ) {
-            // Already has an id — replace it
-            $new_attrs = preg_replace( '/\bid=["\'][^"\']*["\']/i', 'id="' . esc_attr( $slug ) . '"', $attrs );
-        } else {
-            // Add id attribute
-            $new_attrs = ' id="' . esc_attr( $slug ) . '"' . $attrs;
-        }
+        $opening->set_attribute( 'id', $slug );
 
-        $new_heading = '<' . $tag . $new_attrs . '>' . $heading . '</' . $tag . '>';
+        $new_heading = $opening->get_updated_html() . $heading . '</' . $tag . '>';
         $content     = str_replace( $match[0], $new_heading, $content );
     }
 
@@ -1122,7 +1123,7 @@ function denton_pharmacy_vimeo_shortcode( $atts ) {
 
     ob_start();
     ?>
-    <div class="vimeo-embed-card" onclick="openVideoModal('<?php echo esc_attr( $url ); ?>')" role="button" tabindex="0" aria-label="<?php echo esc_attr( $title_attr ); ?>" onkeydown="if(event.key==='Enter')openVideoModal('<?php echo esc_attr( $url ); ?>')">
+    <div class="vimeo-embed-card" data-video-url="<?php echo esc_attr( $url ); ?>" onclick="openVideoModal(this.getAttribute('data-video-url'))" role="button" tabindex="0" aria-label="<?php echo esc_attr( $title_attr ); ?>" onkeydown="if(event.key==='Enter')openVideoModal(this.getAttribute('data-video-url'))">
         <div class="vimeo-embed-thumbnail">
             <?php if ( $thumbnail_url ) : ?>
                 <img src="<?php echo esc_url( $thumbnail_url ); ?>" alt="<?php echo esc_attr( $title_attr ); ?>" loading="lazy" />
@@ -1284,6 +1285,11 @@ function dp_contact_form_handler() {
     // Honeypot check
     if ( ! empty( $_POST['contact_website'] ) ) {
         wp_send_json_error( array( 'message' => 'Spam detected.' ) );
+    }
+
+    // Lengths first, before anything else reads the answers.
+    if ( ! dp_form_lengths_ok( wp_unslash( $_POST ), dp_contact_form_limits() ) ) {
+        wp_send_json_error( array( 'message' => dp_form_too_long_message() ) );
     }
 
     // Sanitise inputs
