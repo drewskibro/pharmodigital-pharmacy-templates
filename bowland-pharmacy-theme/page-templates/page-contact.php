@@ -42,7 +42,7 @@ $parking        = bp_option( 'pharmacy_parking', 'Free customer parking availabl
     <div class="contact-form-grid">
       <!-- Form -->
       <div class="contact-form-wrapper">
-        <form id="dp-contact-form" class="contact-form" novalidate>
+        <form id="dp-contact-form" class="contact-form" method="post" novalidate>
           <?php wp_nonce_field( 'bp_contact_form_nonce', 'bp_contact_nonce' ); ?>
 
           <div class="contact-form-row">

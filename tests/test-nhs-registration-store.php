@@ -304,6 +304,10 @@ function dp_phone() { return t_phone(); }
 function bp_phone() { return t_phone(); }
 function dp_phone_link() { return t_phone_link(); }
 function bp_phone_link() { return t_phone_link(); }
+function dp_field( $k, $d = '' ) { return $d; }
+function bp_field( $k, $d = '' ) { return $d; }
+function dp_fa_class( $c ) { return $c; }
+function bp_fa_class( $c ) { return $c; }
 
 /* ======================================================================= helpers */
 
@@ -1202,6 +1206,52 @@ function run_theme_cases( $slug, $P ) {
                 t_assert( false === strpos( $html, $gone ), "$file still says: $gone" );
             }
         }
+    };
+
+    $cases['an answer longer than its box is refused before anything is kept, emailed or counted'] = function () use ( $P, $root ) {
+        $limits = t_call( 'npreg_limits' );
+        foreach ( $limits as $field => $limit ) {
+            t_reset();
+            list( $ok, $message ) = t_submit( t_good_post( array( $field => str_repeat( 'a', $limit + 1 ) ) ) );
+            t_assert( ! $ok && 'One of your answers is too long. Please shorten it and try again, or call us on ' . t_phone() . ' instead.' === $message, "$field over its limit must be refused, got: $message" );
+            t_assert( ! $GLOBALS['T']['posts'] && ! $GLOBALS['T']['mail'] && ! $GLOBALS['T']['transients'], "$field over its limit must leave nothing behind" );
+        }
+        list( $ok ) = t_submit( t_good_post( array( 'npreg_comments' => array( 'a' ) ) ) );
+        t_assert( ! $ok && ! $GLOBALS['T']['posts'], 'an answer that is not text must be refused' );
+
+        // Room for a phone number with a note, and for a long list of medicines.
+        t_reset();
+        list( $ok, $message ) = t_submit( t_good_post( array( 'npreg_phone' => '07700 900123, or home 0161 496 0000 (ask for Jane)', 'npreg_comments' => str_repeat( 'Example 5 mg, one a day. ', 200 ) ) ) );
+        t_assert( $ok && 1 === count( $GLOBALS['T']['posts'] ), "a phone number with a note and a 5,000 character comment must be kept, got: $message" );
+
+        // Full boxes, accents and typed line breaks all fit.
+        t_reset();
+        $lines   = str_repeat( "é\r\n", intdiv( $limits['npreg_comments'], 2 ) );
+        $address = str_repeat( 'é', $limits['npreg_address'] );
+        list( $ok, $message ) = t_submit( t_good_post( array( 'npreg_comments' => $lines, 'npreg_address' => $address, 'npreg_name' => str_repeat( 'É', $limits['npreg_name'] ) ) ) );
+        t_assert( $ok, "full boxes must be accepted, got: $message" );
+        t_assert( 1 === count( $GLOBALS['T']['posts'] ), 'full boxes must be kept' );
+
+        // Every box and choice in the page fits what the form accepts when it is sent.
+        ob_start();
+        include $root . '/page-templates/page-nhs-prescriptions-register.php';
+        $page = new DOMDocument();
+        $page->loadHTML( '<meta charset="UTF-8">' . ob_get_clean(), LIBXML_NOERROR | LIBXML_NOWARNING | LIBXML_NONET );
+        $seen = array();
+        foreach ( ( new DOMXPath( $page ) )->query( '//input[starts-with(@name,"npreg_")]|//textarea[starts-with(@name,"npreg_")]|//select[starts-with(@name,"npreg_")]' ) as $box ) {
+            $name = $box->getAttribute( 'name' );
+            if ( 'npreg_website' === $name ) {
+                continue;
+            }
+            t_assert( isset( $limits[ $name ] ), "$name has no limit" );
+            $seen[ $name ] = true;
+            t_assert( 'npreg_nhs_number' === $name || ! $box->hasAttribute( 'maxlength' ), "$name must not cut a long answer short without saying so" );
+            $choices = 'select' === $box->nodeName ? iterator_to_array( $box->getElementsByTagName( 'option' ) ) : array( $box );
+            foreach ( $choices as $choice ) {
+                t_assert( strlen( $choice->getAttribute( 'value' ) ) <= $limits[ $name ], "$name has a choice longer than its limit" );
+            }
+        }
+        t_assert( ! array_diff_key( $limits, $seen ), 'a limit names a box the page does not have: ' . implode( ', ', array_keys( array_diff_key( $limits, $seen ) ) ) );
     };
 
     $failed = 0;

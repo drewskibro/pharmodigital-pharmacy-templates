@@ -48,7 +48,7 @@ $contact_cta_label = dp_field( 'contact_cta_button_text', 'Book Consultation' );
     <div class="contact-form-grid">
       <!-- Form -->
       <div class="contact-form-wrapper">
-        <form id="dp-contact-form" class="contact-form" novalidate>
+        <form id="dp-contact-form" class="contact-form" method="post" novalidate>
           <?php wp_nonce_field( 'dp_contact_form_nonce', 'dp_contact_nonce' ); ?>
 
           <div class="contact-form-row">

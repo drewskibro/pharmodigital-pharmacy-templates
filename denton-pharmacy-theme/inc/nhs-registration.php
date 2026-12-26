@@ -71,6 +71,61 @@ function dp_npreg_due_cutoff() {
     return gmdate( 'Y-m-d H:i:s', strtotime( '-' . (int) DP_NPREG_KEEP_YEARS . ' years', time() ) );
 }
 
+/* ------------------------------------------------------------------ how long an answer may be, here and on the contact form */
+
+/**
+ * The most characters each contact form box takes, checked when it is sent. The page has no maxlength:
+ * a browser cuts a pasted answer there without a word, and half a list would be read as the whole of it.
+ */
+function dp_contact_form_limits() {
+    return array(
+        'contact_name'    => 100,
+        'contact_email'   => 254,
+        'contact_phone'   => 100,
+        'contact_subject' => 60,
+        'contact_message' => 5000,
+    );
+}
+
+/** The same for each NHS registration box. */
+function dp_npreg_limits() {
+    return array(
+        'npreg_name'             => 120,
+        'npreg_dob'              => 20,
+        'npreg_phone'            => 100,
+        'npreg_email'            => 254,
+        'npreg_address'          => 300,
+        'npreg_postcode'         => 15,
+        'npreg_nhs_number'       => 20,
+        'npreg_gp_practice'      => 150,
+        'npreg_exemption'        => 20,
+        'npreg_collection'       => 20,
+        'npreg_order_management' => 20,
+        'npreg_scr_consent'      => 20,
+        'npreg_referral'         => 20,
+        'npreg_comments'         => 5000,
+    );
+}
+
+/** True when every box is within its limit. A line break counts once. */
+function dp_form_lengths_ok( array $fields, array $limits ) {
+    foreach ( $limits as $field => $limit ) {
+        $value = $fields[ $field ] ?? '';
+        if ( ! is_string( $value ) ) {
+            return false;
+        }
+        if ( strlen( $value ) > $limit && mb_strlen( str_replace( "\r\n", "\n", $value ), 'UTF-8' ) > $limit ) {
+            return false;
+        }
+    }
+    return true;
+}
+
+/** What the person sees when an answer is longer than its box takes. */
+function dp_form_too_long_message() {
+    return 'One of your answers is too long. Please shorten it and try again, or call us on ' . dp_phone() . ' instead.';
+}
+
 /* ------------------------------------------------------------------ the answers */
 
 /** Every stored answer, in the order it is asked, with the label staff see in wp-admin. */
@@ -140,6 +195,11 @@ function dp_npreg_nhs_number_is_valid( $digits ) {
  */
 function dp_npreg_validate( array $raw ) {
     $raw = wp_unslash( $raw );
+
+    // Lengths first, before anything else reads the answers.
+    if ( ! dp_form_lengths_ok( $raw, dp_npreg_limits() ) ) {
+        return array( 'values' => array(), 'error' => dp_form_too_long_message() );
+    }
 
     $collection_labels = array(
         'collect'  => 'Will collect from the pharmacy',
