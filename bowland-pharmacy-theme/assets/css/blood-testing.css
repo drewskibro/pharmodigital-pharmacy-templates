@@ -1121,7 +1121,12 @@
   scroll-margin-top: var(--nav-height);
 }
 
+/* The heading already clears the compact navigation inside the section. */
+#blood-testing-calendar { scroll-margin-top: 0; }
+
 @media (min-width: 1024px) {
+  #blood-testing-calendar { scroll-margin-top: 0.75rem; }
+
   .bloodtest-booking-section {
     padding: 6rem 0;
   }
@@ -1217,7 +1222,7 @@
 .bt-featured-btn i { font-size: 0.75rem; transition: transform 0.3s ease; }
 .bt-featured-btn:hover { box-shadow: 0 12px 26px rgba(63, 115, 174, 0.3); transform: translateY(-2px); }
 .bt-featured-btn:hover i { transform: translateX(3px); }
-#blood-test-catalogue, #blood-testing-calendar { scroll-margin-top: 7rem; }
+#blood-test-catalogue { scroll-margin-top: 7rem; }
 .bt-catalogue-actions { display: grid; gap: 0.6rem; margin-top: auto; }
 .bt-catalogue-actions button { border: 0; cursor: pointer; font-family: inherit; }
 .bt-catalogue-actions p { margin: 0; }

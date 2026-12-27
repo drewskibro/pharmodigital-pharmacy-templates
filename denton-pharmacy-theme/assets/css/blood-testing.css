@@ -1103,7 +1103,12 @@
   scroll-margin-top: var(--nav-height);
 }
 
+/* The heading already clears the compact navigation inside the section. */
+#blood-testing-calendar { scroll-margin-top: 0; }
+
 @media (min-width: 1024px) {
+  #blood-testing-calendar { scroll-margin-top: 0.75rem; }
+
   .bloodtest-booking-section {
     padding: 6rem 0;
   }
@@ -1330,6 +1335,7 @@
 }
 
 /* Continuity note above the booking calendar (set by JS when a featured test is picked) */
+.bt-booking-selected[hidden] { display: none; }
 .bt-booking-selected {
   display: inline-flex;
   align-items: center;
