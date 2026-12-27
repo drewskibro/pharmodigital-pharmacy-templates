@@ -1469,6 +1469,17 @@
   background: rgba(121, 188, 46, 0.04);
 }
 
+/* Keep the blood testing article's table and long references in their column. */
+.postid-752 .article-content :is(h2, h3, h4, a) {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 399px) {
+  .postid-752 .article-content .wp-block-table :is(th, td) {
+    padding-inline: 0.5rem;
+  }
+}
+
 /* Code */
 .article-content code {
   font-family: 'SFMono-Regular', Consolas, monospace;
@@ -2463,6 +2474,14 @@
   border: none;
   box-shadow: 0 8px 24px rgba(121, 188, 46, 0.3);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (max-width: 333px) {
+  .postid-752 .article-closer-book {
+    width: 100%;
+    padding-inline: 1rem;
+    min-height: 4.75rem;
+  }
 }
 
 .article-closer-book:hover {

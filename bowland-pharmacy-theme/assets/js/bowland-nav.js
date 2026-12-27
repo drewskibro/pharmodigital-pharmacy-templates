@@ -82,7 +82,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var searchBtn = document.getElementById('bowland-search-btn');
   if (searchBtn) {
     // Inject overlay HTML into body
-    var overlayEl = document.createElement('div');
+    var overlayEl = document.createElement('dialog');
     overlayEl.className = 'bowland-search-overlay';
     overlayEl.id = 'bowland-search-overlay';
     overlayEl.setAttribute('role', 'dialog');
@@ -96,7 +96,7 @@ document.addEventListener('DOMContentLoaded', function () {
       '<div class="bowland-search-inner">' +
         '<span class="bowland-search-label">What are you looking for?</span>' +
         '<form class="bowland-search-input-row" action="/" method="get">' +
-          '<input type="text" class="bowland-search-input" id="bowland-search-input" name="s" placeholder="e.g. weight loss, travel vaccines\u2026" autocomplete="off" spellcheck="false" />' +
+          '<input type="text" class="bowland-search-input" id="bowland-search-input" name="s" autofocus placeholder="e.g. weight loss, travel vaccines\u2026" autocomplete="off" spellcheck="false" />' +
           '<button type="submit" class="bowland-search-submit" aria-label="Submit search">' +
             '<svg width="26" height="26" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>' +
           '</button>' +
@@ -109,17 +109,35 @@ document.addEventListener('DOMContentLoaded', function () {
     var searchClose = document.getElementById('bowland-search-close');
     var searchInput = document.getElementById('bowland-search-input');
     var searchForm = overlayEl.querySelector('.bowland-search-input-row');
+    var searchSubmit = searchForm.querySelector('button');
+    var previousOverflow;
 
     var openSearch = function () {
-      searchOverlay.classList.add('active');
+      if (searchOverlay.open) return;
+      previousOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
-      setTimeout(function () { if (searchInput) searchInput.focus(); }, 120);
+      // The browser makes the rest of the page inert, including new elements.
+      searchOverlay.showModal();
     };
 
     var closeSearch = function () {
-      searchOverlay.classList.remove('active');
-      document.body.style.overflow = '';
+      if (!searchOverlay.open) return;
+      searchOverlay.close();
+      document.body.style.overflow = previousOverflow;
+      // Resizing to the phone layout hides the original search button.
+      var trigger = searchBtn.getClientRects().length ? searchBtn : mobileBtn;
+      if (trigger) trigger.focus();
     };
+
+    // Keep Tab on the three controls even at the browser chrome boundary.
+    searchOverlay.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var end = e.shiftKey ? searchClose : searchSubmit;
+      if (document.activeElement === end) {
+        e.preventDefault();
+        (e.shiftKey ? searchSubmit : searchClose).focus();
+      }
+    });
 
     searchBtn.addEventListener('click', openSearch);
     if (searchClose) searchClose.addEventListener('click', closeSearch);
@@ -129,9 +147,9 @@ document.addEventListener('DOMContentLoaded', function () {
       if (e.target === searchOverlay) closeSearch();
     });
 
-    // Close on Escape
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && searchOverlay.classList.contains('active')) closeSearch();
+    searchOverlay.addEventListener('cancel', function (e) {
+      e.preventDefault();
+      closeSearch();
     });
 
     // ── Search: keyword map + WordPress search fallback ──
@@ -167,7 +185,7 @@ document.addEventListener('DOMContentLoaded', function () {
           'nhs': '/nhs-services/',
           'nhs services': '/nhs-services/',
           'prescriptions': '/nhs-services/',
-          'pharmacy first': '/nhs-services/',
+          'pharmacy first': lowerQuery === 'pharmacy first' ? '/pharmacy-first/' : '/nhs-services/',
           'flu': '/nhs-services/',
           'flu jab': '/nhs-services/',
           'hair loss': '/hair-loss/',
@@ -248,21 +266,23 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   // ── Accordion Sections ──
-  var accordionBtns = document.querySelectorAll('.bowland-mobile-accordion-btn');
-  accordionBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var accordion = btn.closest('.bowland-mobile-accordion');
-      var isOpen = accordion.classList.contains('open');
+  var accordions = mobileMenu.querySelectorAll('.bowland-mobile-accordion');
+  function setAccordion(group, open) {
+    var button = group.querySelector('.bowland-mobile-accordion-btn');
+    var panel = group.querySelector('.bowland-mobile-accordion-content');
+    if (!open && panel.contains(document.activeElement)) button.focus();
+    group.classList.toggle('open', open);
+    button.setAttribute('aria-expanded', String(open));
+    panel.inert = !open;
+  }
 
-      // Close all open accordions
-      document.querySelectorAll('.bowland-mobile-accordion.open').forEach(function (a) {
-        a.classList.remove('open');
+  accordions.forEach(function (group) {
+    setAccordion(group, group.classList.contains('open'));
+    group.querySelector('.bowland-mobile-accordion-btn').addEventListener('click', function () {
+      var opening = !group.classList.contains('open');
+      accordions.forEach(function (other) {
+        setAccordion(other, other === group && opening);
       });
-
-      // Open the clicked one if it was closed
-      if (!isOpen) {
-        accordion.classList.add('open');
-      }
     });
   });
 

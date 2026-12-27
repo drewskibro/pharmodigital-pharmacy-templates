@@ -1137,6 +1137,20 @@
   margin: 0;
 }
 
+/* The catalogue plugin sets fixed minimums wider than the phone column. */
+#blood-test-catalogue .tsbt-search input {
+  min-width: min(280px, 100%);
+}
+
+#blood-test-catalogue .tsbt-list {
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+}
+
+#blood-test-catalogue .tsbt-card,
+.bt-featured-name {
+  overflow-wrap: anywhere;
+}
+
 /* ============================================
    O2.5 MOST REQUESTED — featured highlighted cards
    ============================================ */
@@ -1168,7 +1182,7 @@
 
 .bt-featured-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
   gap: 1.5rem;
 }
 
