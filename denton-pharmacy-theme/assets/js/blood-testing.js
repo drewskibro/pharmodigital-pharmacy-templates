@@ -2,6 +2,42 @@
 // BLOOD TESTING PAGE JAVASCRIPT
 // ============================================
 
+// A direct calendar link can land before the catalogue above it fills in.
+// Correct that first render only. Leave history and visitor actions in control.
+(function () {
+  var hash = '#blood-testing-calendar';
+  if (window.location.hash !== hash) return;
+  var navigation = window.performance.getEntriesByType('navigation')[0];
+  if (navigation && navigation.type !== 'navigate') return;
+
+  var calendar = document.getElementById('blood-testing-calendar');
+  var list = document.getElementById('tsbt-list');
+  if (!calendar || !list || list.getAttribute('aria-busy') !== 'true') return;
+
+  var frame;
+  var options = { capture: true, passive: true };
+  var cancelOn = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'click', 'focusin', 'hashchange', 'popstate', 'pagehide'];
+  function stop() {
+    observer.disconnect();
+    if (frame !== undefined) window.cancelAnimationFrame(frame);
+    cancelOn.forEach(function (event) { window.removeEventListener(event, stop, options); });
+  }
+
+  var observer = new MutationObserver(function () {
+    if (list.getAttribute('aria-busy') !== 'false') return;
+    observer.disconnect();
+    // Let the theme finish decorating the cards, then use its fixed header scroll margin.
+    frame = window.requestAnimationFrame(function () {
+      stop();
+      if (window.location.hash === hash && document.activeElement === document.body) {
+        calendar.scrollIntoView({ behavior: 'instant', block: 'start' });
+      }
+    });
+  });
+  observer.observe(list, { attributeFilter: ['aria-busy'] });
+  cancelOn.forEach(function (event) { window.addEventListener(event, stop, options); });
+})();
+
 // The catalogue plugin listens for input after its footer script runs.
 document.addEventListener('DOMContentLoaded', function () {
   var name = new URLSearchParams(window.location.search).get('find-test');
