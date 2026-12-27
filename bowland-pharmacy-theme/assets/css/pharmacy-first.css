@@ -159,6 +159,22 @@
   }
 }
 
+@media (max-width: 334px) {
+  .pharmfirst-hero-actions .primary-cta {
+    padding-inline: 1rem;
+    min-height: 5rem;
+  }
+}
+
+/* The two column layout leaves less room for these two labels. */
+@media (min-width: 1024px) and (max-width: 1166px) {
+  .pharmfirst-hero-actions .cta-button {
+    flex-grow: 1;
+    padding-inline: 0.625rem;
+    min-height: 5.125rem;
+  }
+}
+
 /* (trust-row removed — badge moved to hero-visual) */
 
 .pharmfirst-hero-trust {
@@ -758,8 +774,8 @@
 
 .pharmfirst-process-visual-glow {
   position: absolute;
-  width: 400px;
-  height: 400px;
+  width: min(400px, 100%);
+  aspect-ratio: 1;
   background: linear-gradient(135deg, rgba(63, 115, 174, 0.12), rgba(63, 115, 174, 0.04));
   border-radius: 50%;
   filter: blur(60px);
@@ -1182,6 +1198,15 @@
   color: var(--brand-dark) !important;
   padding: 1.25rem 2.5rem;
   font-size: 1.125rem;
+}
+
+/* Keep the original touch area when the label fits on one line. */
+@media (max-width: 377px) {
+  .pharmfirst-cta-button-white {
+    width: 100%;
+    padding-inline: 0.5rem;
+    min-height: 5.875rem;
+  }
 }
 
 .pharmfirst-cta-button-white:hover {

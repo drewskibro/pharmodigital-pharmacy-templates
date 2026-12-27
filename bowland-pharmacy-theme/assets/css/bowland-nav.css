@@ -800,6 +800,16 @@
   transition-delay: 0s;
 }
 
+/* Hide only the floating help widget while this drawer covers the page. */
+body:has(.bowland-mobile-menu.active) #at-pharmacy-front-desk {
+  display: none;
+}
+
+.bowland-mobile-menu :is(button, a):focus-visible {
+  outline: 2px solid white;
+  outline-offset: -4px;
+}
+
 /* Adjust mobile menu position when nav is compact (scrolled) */
 .bowland-nav.nav-compact .bowland-mobile-menu {
   top: 80px;
@@ -1029,18 +1039,35 @@
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   z-index: 10000;
-  display: flex;
+  margin: 0;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 140px 0 0;
   align-items: flex-start;
   justify-content: center;
-  padding-top: 140px;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
-.bowland-search-overlay.active {
-  opacity: 1;
-  visibility: visible;
+.bowland-search-overlay[open] {
+  display: flex;
+  transition: opacity 0.3s ease;
+}
+
+@starting-style {
+  .bowland-search-overlay[open] { opacity: 0; }
+}
+
+.bowland-search-overlay::backdrop {
+  background: transparent;
+}
+
+.bowland-search-btn:focus-visible,
+.bowland-search-overlay button:focus-visible,
+.bowland-mobile-toggle:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
 }
 
 .bowland-search-close {
@@ -1100,6 +1127,7 @@
 
 .bowland-search-input {
   flex: 1;
+  min-width: 0;
   background: transparent;
   border: none;
   outline: none;
