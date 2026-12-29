@@ -128,15 +128,24 @@ $parking        = bp_option( 'pharmacy_parking', 'Free customer parking availabl
     </div>
 
     <div class="contact-faq-list">
-      <?php if ( have_rows( 'contact_faqs' ) ) : $faq_num = 0; while ( have_rows( 'contact_faqs' ) ) : the_row(); $faq_num++; ?>
+      <?php
+      $ear_advice = ' Find out <a href="' . esc_url( home_url( '/health-hub/blocked-ears-ear-wax-advice/' ) ) . '" style="color: #1e5383; text-decoration: underline; text-underline-offset: 3px; font-weight: 600;">how long a blocked ear can last</a>.';
+      if ( have_rows( 'contact_faqs' ) ) : $faq_num = 0; while ( have_rows( 'contact_faqs' ) ) : the_row(); $faq_num++;
+        $question = get_sub_field( 'question' );
+      ?>
         <div class="contact-faq-item">
           <button class="contact-faq-question" onclick="toggleContactFAQ(this)" aria-expanded="false">
             <span class="contact-faq-number"><?php echo esc_html( $faq_num ); ?></span>
-            <span class="contact-faq-question-text"><?php echo esc_html( get_sub_field( 'question' ) ); ?></span>
+            <span class="contact-faq-question-text"><?php echo esc_html( $question ); ?></span>
             <span class="contact-faq-toggle"><i class="fas fa-plus"></i></span>
           </button>
           <div class="contact-faq-answer">
-            <p><?php echo wp_kses_post( get_sub_field( 'answer' ) ); ?></p>
+            <p><?php
+              echo wp_kses_post( get_sub_field( 'answer' ) );
+              if ( 'Do I need an appointment?' === trim( (string) $question ) ) {
+                  echo $ear_advice;
+              }
+            ?></p>
           </div>
         </div>
       <?php endwhile; else : ?>
@@ -158,7 +167,7 @@ $parking        = bp_option( 'pharmacy_parking', 'Free customer parking availabl
             <span class="contact-faq-toggle"><i class="fas fa-plus"></i></span>
           </button>
           <div class="contact-faq-answer">
-            <p>For most NHS services such as prescription collection and over-the-counter advice, no appointment is needed. For private clinical services including weight loss consultations, travel vaccinations, and ear wax removal, we recommend booking in advance to secure your preferred time.</p>
+            <p>For most NHS services such as prescription collection and over-the-counter advice, no appointment is needed. For private clinical services including weight loss consultations, travel vaccinations, and ear wax removal, we recommend booking in advance to secure your preferred time.<?php echo $ear_advice; ?></p>
           </div>
         </div>
         <div class="contact-faq-item">

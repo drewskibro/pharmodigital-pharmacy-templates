@@ -326,7 +326,7 @@ $phone_link       = bp_phone_link();
     <div class="prices-tab-panel" role="tabpanel" id="prices-panel-ear" aria-labelledby="prices-tab-ear" data-panel="ear" hidden>
       <div class="prices-panel-header">
         <h2 class="prices-panel-title">Ear Clinic</h2>
-        <p class="prices-panel-subtitle">Microsuction ear wax removal by our trained pharmacist.</p>
+        <p class="prices-panel-subtitle">Microsuction ear wax removal by our trained pharmacist. See <a href="<?php echo esc_url( home_url( '/health-hub/blocked-ears-ear-wax-advice/' ) ); ?>" style="color: #1e5383; text-decoration: underline; text-underline-offset: 3px; font-weight: 600;">when to get help for a blocked ear</a>.</p>
       </div>
 
       <?php
