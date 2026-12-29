@@ -165,7 +165,10 @@ get_header();
     </div>
 
     <div class="book-services-grid">
-      <?php if (have_rows('book_priority_services')) : while (have_rows('book_priority_services')) : the_row();
+      <?php
+      $ear_advice = ' Read about <a href="' . esc_url( home_url( '/health-hub/blocked-ears-ear-wax-advice/' ) ) . '" style="color: #1e5383; text-decoration: underline; text-underline-offset: 3px; font-weight: 600;">blocked ear symptoms</a>.';
+      if (have_rows('book_priority_services')) : while (have_rows('book_priority_services')) : the_row();
+        $service_title = get_sub_field('title');
         $badge_text    = get_sub_field('badge_text');
         $icon_color    = get_sub_field('icon_color');
         $icon_class    = $icon_color ? ' ' . $icon_color : '';
@@ -181,8 +184,13 @@ get_header();
           <div class="book-service-icon-wrap<?php echo esc_attr($icon_class); ?>">
             <i class="<?php echo esc_attr(get_sub_field('icon')); ?>"></i>
           </div>
-          <h3 class="book-service-title"><?php echo esc_html(get_sub_field('title')); ?></h3>
-          <p class="book-service-desc"><?php echo esc_html(get_sub_field('description')); ?></p>
+          <h3 class="book-service-title"><?php echo esc_html($service_title); ?></h3>
+          <p class="book-service-desc"><?php
+            echo esc_html(get_sub_field('description'));
+            if ( 'Ear Clinic' === trim( (string) $service_title ) ) {
+                echo $ear_advice;
+            }
+          ?></p>
           <?php if ($button_url) : ?>
           <a href="<?php echo esc_url($button_url); ?>" class="cta-button primary-cta book-service-btn"<?php echo $button_target ? ' target="' . esc_attr($button_target) . '" rel="noopener"' : ''; ?>>
             <?php echo esc_html($button_label); ?>
@@ -221,7 +229,7 @@ get_header();
             <i class="fas fa-ear-listen"></i>
           </div>
           <h3 class="book-service-title">Ear Wax Removal</h3>
-          <p class="book-service-desc">Professional microsuction ear cleaning by experienced healthcare professionals.</p>
+          <p class="book-service-desc">Professional microsuction ear cleaning by experienced healthcare professionals.<?php echo $ear_advice; ?></p>
           <button onclick="scrollToBooking()" class="cta-button primary-cta book-service-btn">Book Consultation <i class="fas fa-arrow-right"></i></button>
         </div>
       <?php endif; ?>
